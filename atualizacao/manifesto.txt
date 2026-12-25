@@ -1,13 +1,13 @@
 maoleve 1
-v 11
-nome 3.3
+v 12
+nome 3.4
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Assentamento Boa Vista: compre um lote e construa a sua base peça por peça
-novo Cinco bases rivais para invadir com decodificador ou na força
-novo Bandos tentam invadir a sua base: muros, portões, torre com vigia e fusíveis seguram
-novo Se cair, você pode renascer na sua casa
+novo Carro-forte circulando na cidade, com seguranças e malotes
+novo Porta-malas: guarde no carro muito mais do que cabe na mochila
+novo Pedidos que pagam a mais e conta no banco que ninguém rouba
+novo Tome conta das bases rivais e receba taxas
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f 3d1d592564526287122cd50f9904a3613bf65f102bedcea8eea70c197806ce2a 115689 luz-galpao-n.json
 f 5db7048738df1171452c9ed69a7f400f059c7717b095996cd9315c817f967610 391179 luz-luxo2-s.json
@@ -17,7 +17,7 @@ f c4ce1a9d6b41681dfba0d3ba8a25cd50b986f5e9efc87c8d130359d9feb53fc1 15917 bases.j
 f d7bd3a8071753d599dcd00b362137e80a3abbee58650d68ae0f5bd890512792a 50078 kit.js
 f 0037e454d9cb86e55db499d12d53f5b506ce60dbdd4b2ab10c4584fa9f34dbf3 874669 luz-mansao-s.json
 f 8003d10076b4d1232ead8396cd294161e64b9092951d705bcdecba5e4052a93a 3048771 moveis.json
-f 3b9bd8656dd09778693d877d66643aa7e614e05bdc445d8182f8d64c50166739 12869 pecas.js
+f 765d243f29497a4d148a3e7bf79388414466a8d957905b8ac974d0fce4cb53f2 15060 pecas.js
 f 2125aaa769e9ef58d3df52acef486b0b0c85b4f7bef2b88cefcf9e82d1f73343 67283 luz-bar-n.json
 f bd1e14427ee0ef660a841ec6939e18f756cd12a7fd77e660999a1430cd3f4c53 6982 casa2.js
 f 02628d5a58f4bd18fea5fcd9fe4708bd26ad3c49662852fc33358d14f013254e 94023 luz-farmacia-n.json
@@ -31,8 +31,8 @@ f 17740bc3d0c0a90bd51da92453312fbdd590db8fd7a6f96820e8592ea0da00ea 2012106 polic
 f 05877966342f4f36ca0e51b1b0aeebd0ff31952b45bc5b7fd14b54286cf40d31 196046 luz-loterica-s.json
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f 09216a47d8d459145de22970edd5754fdbb032655b4c525ed5b8afd27ba9d6f0 8642 planta.js
-f 8be7aef3cb6ee3c216587abfbdd5f91b1f038a970a577f8aee111adf64a1f3fa 209777 jogo.js
-f aecca8830475a2968514246ccbe8bf06630fe3cf72073d00de1e09bf1e5d2210 21136 index.html
+f 4312dc7ff67989fca757544f3cf209b5138961021eece791977a9fe4f926709c 224416 jogo.js
+f 1cced6bc99155fda5403aaf61fea0f5b488c5b235e9e4927b52440e5cf7abab3 21251 index.html
 f e6ab1e1ea3972c0889d7c12b4ba30f26ffdd264d73e60c261ffe48790745f63b 12 fora.json
 f 362bf7e23943e6ce295a78668edeeac178277d586acaebaed9d77918fe08cd32 422407 luz-moveis-s.json
 f 647fa7e648f9e43fcf207b0907d7b634506f8b56f894f87f0dc1607b13895568 65638 luz-celular-n.json
