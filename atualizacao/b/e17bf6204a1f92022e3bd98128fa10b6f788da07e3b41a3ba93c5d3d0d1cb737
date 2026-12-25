@@ -1,0 +1,23 @@
+// Esconderijo: galpão numa chácara do outro lado da rodovia. Portão largo sempre aberto, bancada, cama, prateleiras.
+import {obra} from './kit.js';
+const {PI,sin,cos,floor}=Math;
+export const LOTE=[0,0,16,12],Y0=.05,EXT=/^(zinco|tijolo|t4|cimento)$/,CORPO=[0,0,16,12],FORA='Chácara',VIZ=[],CASCO=[[0,-.2,0,16,4.6,12]],CHAO=[-14,-10,30,28];
+export function build(){
+  const o=obra(20,7),{quad,box,surf,lathe,tube,col,wall,win,loc,placa,cama,geladeira,mesa,quadro,pc,cadeirinha}=o,h=4.2,W={h,noskirt:1};
+  wall('x',11.9,0,16,.2,'branco','tijolo',[{c:5,w:6.4,y0:0,y1:3.5}],{h,trim:'cimento',dP:7,noskirt:1});wall('x',.1,0,16,.2,'tijolo','branco',[win(12,2,1.6,2.6)],{h,dN:7,noskirt:1});wall('z',.1,.2,11.8,.2,'tijolo','branco',[win(5,1.6,1.6,2.6)],{h,dN:7,noskirt:1});wall('z',15.9,.2,11.8,.2,'branco','tijolo',[win(8,1.6,1.6,2.6,1)],{h,dP:7,noskirt:1,inside:-1});
+  o.piso(0,0,16,12,'cimento',0,16);for(const[z0,dz]of[[12.7,-6.7],[-.7,6.7]]){quad('zinco',dz<0?[-.5,h-.1,z0]:[16.5,h-.1,z0],[dz<0?17:-17,0,0],[0,1.5,dz],{d:6});quad('zinco',dz<0?[16.5,h-.13,z0]:[-.5,h-.13,z0],[dz<0?-17:17,0,0],[0,1.5,dz],{d:8})}for(const[x,s]of[[.0,-1],[.2,1],[15.8,-1],[16,1]])surf(s===(x<1?-1:1)?'tijolo':'branco',(u,v)=>{const q=s>0?1-u:u;return[x,h+1.36*v,6+12*(q-.5)*(1-v*.999)]},1,1,12,1.4,{d:7});
+  for(const x of[4,8,12]){tube('aco',[x,h-.05,.2],[x,h-.05,11.8],.05,6);tube('aco',[x,h-.05,6],[x,h+1.3,6],.04,6);tube('aco',[x,h,1.5],[x,h+1.3,6],.03,6);tube('aco',[x,h,10.5],[x,h+1.3,6],.03,6)}
+  // bancada, painel, prateleiras, tambores
+  box('carvalho',9.6,.9,.3,15.4,.97,1.15,{d:20,b:.006});for(const x of[9.7,12.5,15.2])box('aco',x,0,.4,x+.08,.9,1.1,{d:8});col(9.6,.2,15.4,1.15,.97);box('nogueira',9.9,1.25,.2,15.1,2.5,.24,{d:16});for(let i=0;i<17;i++){const x=10.1+i*.29,y=1.45+(i%3)*.28;if(x>10.9&&x<13.1&&i%2)continue;box(['aco','vermelho','latao'][i%3],x,y,.24,x+.05,y+.36+(i%2)*.16,.28,{d:10,b:.005})}box('vermelho',10.2,.97,.4,10.9,1.3,.9,{b:.02,d:12});box('verdes',14.2,.97,.4,14.8,1.2,.9,{b:.02,d:12});pc(loc(13.3,.25,'+z'),.97,.12);
+  box('papel',11.3,1.5,.24,12.6,2.3,.25,{d:16});for(let i=0;i<7;i++)box(['vermelho','azulm','fita'][i%3],11.42+((i*41)%11)*.1,1.6+((i*29)%7)*.09,.25,11.47+((i*41)%11)*.1,1.65+((i*29)%7)*.09,.262,{d:6});
+  const est=(x0,z0,x1,z1)=>o.estante(x0,z0,x1,z1,2.6,5);est(.3,.4,.85,4.4);for(let i=0;i<15;i++){const y=[.14,.77,1.4][i%3],z=.6+floor(i/3)*.76;box(['papelao','papelao','azulm','plastico','verdes'][(i*7)%5],.36,y,z,.8,y+.28+(i%2)*.16,z+.5,{b:.008,d:10})}
+  for(const[x,z]of[[.7,10.9],[1.4,11.1],[.7,10.2]]){lathe('barril',[[0,0],[.29,0],[.3,.03],[.29,.3],[.305,.32],[.29,.34],[.29,.6],[.305,.62],[.29,.64],[.3,.88],[.27,.88],[0,.86]],x,0,z,18,{d:9});col(x-.28,z-.28,x+.28,z+.28,.9)}for(let k=0;k<4;k++)surf('plastico',(u,v)=>{const p=u*2*PI,t=v*2*PI;return[15.0+cos(p)*(.26+.09*cos(t)),.1+k*.19+.09*sin(t),10.9+sin(p)*(.26+.09*cos(t))]},16,8,1.6,.55,{d:7});col(14.6,10.5,15.4,11.3,.75);
+  // canto de morar
+  box('tapete',10.6,.002,5.0,14.6,.014,8.6,{b:.004,skip:'-y'});cama(loc(15.75,9.3,'-x'),1.0,1.95,'nogueira','edredom2');geladeira(loc(15.75,4.2,'-x'),'vermelho',1.5);mesa(11.4,10.2,13,11.2,.75,'carvalho','aco');cadeirinha(11.0,10.7,'nogueira',2);cadeirinha(13.4,10.7,'nogueira',3);
+  for(const[x,z]of[[3.2,3],[3.2,8.6],[8,3],[8,8.6],[12.6,2.2],[12.6,7.4]]){box('aluminio',x-.9,3.2,z-.28,x+.9,3.26,z+.28,{d:8});quad('luzled',[x-.85,3.199,z-.24],[1.7,0,0],[0,0,.48],{d:6});tube('corda',[x-.5,3.26,z],[x-.5,4.4,z],.005,4);tube('corda',[x+.5,3.26,z],[x+.5,4.4,z],.005,4)}
+  return o.fim(1536)}
+export const PX=[.5,.5,1.1,15,11];
+export const PROPS=[['sofa.three-seat',12.6,8.2,0,.014,1.05],['table.coffee-industrial',12.6,6.6,0,.014,.64],['ottoman.round',11.0,5.6,0,.014,.6]];
+export const LOOT=[],SEARCH=[],DOORS=[],PATROL=[];
+export const ROOMS=[['Esconderijo',0,0,16,12]];
+export const SPOTS={start:[5,9,180]},BANCADA=[12,1.2,.9];

@@ -1,0 +1,41 @@
+// Casa de vila: varanda, sala, cozinha com azulejo, dois quartos, banheiro e quintal. Lote de 10,4 x 17 m, frente em z=17.
+import {obra} from './kit.js';
+const {PI,sin,cos,floor}=Math;
+export const LOTE=[0,0,10.4,17],Y0=.19,EXT=/^(t6|bloco|telha|terra|cimento|t4|caixad|copa|tronco)$/,PINTA='t6',CORPO=[0,3.2,9,13],FORA='Quintal';
+export const VIZ=[[-10,-.2,3,-.6,3,12,.45],[11,-.2,3,20,5.6,13,.45],[-12,-.2,36,22,3.4,44,.45],[-10,-.2,-14,20,3.2,-3,.45]],CASCO=[[0,-.2,3.2,9,3.2,13],[0,-.2,16.86,10.4,1.5,17],[0,-.2,0,.14,1.9,17],[10.26,-.2,0,10.4,1.9,17]],CHAO=[-10,-6,21,34];
+export function build(){
+  const o=obra(24,9),{quad,box,surf,lathe,tube,col,cols,wall,door,win,quadro,room,curtain,rod,loc,fogao,geladeira,pia,cama,roupeiro,privada,lavatorio,arvore,cadeirinha,mesa}=o,DX=9,t=.15,F='t6',I='creme';
+  wall('x',13.0,.15,5.05,t,I,F,[win(1.7,1.6,1.0,2.1,1),door(3.95,1.0,2.16)],{dP:DX,inside:-1});wall('x',13.0,5.05,9,t,'rosa',F,[win(7.0,1.5,1.0,2.1,1)],{dP:DX,inside:-1});
+  wall('x',3.2,0,5.05,t,F,'branco',[door(1.2,.94,2.16),win(3.3,1.2,1.12,2.1)],{dN:DX,tP:['metro',1.5],noskirt:1});wall('x',3.2,5.05,9,t,F,'azul',[win(7.0,1.3,1.0,2.1)],{dN:DX});
+  wall('z',.07,3.2,8.15,t,F,'branco',[win(5.6,1.1,1.12,2.1,1)],{dN:DX,tP:['metro',1.5],noskirt:1});wall('z',.07,8.15,13,t,F,I,[win(10.6,1.5,1.0,2.1,1)],{dN:DX});
+  wall('z',9.0,3.2,6.65,t,'azul',F,[win(5,1.2,1.0,2.1)],{dP:DX,inside:-1});wall('z',9.0,6.65,8.85,t,'branco',F,[win(7.7,.6,1.6,2.1)],{dP:DX,tN:['azulejo',1.9],noskirt:1,inside:-1});wall('z',9.0,8.85,13,t,'rosa',F,[],{dP:DX});
+  for(const[x,z]of[[.07,3.2],[9,3.2],[.07,13],[9,13]])o.canto(x,z,.15,F);
+  wall('x',8.15,.15,5.05,.1,'branco',I,[door(4.2,1.0,2.14)],{tN:['metro',1.5]});wall('z',5.05,3.27,8.15,.1,'branco','azul',[door(7.4,.84)],{tN:['metro',1.5]});wall('z',5.05,8.15,12.93,.1,I,'rosa',[]);
+  wall('x',8.85,5.1,8.93,.1,'branco','rosa',[door(5.85)],{noskirt:1});wall('x',6.65,5.1,8.93,.1,'azul','branco',[door(5.85)],{noskirt:1});wall('z',6.6,6.7,8.8,.1,'branco','branco',[door(7.75,.72)],{noskirt:1,tP:['azulejo',1.9]});
+  room(.15,8.15,5.05,13,'taco');room(.15,3.2,5.05,8.15,'piso');room(5.05,3.2,9,6.65,'taco');room(5.05,6.65,6.6,8.85,'piso');room(6.6,6.65,9,8.85,'azulejo');room(5.05,8.85,9,13,'taco');
+  // telhado de duas águas e varanda
+  box('cimento',-.02,2.72,3.1,9.1,2.84,13.1,{d:4});const S=.40;for(const[z0,dz]of[[13.75,-5.65],[2.45,5.65]]){quad('telha',dz<0?[-.2,2.62,z0]:[9.5,2.62,z0],[dz<0?9.7:-9.7,0,0],[0,5.65*S,dz],{d:7});quad('t4',dz<0?[9.5,2.6,z0]:[-.2,2.6,z0],[dz<0?-9.7:9.7,0,0],[0,5.65*S,dz],{d:3})}for(const[x,s]of[[-.0,-1],[9.08,1]])surf(F,(u,v)=>{const q=s>0?1-u:u;return[x,2.84+1.92*v,8.1+(9.9)*(q-.5)*(1-v*.999)]},1,1,9.9,1.9,{d:6});
+  for(const x of[.1,4.9]){box(F,x,-.05,15.0,x+.16,2.5,15.16,{d:8});col(x,15,x+.16,15.16,2.5)}quad('telha',[-.1,2.42,15.5],[5.4,0,0],[0,.5,-2.5],{d:7});quad('t4',[5.3,2.40,15.5],[-5.4,0,0],[0,.5,-2.5],{d:4});box('cimento',0,-.05,13.08,5.3,.0,15.3,{d:9,b:.01});
+  // terreno
+  quad('cimento',[0,-.05,17],[10.4,0,0],[0,0,-3.9],{d:7});quad('cimento',[9.08,-.05,13.1],[1.32,0,0],[0,0,-9.9],{d:7});quad('terra',[0,-.05,3.2],[10.4,0,0],[0,0,-3.2],{d:7});
+  const mu=(ax,p,a,b,q=[],h=1.9)=>wall(ax,p,a,b,.14,'bloco','bloco',q,{h,dN:5,dP:5,noskirt:1,trim:'cimento'});mu('z',.07,13.1,17);mu('z',.07,0,3.1);mu('z',10.33,0,17);mu('x',.07,0,10.4);wall('x',16.93,0,10.4,.14,'bloco','t6',[{c:4.0,w:1.2,y0:0,y1:1.5}],{h:1.5,dN:5,dP:6,noskirt:1,trim:'cimento'});box('bloco',0,0,17.0,3.4,.34,17.03,{d:5,skip:'-y-z'});box('bloco',4.6,0,17.0,10.4,.34,17.03,{d:5,skip:'-y-z'});
+  arvore(8.4,15.2,-.05,3.6,1.4,17,18);lathe('barril',[[0,0],[.16,0],[.2,.3],[.17,.3],[0,.27]],2.0,-.05,16.3,14,{d:8});o.cartoes('copa',2.0,.55,16.3,12,.32,.4,.42,5);arvore(2.4,1.4,-.05,4.4,1.5,23,18);
+  {const l=loc(6.6,3.1,'-z');l.B('cimento',-.6,-.05,.05,.6,.8,.6,{b:.02});l.C(-.6,0,.6,.6,.8)}lathe('caixad',[[0,0],[.52,0],[.66,.72],[.7,.76],[.6,.86],[.2,.95],[0,.96]],7.4,3.6,5.4,14,{d:4});box('cimento',6.8,2.8,4.8,8.0,3.62,6.0,{d:3});
+  // sala
+  box('tapete',1.2,.002,9.6,3.6,.014,11.6,{b:.004,skip:'-y'});{const l=loc(4.98,10.7,'-x');l.B('nogueira',-.75,.06,.02,.75,.48,.42,{b:.006});for(let i=0;i<3;i++)l.B('nogueira',-.73+i*.487,.08,.42,-.26+i*.487,.46,.435,{b:.004});l.C(-.75,0,.75,.44,.5)}quadro(2.4,1.4,8.212,.7,.5,'arte1','x',1);curtain('x',12.92,.75,1.05,.9,2.25,-1,1);curtain('x',12.92,2.35,2.65,.9,2.25,-1,2);rod('x',12.83,.6,2.8,2.26);
+  // cozinha
+  pia(loc(3.3,3.3,'+z'),1.6,'laca');fogao(loc(4.5,3.3,'+z'));geladeira(loc(.17,7.5,'+x'),'inox',1.7);mesa(1.7,5.3,2.9,6.1,.76,'carvalho','carvalho');cadeirinha(2.1,5.0,'carvalho',1);cadeirinha(2.5,6.4,'carvalho',0);
+  // quartos e banheiro
+  cama(loc(8.9,10.7,'-x'),1.5,1.95,'carvalho','edredom2');roupeiro(loc(7.45,8.93,'+z'),1.9,2.05,'laca',3);curtain('x',12.92,6.0,6.35,.9,2.25,-1,3);rod('x',12.83,5.9,8.1,2.26);o.lamp(8.7,.5,12.2);mesa(8.4,12.0,8.9,12.5,.5,'carvalho','carvalho');
+  cama(loc(8.4,3.3,'+z'),.92,1.9,'laca','edredom');mesa(5.4,3.35,6.5,3.9,.74,'laca');roupeiro(loc(5.15,5.0,'+x'),1.1,1.95,'carvalho',2);
+  privada(loc(8.9,7.3,'-x'));lavatorio(loc(7.4,6.72,'+z'));box('espelhado',7.15,1.2,6.712,7.65,1.8,6.722,{b:.003,d:12});surf('cortina',(u,v)=>[6.9+1.95*u,2.0-1.85*v,8.1+.02*sin(u*50)],36,4,2,1.85,{d:12});
+  for(const[x,z]of[[2.6,5.7],[5.8,7.7],[7.6,7.9],[2.4,10.6],[7,5.2]]){tube('corda',[x,2.7,z],[x,2.42,z],.004,4);lathe('bulbo',[[0,-.05],[.03,-.035],[.045,0],[.03,.04],[.015,.06]],x,2.36,z,14,{k:2})}
+  return o.fim(1536)}
+export const PX=[.4,.4,.9,12,19];
+export const PROPS=[['sofa.two-seat',.75,10.6,-90,0,.71],['plant.floor-02',.6,12.5,0,0,.84],['table.coffee-rect',2.3,10.6,90,.014,.4],['plant.table',4.7,10.05,0,.48,0]];
+export const LOOT=[['tv','TV de 40 polegadas','f:tv',4.75,10.75,90,.48,.8,600,950,2],['som','Caixa de som','BoomBox',4.72,11.3,60,.48,11,150,300,1],['cel','Celular','f:celular',2.4,5.6,20,.76,1,250,500,1],['nota','Notebook','f:note',5.9,3.62,180,.74,1,500,900,1],['joia','Porta-joias','f:joias',8.62,12.35,-90,.5,1,250,600,1],['cart','Carteira','f:carteira',2.0,10.5,10,.42,1,60,220,1],['bic','Ventilador','f:ventilador',5.5,12.5,-160,0,1.3,60,140,1]];
+export const SEARCH=[['Guarda-roupa',7.0,1.1,9.4,.7,'roupa'],['Guarda-roupa',7.9,1.1,9.4,.7,'roupa'],['Armário da pia',3.0,.5,3.8,.6,'cozinha'],['Rack da sala',4.5,.3,10.2,.6,'gaveta'],['Roupeiro',5.6,1.0,5.0,.6,'roupa'],['Gaveta da escrivaninha',6.3,.7,3.9,.5,'gaveta']];
+export const ROOMS=[['Sala',.15,8.15,5.05,13],['Cozinha',.15,3.2,5.05,8.15],['Quarto',5.05,3.2,9,6.65],['Corredor',5.05,6.65,6.6,8.85],['Banheiro',6.6,6.65,9,8.85],['Quarto do casal',5.05,8.85,9,13]];
+export const SPOTS={start:[4,18,0]};
+export const DOORS=[['portao1',3.42,16.93,0,95,{nome:'Portão',modo:'aberta',w:1.16,h:1.5,auto:1}],['frente',3.465,13.0,0,-95,{nome:'Porta da frente',modo:'gazua',t:3.2}],['fundos',.745,3.2,0,95,{nome:'Porta da cozinha',modo:'forca',t:2.2}]];
+export const PATROL=[[3.6,11.8],[1.6,8.8],[4.2,7.4],[1.4,4.6],[3.6,4.6],[5.8,7.7],[6.4,5.6],[6.1,11.5]];
