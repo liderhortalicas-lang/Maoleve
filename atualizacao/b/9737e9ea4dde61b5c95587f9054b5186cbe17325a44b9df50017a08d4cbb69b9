@@ -1,0 +1,33 @@
+// Depósito do distrito industrial: galpão alto com estantes de carga, escritório e doca. Lote de 28 x 24 m, frente em z=23,6.
+import {obra} from './kit.js';
+const {floor,min,max}=Math;const H=5.6;
+export function build(){
+  const o=obra(9,5),{quad,box,surf,lathe,tube,col,wall,door,piso,forro,painel,placa,mesa,loc,quadroluz,armarioaco,pc,cofre,cadeirinha}=o,W={h:H,noskirt:1};let s=5;const R=()=>(s=s*16807%2147483647)/2147483647;
+  wall('z',.1,0,23.6,.2,null,'cinzac',[],W);wall('z',27.9,0,23.6,.2,'cinzac',null,[],W);o.usar('F');wall('x',.1,0,28,.2,'cinzac','cinzac',[door(24,1.0,2.16)],{...W,dN:3});wall('x',23.5,0,28,.2,'cinzac','t4',[door(4,1.0,2.16),{c:15,w:5,y0:0,y1:4.2}],{...W,dP:3,trim:'aco'});o.usar('');
+  piso(.2,.2,27.8,23.4,'cimento');quad('zinco',[0,H,0],[28,0,0],[0,0,23.6],{d:4});for(let i=0;i<6;i++){const x=2.5+i*4.6;box('aco',x-.08,H-.45,.2,x+.08,H-.05,23.4,{d:3})}for(let i=0;i<3;i++)for(let j=0;j<3;j++)painel(5+i*9,4+j*7.6,H-.5,(i+j)%4!==3,1.6,.5);
+  o.usar('F');quad('t4',[0,-.2,0],[0,0,23.6],[0,6.6,0],{d:2});quad('t4',[28,-.2,23.6],[0,0,-23.6],[0,6.6,0],{d:2});quad('t4',[28,H-.2,0],[-28,0,0],[0,1.0,0],{d:2});box('t4',0,H-.2,23.4,28,6.6,23.7,{d:2});quad('zinco',[0,6.5,23.6],[28,0,0],[0,0,-23.6],{d:1.4});box('azulm',10,4.7,23.7,20,6.2,23.8,{d:3});placa('DEPÓSITO 7',15,4.85,23.82,5.2,1.25,'+z',{d:5});for(const x of[12.2,17.6])box('fita',x,-.2,23.6,x+.2,1.1,24,{d:3,skip:'-y'});for(const x of[12.2,17.6])col(x,23.6,x+.2,24,1.1);box('zinco',3,2.5,23.6,5.4,2.58,24.6,{d:3});placa('CARGA E DESCARGA',22.4,2.9,23.62,3.6,.9,'+z',{d:6});o.piso(0,23.6,28,24,'cimento',-.035,3);o.usar('');
+  // escritório no canto
+  wall('z',7.4,16.2,23.4,.12,'creme','cinzac',[door(17.4,.9,2.14)],{h:3,noskirt:1});wall('x',16.2,.2,7.46,.12,'cinzac','creme',[],{h:3,noskirt:1});forro(.2,16.2,7.4,23.4,3);piso(.2,16.26,7.34,23.4,'taco',.002);mesa(1.4,18.6,4.2,19.4,.76,'carvalho','aluminio');pc(loc(2.6,18.7,'+z'),.76,.1);cadeirinha(2.6,18,'preto',0);cofre(.75,22.4,.8,1.0,'+x');armarioaco(loc(5.6,16.28,'+z'),1.6,2,4);painel(3.8,19.8,3,1,1.2,.5);quadroluz(loc(7.48,20.6,'+x'));
+  // estantes de carga em três níveis
+  const pal=(x,z,y,g)=>{box('carvalho',x-.55,y,z-.5,x+.55,y+.12,z+.5,{d:4,skip:'-y'});const t=floor(R()*4);if(t<2)for(let i=0;i<2;i++)for(let j=0;j<2;j++)for(let k=0;k<2;k++){if(k&&R()<.3)continue;box('papelao',x-.52+i*.53,y+.12+k*.42,z-.47+j*.48,x-.02+i*.53,y+.52+k*.42,z-.02+j*.48,{b:.005,d:4,skip:'-y'})}else if(t===2)box(['azulm','verdes','fita'][floor(R()*3)],x-.5,y+.12,z-.45,x+.5,y+.95,z+.45,{b:.02,d:4,skip:'-y'});else for(let i=0;i<2;i++)for(let j=0;j<2;j++)lathe(['azulm','vermelho','verdes'][floor(R()*3)],[[0,0],[.23,0],[.23,.8],[0,.8]],x-.27+i*.54,y+.12,z-.25+j*.5,12,{d:4})};
+  for(const x of[11,16.6,22.2])for(const[a,b]of[[2.2,8.6],[11,17.4]]){for(const X of[x-.6,x+.55])for(let z=a;z<=b+.01;z+=(b-a)/3)box('azulm',X,0,z-.05,X+.05,4.4,z+.05,{d:3,skip:'-y'});for(const y of[1.45,2.9])for(const X of[x-.6,x+.55])box('fita',X,y,a,X+.05,y+.1,b,{d:3});for(const y of[1.55,3.0])box('aco',x-.58,y-.02,a,x+.58,y+.01,b,{d:3});for(let i=0;i<5;i++)for(const y of[0,1.56,3.01])if(R()<.84)pal(x,a+.7+i*1.24,y);col(x-.6,a,x+.6,b,2.5)}
+  for(const[x,z]of[[2,3],[2,5.4],[2,8.4],[4.6,3],[25.8,20.4],[25.8,18.2]]){pal(x,z,0);col(x-.55,z-.5,x+.55,z+.5,1)}
+  // empilhadeira
+  {const x=20.4,z=20.6;box('fita',x-.55,.25,z-.8,x+.55,1.0,z+.7,{b:.04,d:6});box('preto',x-.45,1,z-.1,x+.45,1.15,z+.5,{b:.03,d:6});box('preto',x-.45,1.15,z+.4,x+.45,1.7,z+.52,{b:.03,d:6});for(const a of[-.5,.44])for(const b of[-.7,.55])box('aco',x+a,1,z+b,x+a+.06,2.1,z+b+.06,{d:4});box('fita',x-.55,2.1,z-.75,x+.55,2.17,z+.65,{d:5});for(const a of[-.35,.27])box('aco',x+a,0,z-1.05,x+a+.08,2.4,z-.95,{d:4});for(const a of[-.35,.23])box('aco',x+a,.08,z-2.0,x+a+.12,.13,z-1.0,{d:4});for(const a of[-.58,.4])for(const b of[-.55,.4])surf('preto',(u,v)=>{const q=u*6.283,r=v<.05||v>.95?0:.24,k=min(1,max(0,(v-.05)/.9))*.18;return[x+a+k,.24+Math.cos(q)*r,z+b+Math.sin(q)*r]},12,3,1.2,.3,{d:4});col(x-.6,z-1.0,x+.6,z+.7,1.6)}
+  return o.fim()}
+export const PX=[.4,.4,1.2,23,20];
+export const PROPS=[];
+export const LOOT=[['t1','TVs na caixa','f:tv',11,18.2,90,0,1,1300,2400,4],['t2','TVs na caixa','f:tv',16.6,18.3,80,0,1,1300,2400,4],['c1','Celulares na caixa','f:celcx',3.8,19.1,20,.76,1,900,1700,1],['v1','Videogames','f:console',4.6,6.2,30,0,1,1000,1900,2],['v2','Videogames','f:console',25.8,16.6,-20,0,1,1000,1900,2],['f1','Ferramentas industriais','f:caixam',2.2,6.9,0,0,1,400,900,2],['f2','Ferramentas industriais','f:caixam',22.2,9.8,40,0,1,400,900,2],['b1','Bebidas importadas','f:bebidas',26.6,2.6,0,0,1.4,300,700,2],['nt','Notebook do gerente','f:note',2.0,19.0,10,.76,1,600,1200,1]];
+export const SEARCH=[['Paletes do corredor',11,1.1,5,1.3,'eletronico'],['Paletes do corredor',11,1.1,14,1.3,'estoque'],['Paletes do meio',16.6,1.1,5,1.3,'estoque'],['Paletes do meio',16.6,1.1,14,1.3,'eletronico'],['Paletes do fundo',22.2,1.1,14,1.3,'ferram'],['Armário do escritório',5.6,1,16.7,.7,'escrit'],['Gaveta do escritório',2.2,.7,19,.6,'dinheiro']];
+export const ROOMS=[['Escritório do depósito',.2,16.2,7.4,23.4],['Depósito',.2,.2,27.8,23.4]];
+export const FORA='Rua',LOTE=[0,0,28,24],Y0=.18,CORPO=[0,0,28,23.6],VIZ=[],CASCO=[[0,-.2,0,28,6.5,23.6]],CHAO=[-10,-6,38,40];
+export const VAOS=[[12.5,0,23.62,5,4.2,'x','loja2']];
+export const SPOTS={start:[15,26,0],policia:[15,21]};
+export const DOORS=[['aco',3.5,23.5,0,-95,{nome:'Porta do depósito',modo:'gazua',t:5}],['aco',23.5,.1,0,95,{nome:'Porta dos fundos',modo:'forca',t:7,livre:1}],['interna',7.4,17.8,90,90,{nome:'Escritório',modo:'gazua',t:4}]];
+export const CAMERAS=[[.6,4.6,.8,50,36,13],[27.4,4.6,22.8,-135,36,13]];
+export const LASERS=[];
+export const QUADRO={x:7.62,y:1.4,z:20.6,t:3,nome:'Quadro de luz'};
+export const COFRES=[{x:1.3,y:.55,z:22.4,nome:'Cofre do depósito',nivel:1,t:10,v:[3000,6500]}];
+export const PATROL=[[15,21.6],[13.8,10],[13.8,1.4],[19.4,1.4],[19.4,10],[24.8,10],[8.8,12],[5,12.6],[3.8,17.2]];
+export const GUARDAS=[['seguranca',13.8,20,[0,1,2,3,4]],['seguranca',24.8,12,[4,5,3,2]]],ATEND=[];
+export const INTRO='Dois seguranças fazem a ronda entre as estantes. O escritório fica no canto da frente';
