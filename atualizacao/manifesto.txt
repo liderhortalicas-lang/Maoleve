@@ -1,13 +1,13 @@
 maoleve 1
-v 15
-nome 3.7
+v 16
+nome 3.8
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Missões do contato: um começo guiado, uma coisa de cada vez
-novo Três metas por dia, com prêmio
-novo Imagem leve agora também diminui carros e pedestres
-novo Contador de quadros por segundo no menu de pausa
+novo Dia e noite: a cidade anoitece, os postes e as janelas acendem e os carros ligam os faróis
+novo À noite enxergam menos você, mas a lanterna entrega onde está
+novo Na bancada dá para dormir até a noite ou até de manhã
+novo Dá para desligar a noite no menu de pausa
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f 603bf89021fbb0e124f70043496da52af61156f712dc356243d0d287cd326ddc 115689 luz-galpao-n.json
 f ce2db185a29297ea7450a8f7819dfaa55134c73967e1b4d40da3b7321f96d95c 391179 luz-luxo2-s.json
@@ -32,7 +32,7 @@ f 17740bc3d0c0a90bd51da92453312fbdd590db8fd7a6f96820e8592ea0da00ea 2012106 polic
 f 99708746055e7f3b2e382ff68e6d5ebb3e4e0f6ee011e449e52003039af411d3 196046 luz-loterica-s.json
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f a6c0a624ce42ff1840b94c06f247367b2218a136615999560aeebd1c05e77261 9070 planta.js
-f 88b280d2aca6dcae539cc9e3dafbb50a796b8851e8eb958de1f276b061b1b5c9 245032 jogo.js
+f ac2b0d0110bc5e89c4a55edf01068f7d038c619ef7d47fb23bfca4a6954d3ace 255365 jogo.js
 f 714acc5903c16f534957ab317fe28e9835a36e69b570ed8c2a548ae379b3bb65 21898 index.html
 f ef9c8a1ae3b58c4187cb68002b0bfdcfdf96e2d2267e1c45f814f5c21b26303d 12 fora.json
 f 7ce0755b29fcd6d19081dbf2fe861dc04610c28de6c3631d60e71530e8905806 422407 luz-moveis-s.json
@@ -51,7 +51,7 @@ f 814da5c15b656faf26ad4710f11739176e2826efa9e8e40cc1bd1a062c6913fb 340638 luz-ba
 f dc7d500f74aae86b5e72c48f56edf8d358f0831a643d466506aacb0beb1f27b9 409722 luz-base3-n.json
 f 483993d5e49b9185b22614addda21132977563a73cedd2606109a5190fd11c74 10814 trafico.js
 f 1d4c5d3cb9ea0294f6d1185beaf9aa8934653dbc0ce3491679aa558fcd11da10 16236 lojas.js
-f 574f8ffcd2de7d97f5fafa9d72963cd91638380bac58b96c25b2eda1e9003bbc 28950 cidade.js
+f 1e2eead92b3a0baae909f70cba12c65bdf98e72e9e30f885297fa8ba4bd8d1ad 29129 cidade.js
 f fe554c6c544f3bd514efab7b7cd0d7729aee3a9a010e42043f99fb89af9c305d 94005 luz-farmacia-s.json
 f d166e094411ca90f9c63e1cc7c1b4c79ebf060492f73361f34335c04c43a3360 7816 simples.js
 f 10c1e03c41e1f44ad19c98865a8b1da0d4af85caebad7d8db486ff822507605e 19036 casa.js
