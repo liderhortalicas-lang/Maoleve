@@ -1,13 +1,13 @@
 maoleve 1
-v 16
-nome 3.8
+v 17
+nome 0.1.4
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Dia e noite: a cidade anoitece, os postes e as janelas acendem e os carros ligam os faróis
-novo À noite enxergam menos você, mas a lanterna entrega onde está
-novo Na bancada dá para dormir até a noite ou até de manhã
-novo Dá para desligar a noite no menu de pausa
+novo Numeração nova: o jogo ainda está em construção, então agora é a 0.1.4
+novo Mais leve: pessoas e carros escondidos atrás de prédios não são mais desenhados
+novo Abre mais rápido
+novo Golpes começam sozinhos: é só chegar ao lugar de máscara
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f 603bf89021fbb0e124f70043496da52af61156f712dc356243d0d287cd326ddc 115689 luz-galpao-n.json
 f ce2db185a29297ea7450a8f7819dfaa55134c73967e1b4d40da3b7321f96d95c 391179 luz-luxo2-s.json
@@ -32,7 +32,7 @@ f 17740bc3d0c0a90bd51da92453312fbdd590db8fd7a6f96820e8592ea0da00ea 2012106 polic
 f 99708746055e7f3b2e382ff68e6d5ebb3e4e0f6ee011e449e52003039af411d3 196046 luz-loterica-s.json
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f a6c0a624ce42ff1840b94c06f247367b2218a136615999560aeebd1c05e77261 9070 planta.js
-f ac2b0d0110bc5e89c4a55edf01068f7d038c619ef7d47fb23bfca4a6954d3ace 255365 jogo.js
+f cd6b32ad34847208d5e8dd9ddde22faa41b62014c984f0f0a7bd0ce8281f58bc 257577 jogo.js
 f 714acc5903c16f534957ab317fe28e9835a36e69b570ed8c2a548ae379b3bb65 21898 index.html
 f ef9c8a1ae3b58c4187cb68002b0bfdcfdf96e2d2267e1c45f814f5c21b26303d 12 fora.json
 f 7ce0755b29fcd6d19081dbf2fe861dc04610c28de6c3631d60e71530e8905806 422407 luz-moveis-s.json
