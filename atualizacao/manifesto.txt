@@ -1,19 +1,19 @@
 maoleve 1
-v 8
-nome 3.0
+v 9
+nome 3.1
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Cidade sem telas de carregamento, com avenidas, praças, parque e rodovia
-novo Todas as casas e lojas têm interior para entrar
-novo Ponha a máscara para roubar e cruze o limite da cidade para escapar
-novo Movimento rápido: corrida, deslize, pulo e subida em muros
+novo Troca de tiro: pistola, submetralhadora, escopeta e fuzil
+novo Mira, recuo, recarga, vida, colete e ajuda de mira
+novo A polícia atira a partir de duas estrelas
+novo Aponte a arma para o atendente e ele não aciona o alarme
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f 9552c9a0b243b16594dec89cec239112c479983858142c21ddd0383f0b601486 115689 luz-galpao-n.json
 f 27aa8417d5b27acfab0c5d5e9da849b003d37bdd002090b107a338a7ca57f84d 391179 luz-luxo2-s.json
 f cabb5a054403614616c9fa4081123ca1dc3a6de3e5fea4f1686bd5da1f65015f 208005 luz-simples-s.json
 f 69e4df2cfcc3c727091745c5025b2467c413af4e989a4033c156033dd70abe05 78069 luz-roupas-s.json
-f fd6e68d09ac675fe4039c0f61568716a44385f455708fc7f0e0872275b249bf5 48776 kit.js
+f 8bb78d8fb281015c92c38f963972324c0e80d5ed524758e1a1dd160a6661058a 48849 kit.js
 f 6e2c64abf85e7b86dd9f41e5154a15a93c433516cc559240e93a6f1060f1406f 874669 luz-mansao-s.json
 f 8003d10076b4d1232ead8396cd294161e64b9092951d705bcdecba5e4052a93a 3048771 moveis.json
 f 42a9ffa92c1feff4447ed91bb428bfbafa0deb37272859e971f0e1c1fd2c9d81 67283 luz-bar-n.json
@@ -29,11 +29,12 @@ f 17740bc3d0c0a90bd51da92453312fbdd590db8fd7a6f96820e8592ea0da00ea 2012106 polic
 f 0c330581beb5e2284f6d568af2d3d9e7ade35b2a8df3542445e5466555cd5cc9 196046 luz-loterica-s.json
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f 90e01207145275ea8197a1a71f189e50f1f164a60a7d38bb0497caa85fe605ce 7868 planta.js
-f 121167cb49ccf68ebdceeab7d17ef0d6d2aad50a6102142df0bbbb1cef7f6a45 138492 jogo.js
-f 423cced21af2f22a9c835ec597ac91a511160884301d35bf4a91dc8fc65c92db 14538 index.html
+f f63cf599614ceefd9f57e7ad27dfb8f5c53d3dbe975625a3902e366e836c546c 162697 jogo.js
+f e7b285f355533e5257930fec4b504144c63917233afc0a46a103cef7ca0edb6d 19204 index.html
 f 910526a0402ab9b92ff02c4145ef236acbab2ad5524ec6d81e6fd79af14a6022 12 fora.json
 f e027c71296b0db341eed90506de89fa901980ffa13b8077b6eff495675cfd493 422407 luz-moveis-s.json
 f 81bd80156230abbdea41e8b4f775647fef9cb7ccf5b3fea407d55fc5de15e72a 65638 luz-celular-n.json
+f 20d84a6f2dd7f8213d06cb4749d15712e8c3b501307c3ffae88d1f18d3a884fd 5640 armas.js
 f 65c1bb8243a39d88444071f34068ead87b9d8fa1a692dbe96d87eb8d2305d7ee 78087 luz-roupas-n.json
 f fc14f809256d3d0f0e15f8891626dfb55a698b21edb4e41a909a6173fc7094f9 865087 luz-cidade.json
 f 2ac9337920917d6dfff056eaae89f0d07d37ed4d03576a7b067d367bb5e0f62b 1081 creditos.txt
