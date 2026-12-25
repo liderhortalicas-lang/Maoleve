@@ -11,12 +11,25 @@ export default {
   async fetch(pedido, env) {
     const u = new URL(pedido.url), m = u.pathname.match(/^\/sala\/(\d{5})$/);
     if (u.pathname === '/') return new Response('Mão Leve: servidor de salas no ar');
+    if (u.pathname === '/saude') return saude(env);
     if (!m) return new Response('não existe', { status: 404 });
     if (pedido.headers.get('Upgrade') !== 'websocket') return new Response('só jogo', { status: 426 });
     if (!ORIGENS.test(pedido.headers.get('Origin') || '')) return new Response('só jogo', { status: 403 });
     return env.SALA.get(env.SALA.idFromName(m[1])).fetch(pedido);
   }
 };
+
+// confere a sala por dentro: dois jogadores de mentira entram e trocam uma mensagem
+async function saude(env) {
+  const s = env.SALA.get(env.SALA.idFromName('saude')), t0 = Date.now(), espera = async f => { for (let i = 0; i < 60 && !f(); i++) await new Promise(r => setTimeout(r, 25)); return f(); };
+  const liga = async (n, c) => { const r = await s.fetch('https://x/sala/00000?v=0&n=' + n + '&k=' + n + c, { headers: { Upgrade: 'websocket' } }), w = r.webSocket, L = []; w.accept(); w.addEventListener('message', e => L.push(e.data)); return { w, L }; };
+  const a = await liga('A', '&c=1'), b = await liga('B', '');
+  const entrou = await espera(() => a.L.some(m => m.includes('entrou')) && b.L.some(m => m.includes('"oi"')));
+  a.w.send('[1]'); b.w.send('[2]');
+  const troca = await espera(() => b.L.includes('1[1]') && a.L.includes('2[2]'));
+  a.w.close(); b.w.close();
+  return Response.json({ entrou, troca, ms: Date.now() - t0, a: a.L, b: b.L });
+}
 
 export class Sala extends DurableObject {
   constructor(ctx, env) {
