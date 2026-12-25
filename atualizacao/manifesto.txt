@@ -1,20 +1,20 @@
 maoleve 1
-v 13
-nome 3.5
+v 14
+nome 3.6
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Delegacia com celas, sala de provas e arsenal de verdade
-novo Hotel Mirante: sete quartos com fechadura eletrônica
-novo Cargas que caem na zona rural, com um bando em volta
-novo Dois golpes planejados novos
+novo Granadas: a comum abre portas e fura pneus, a de luz deixa todo mundo tonto
+novo Acessórios para cada arma: silenciador, mira, pente e empunhadura
+novo Nocaute silencioso por trás de quem não viu você
+novo Agachado e devagar fica mais difícil ser percebido
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f 603bf89021fbb0e124f70043496da52af61156f712dc356243d0d287cd326ddc 115689 luz-galpao-n.json
 f ce2db185a29297ea7450a8f7819dfaa55134c73967e1b4d40da3b7321f96d95c 391179 luz-luxo2-s.json
 f d661373fdd0d68278518763077828d144aa0a1533876e6b2f4ed98cefa795b43 208005 luz-simples-s.json
 f bec3f52df78b899f8fed4c89a992d964b926b204a9190bb2ee4525141b76a0a1 78069 luz-roupas-s.json
 f c4ce1a9d6b41681dfba0d3ba8a25cd50b986f5e9efc87c8d130359d9feb53fc1 15917 bases.js
-f 682ee7fd9a9f530329184e3890fdc21603a3d89baf878476381609b2ff43a44f 50635 kit.js
+f 376e8f83af91a4166b9f2ff3156feceea57696952e3140683e1db58277e86c25 50688 kit.js
 f 382c7d1edb3a2204229601f833726f0ab92cc9a5261ac572376c793cd1f09a63 874669 luz-mansao-s.json
 f 8003d10076b4d1232ead8396cd294161e64b9092951d705bcdecba5e4052a93a 3048771 moveis.json
 f 96d42569f893ef0ab0fb8f1587c8d80fc7a7669f60dbdff824e5854dcaee14ca 15745 pecas.js
@@ -32,12 +32,12 @@ f 17740bc3d0c0a90bd51da92453312fbdd590db8fd7a6f96820e8592ea0da00ea 2012106 polic
 f 99708746055e7f3b2e382ff68e6d5ebb3e4e0f6ee011e449e52003039af411d3 196046 luz-loterica-s.json
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f a6c0a624ce42ff1840b94c06f247367b2218a136615999560aeebd1c05e77261 9070 planta.js
-f 8bf6b4855a29d4d09884fd6caa944b30f3713d63b30e45d5f91b28b770ec296b 230847 jogo.js
-f 1cced6bc99155fda5403aaf61fea0f5b488c5b235e9e4927b52440e5cf7abab3 21251 index.html
+f 9adad078ca7c6b1fc50f8de2d11998c008fea780c65b36832ed4574175fbb5ff 238983 jogo.js
+f 7792c71835317641e713f8913dbec1365af1a46067144d30b022e88495e69614 21756 index.html
 f ef9c8a1ae3b58c4187cb68002b0bfdcfdf96e2d2267e1c45f814f5c21b26303d 12 fora.json
 f 7ce0755b29fcd6d19081dbf2fe861dc04610c28de6c3631d60e71530e8905806 422407 luz-moveis-s.json
 f 87c3eea7ba72035837a1041d4c989c88a8b15b28c5b5f636c8d0fdd0ed170701 65638 luz-celular-n.json
-f 20d84a6f2dd7f8213d06cb4749d15712e8c3b501307c3ffae88d1f18d3a884fd 5640 armas.js
+f 0001ea203d10edefcb09dd7ff7156f11c07bd5954062a07c3791a4e5b5f7958d 7005 armas.js
 f 3f040d428d06c3c2947a9994fe6d5172355ee9a6b3671bac3a27d20cdf995938 78087 luz-roupas-n.json
 f f996d816eef05e511a05a9e57a3575c9be88cdc23c1f89517e46243d525821ac 863608 luz-cidade.json
 f 2ac9337920917d6dfff056eaae89f0d07d37ed4d03576a7b067d367bb5e0f62b 1081 creditos.txt
