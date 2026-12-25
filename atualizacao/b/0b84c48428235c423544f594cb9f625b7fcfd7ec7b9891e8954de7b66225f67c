@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Mão Leve</title>
+<style>@font-face{font-family:"Barlow";font-weight:500;src:url(letras/barlow-500.woff2)}@font-face{font-family:"Barlow";font-weight:600;src:url(letras/barlow-600.woff2)}@font-face{font-family:"Barlow";font-weight:700;src:url(letras/barlow-700.woff2)}@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(letras/condensed-700.woff2)}</style>
+<style>
+:root{color-scheme:dark;--ink:#17110c;--paper:#f7ead6;--sun:#ffc24a;--red:#ff5b3d;--glass:#17110cb8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--ink);color:var(--paper);font:600 16px/1.4 Barlow,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+h1,h2,.d{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+#g{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.big{background:var(--sun);color:var(--ink);font:700 22px/1 "Barlow Condensed","Arial Narrow",sans-serif;min-height:56px;padding:0 30px;border-radius:10px}
+.big:active{background:#ffd98a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="g" aria-label="Cidade em primeira pessoa"></canvas>
+
+<style>
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px max(24px,5vw) max(28px,6dvh);background:linear-gradient(0deg,#17110ce0 0,#17110c80 30%,#17110c00 62%)}
+#title h1{font-size:clamp(68px,17vw,132px);letter-spacing:-.015em}
+#title p{margin:10px 0 20px;max-width:26em;font-size:18px;line-height:1.35}
+html.app #title small{display:none}html.app #title p{margin-bottom:16px}
+#title .r{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+#title small{font-size:14px;max-width:24em}
+#bar{width:min(320px,80vw);height:6px;border-radius:3px;background:#f7ead633;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .25s}
+#load{font-size:15px;margin-top:8px}
+</style>
+<div id="title">
+  <h1>Mão Leve</h1>
+  <p>A cidade fecha cedo e o sol está baixando. Escolha um lugar, encha a mochila e volte ao esconderijo.</p>
+  <div class="r"><button class="big" id="play" hidden>Entrar na cidade</button><div id="wait"><div id="bar"><i></i></div><div id="load">Abrindo a cidade…</div></div><small>Fica melhor com o celular deitado e com som.</small></div>
+</div>
+
+<style>
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#0000 52%,#0a060499 118%)}
+#cop{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 120px 30px #2f6bff}#cop.on{animation:cop 1s infinite}
+@keyframes cop{0%,45%{opacity:.34;box-shadow:inset 0 0 120px 24px #2f6bff}50%,95%{opacity:.34;box-shadow:inset 0 0 120px 24px #ff2d2d}}
+#hud{position:fixed;inset:0;pointer-events:none}
+.pill{background:var(--glass);border-radius:9px;padding:7px 12px;font-variant-numeric:tabular-nums;line-height:1.2}
+#tl{position:absolute;left:calc(14px + env(safe-area-inset-left,0px));top:12px;display:grid;gap:6px;justify-items:start}
+#bag b{font:700 21px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--sun);margin-left:8px}
+#tr{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));top:12px;display:flex;gap:10px}
+.ic{pointer-events:auto;width:48px;height:48px;border-radius:12px;background:var(--glass);display:grid;place-items:center}.ic svg,#act svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ic.on{background:var(--sun);color:var(--ink)}
+#sus{width:172px}#sus span{display:block;font-size:14px}#sus i{display:block;height:5px;border-radius:3px;margin-top:5px;background:linear-gradient(90deg,var(--c,#f7ead6) var(--v,0%),#f7ead62e 0)}
+#sus.hot{background:#8f1d10e0}
+#dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;opacity:.75;box-shadow:0 0 3px #000}
+#eye{position:absolute;left:50%;top:calc(50% - 92px);width:64px;margin-left:-32px;opacity:0;transition:opacity .15s}#eye svg{display:block;width:64px;overflow:visible}
+#dirs{position:absolute;left:50%;top:50%}
+#toast{position:absolute;left:0;right:0;top:19%;text-align:center;font:700 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;text-shadow:0 1px 8px #000,0 0 2px #000;opacity:0;transition:opacity .25s;padding:0 max(80px,calc(50vw - 230px))}
+#got{position:absolute;left:calc(14px + env(safe-area-inset-left,0px));top:112px;z-index:1;display:grid;gap:3px;justify-items:start;font-size:16px;text-shadow:0 1px 5px #000,0 0 2px #000}#got span{animation:got 2.6s forwards}#got b{color:var(--sun)}
+@keyframes got{0%{opacity:0;transform:translateX(-14px)}10%,75%{opacity:1;transform:none}100%{opacity:0}}
+#act{position:absolute;left:50%;top:calc(50% + 44px);transform:translateX(-50%);pointer-events:auto;min-height:54px;border-radius:12px;background:var(--glass);padding:0 18px 0 12px;display:flex;align-items:center;gap:10px;font-size:17px;line-height:1.15;text-align:left;touch-action:none;overflow:hidden;max-width:min(74vw,340px)}
+#act::before{content:"";position:absolute;inset:0;background:#ffc24a66;transform-origin:left;transform:scaleX(var(--p,0))}#act>*{position:relative}#act small{display:block;font-size:14px;font-weight:500}#act.no{opacity:.75}
+#br{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:12px;align-items:flex-end}
+#br button{pointer-events:auto;touch-action:none;width:74px;height:74px;border-radius:50%;background:var(--glass);font-size:14px;display:grid;place-items:center;align-content:center;gap:2px}#br button.on{background:var(--paper);color:var(--ink)}#br svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#brun{position:relative}#brun i{position:absolute;inset:4px;border-radius:50%;background:conic-gradient(var(--sun) var(--s,100%),#f7ead633 0);-webkit-mask:radial-gradient(circle,#0000 30px,#000 31px);mask:radial-gradient(circle,#0000 30px,#000 31px)}
+#joy{position:absolute;width:116px;height:116px;margin:-58px;border-radius:50%;border:2px solid #f7ead688;opacity:.8}#joy i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#f7ead6aa}
+#joy.idle{left:calc(96px + env(safe-area-inset-left,0px));top:calc(100% - 104px);opacity:.5}
+#mini{display:none;position:absolute;left:calc(12px + env(safe-area-inset-left,0px));top:10px;width:112px;height:112px;border-radius:50%;overflow:hidden;padding:0;pointer-events:auto;box-shadow:0 0 0 3px #17110cb8,0 0 0 4px #f7ead655}#mini canvas{width:100%;height:100%;display:block}
+.cidade #mini{display:block}.cidade #tl{left:calc(138px + env(safe-area-inset-left,0px))}.cidade #got{top:130px}
+#rumo{position:absolute;left:0;top:0;text-align:center;font-size:14px;line-height:1.15;text-shadow:0 1px 4px #000,0 0 2px #000;white-space:nowrap;padding-bottom:14px}#rumo b{display:block;color:var(--sun);font:700 18px/1 "Barlow Condensed","Arial Narrow",sans-serif}#rumo::after{content:"";position:absolute;left:50%;bottom:0;margin-left:-7px;border:7px solid #0000;border-top:10px solid var(--sun);border-bottom:0}
+#it{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 88px);display:flex;gap:12px}#it .ic{position:relative;width:58px;height:58px;border-radius:50%}#it b{position:absolute;right:-3px;top:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--sun);color:var(--ink);font:700 15px/22px "Barlow Condensed","Arial Narrow",sans-serif}#it .on b{background:var(--ink);color:var(--sun)}
+.dirige #dot,.dirige #lamp{display:none}.cidade #toast{top:27%}
+@media(orientation:portrait){.cidade #tr{top:130px}}
+@media(orientation:portrait){#act{top:calc(50% + 60px)}#toast{padding:0 24px;top:23%}}
+@media(pointer:fine){#joy.idle{display:none}}
+</style>
+<div id="vig"></div><div id="cop"></div>
+<div id="hud" hidden>
+  <div id="tl"><div class="pill" id="bag">Mochila 0/5</div><div class="pill" id="sus"><span id="sust">Subúrbio</span><i></i></div></div>
+  <button id="mini" aria-label="Abrir o mapa"><canvas width="224" height="224"></canvas></button><div id="rumo" hidden><b id="rumot"></b><span id="rumod"></span></div>
+  <div id="got" aria-live="polite"></div>
+  <div id="tr"><button class="ic" id="lamp" aria-label="Lanterna" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 3h6l2 4-2 3v10H9V10L7 7zM7 7h10M12 13v2"/></svg></button><button class="ic" id="pause" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+  <div id="eye"><svg viewBox="0 0 64 34"><path d="M3 17C14 1 50 1 61 17 50 33 14 33 3 17z" fill="#17110cb8" stroke="#f7ead6" stroke-width="2.5"/><circle id="iris" cx="32" cy="17" r="4" fill="#ff5b3d"/></svg></div>
+  <div id="dot"></div><div id="toast" role="status"></div>
+  <button id="act" hidden><svg viewBox="0 0 24 24"><path d="M8 13V5.500a1.500 1.500 0 013 0V11m0-1V4a1.500 1.500 0 013 0v7m0-5a1.500 1.500 0 013 0v8c0 4-2 7-6 7-3 0-4.500-1.500-6-4l-2-4c-.8-1.600 1-2.600 2-1.500z"/></svg><span><b id="actt"></b><small id="acts"></small></span></button>
+  <div id="it"><button class="ic" id="ujam" hidden aria-label="Usar o bloqueador de câmeras"><svg viewBox="0 0 24 24"><path d="M4 8h10v7H4zM14 10l5-2v7l-5-2M4 20L20 4"/></svg><b>0</b></button><button class="ic" id="umeat" hidden aria-label="Jogar petisco para o cachorro"><svg viewBox="0 0 24 24"><path d="M9 9l6 6" stroke-width="4"/><circle cx="6" cy="8.500" r="2"/><circle cx="8.500" cy="6" r="2"/><circle cx="18" cy="15.500" r="2"/><circle cx="15.500" cy="18" r="2"/></svg><b>0</b></button></div>
+  <div id="joy" class="idle"><i></i></div>
+  <div id="br"><button id="bcr" aria-pressed="false"><svg viewBox="0 0 28 28"><circle cx="17" cy="6" r="3"/><path d="M16 10l-6 4 5 4-2 6M10 14l-4 5"/></svg><span>Agachar</span></button><button id="brun" aria-pressed="false"><i></i><svg viewBox="0 0 28 28"><circle cx="17" cy="5" r="3"/><path d="M15 9l-4 6 5 3 1 6M11 15l-3 5H4M14 10l5 3 4-1M13 9.500L8 10l-2 4"/></svg><span>Correr</span></button></div>
+</div>
+
+<style>
+#via{position:fixed;inset:0;background:#17110c;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:24px max(24px,5vw) max(34px,8dvh);gap:14px}#vnome{font-size:clamp(40px,9vw,76px)}#vbar{width:min(320px,80vw);height:6px;border-radius:3px;background:#f7ead633;overflow:hidden}#vbar i{display:block;height:100%;width:0;background:var(--sun);transition:width .2s}
+</style>
+<div id="via" hidden><div class="d" id="vnome"></div><div id="vbar"><i></i></div></div>
+
+<style>
+#veil{position:fixed;inset:0;background:#0d0805b0;display:flex;align-items:center;justify-content:center;padding:12px}
+#sheet{background:#231a13;width:100%;max-width:620px;max-height:calc(100dvh - 24px);overflow:auto;border-radius:16px;padding:22px 22px 0;overscroll-behavior:contain}
+#sheet h2{font-size:36px}#sheet p{margin:8px 0 0;font-size:16px;font-weight:500;max-width:36em}
+#sheet .cash{font-size:50px;color:var(--sun);margin:12px 0 0}
+#ups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 24px;margin-top:14px}
+.up{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:11px 0;border-top:1px solid #f7ead626}.up b{font-size:17px}.up span{font-size:14px;font-weight:500;line-height:1.3;grid-column:1}.up button{grid-row:1/3;grid-column:2;min-width:92px;min-height:46px;border-radius:9px;background:#f7ead6;color:var(--ink);font-weight:700;padding:0 10px}.up button:disabled{background:#f7ead61c;color:#f7ead6a8;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;position:sticky;bottom:0;background:#231a13;padding:16px 0 20px;margin-top:6px}.row .big{flex:2 1 200px}.sec{flex:1 1 130px;min-height:56px;border-radius:10px;background:#f7ead61f;padding:0 12px;font-size:15px}
+.topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 20px}#sheet .topo .cash{margin:0;font-size:42px}
+@media(max-height:460px){#sheet{padding:14px 20px 0;max-width:760px;max-height:calc(100dvh - 12px)}#veil{padding:6px}#sheet h2{font-size:30px}#sheet .topo .cash{font-size:34px}#sheet p{margin:4px 0 0;font-size:15px}#ups{margin-top:8px}.up{padding:8px 0}.row{padding:10px 0 12px;margin-top:2px}.row .big,.row .sec{min-height:46px}}
+</style>
+<div id="veil" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"></div></div>
+
+<script>addEventListener('error',e=>{const l=document.getElementById('load');if(l&&!l.dataset.ok)l.textContent=window.App?'Atualize o app Android System WebView na Play Store e abra o jogo de novo.':'Não consegui abrir a casa neste navegador. Recarregue a página para tentar de novo.'},true)</script>
+<script type="module" src="./jogo.js"></script>
+</body></html>

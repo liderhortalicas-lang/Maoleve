@@ -1,0 +1,57 @@
+// Banco: caixas eletrônicos, salão, guichês, gerência, sala de segurança e caixa-forte.
+import {obra} from './kit.js';
+const {PI,sin,cos,abs}=Math;
+export function build(){
+  const o=obra(24,12),{quad,box,surf,lathe,tube,col,glass,wall,door,win,quadro,piso,forro,painel,placa,mesa,loc,quadroluz,armarioaco,pc,estante,geladeira,pia,cadeirinha}=o,h=3.7,W={h,noskirt:1},A='azulm';
+  // externas
+  wall('x',18.08,0,8,.16,'creme','granito',[{c:4,w:2.0,y0:0,y1:2.6}],{h,trim:'latao',dP:4});wall('x',18.08,8,22,.16,'creme','granito',[win(11,3.4,.8,3.1,1),win(15,3.4,.8,3.1,1),win(19,3.4,.8,3.1,1)],{h,inside:-1,dP:4});
+  wall('z',-.08,0,12,.16,null,'branco',[],W);wall('z',-.08,12,18,.16,null,'creme',[],W);wall('z',22.08,0,8,.16,'branco',null,[],W);wall('z',22.08,8,18,.16,'creme',null,[],W);wall('x',-.08,0,22,.16,null,'branco',[],W);
+  piso(0,8,22,18,'marmorep');piso(0,0,22,8,'piso');forro(0,0,22,18,h);
+  // porta da rua
+  for(const x of[3.02,4.02]){box('latao',x,0,18.05,x+.04,2.56,18.11);box('latao',x+.92,0,18.05,x+.96,2.56,18.11);box('latao',x,2.48,18.05,x+.96,2.56,18.11);box('latao',x,0,18.05,x+.96,.1,18.11);glass.push([x+.04,.1,18.08,.88,2.38,'x'])}
+  quad('calcada',[-4,-.1,24],[30,0,0],[0,0,-5.84],{d:3});quad('asfalto',[-10,-.2,40],[42,0,0],[0,0,-16],{d:2});box('t4',-6,-.2,42,28,9,43,{d:2});
+  // divisórias
+  wall('z',8,11.92,18,.16,'creme','creme',[door(16.2,1.0,2.17)],{h,noskirt:1,trim:'latao'});wall('x',12,0,8.08,.16,'creme','creme',[],W);
+  wall('x',8,13.4,22,.16,'branco','creme',[door(14.25,.9,2.14)],W);wall('z',17,8.08,13.07,.14,'creme','creme',[door(9.1,.9,2.14)],{h,noskirt:1});wall('x',13,16.93,22,.14,'creme','creme',[win(19.4,3.6,1.0,2.5)],{h,noskirt:1,inside:1});
+  wall('z',15,0,7.92,.14,'branco','branco',[door(6.3,.9,2.14)],W);wall('x',4.6,0,15,.16,'branco','branco',[door(11.6,.98,2.16)],W);wall('z',17,0,7.92,.14,'branco','branco',[door(2.5,.86),door(6.2,.86)],W);wall('x',4.1,17,22,.12,'branco','branco',[],W);
+  wall('z',6.6,0,4.52,.42,'aco','branco',[{c:2.3,w:1.52,y0:0,y1:2.32}],{h,noskirt:1,trim:'aco'});for(const[a,b,c,d]of[[0,.0,6.39,.02],[0,4.5,6.39,4.52],[0,0,.02,4.52]])box('aco',a,0,b,c,h,d,{d:14});quad('aco',[0,.003,4.5],[6.39,0,0],[0,0,-4.48],{d:20});
+  // colunas revestidas
+  for(const[x,z]of[[11.5,13],[15.4,17.2],[9.2,17.2]]){box('granitoe',x-.28,0,z-.28,x+.28,h,z+.28,{b:.015,d:16,skip:'-y+y'});box('latao',x-.29,.0,z-.29,x+.29,.12,z+.29,{b:.004});col(x-.28,z-.28,x+.28,z+.28,h)}
+  // caixas eletrônicos
+  box(A,.2,0,12.08,7.6,2.7,12.3,{d:20,skip:'-z'});placa('CAIXA 24 HORAS',3.9,2.2,12.31,1.9,.475,'+z',{d:26});col(.2,12.08,7.6,12.3,2.7);for(const x of[1.2,2.9,4.6,6.3]){box('plasticob',x-.42,0,12.3,x+.42,1.0,12.86,{b:.02});box(A,x-.42,1.0,12.3,x+.42,1.95,12.62,{b:.02});surf('plasticob',(u,v)=>[x-.42+.84*u,1.0+.12*v,12.86-.24*v],1,1,.84,.27);box('luzledf',x-.24,1.28,12.62,x+.24,1.62,12.626,{d:22});box('preto',x-.18,1.75,12.62,x+.18,1.79,12.64);box('inox',x-.14,1.045,12.7,x+.02,1.075,12.78,{b:.003});box('preto',x-.16,.72,12.86,x+.16,.76,12.875);col(x-.42,12.3,x+.42,12.86,1.95)}
+  box('carpete',2.6,.001,14.0,5.4,.014,17.6,{b:.004,skip:'-y'});
+  // salão: guichês com vidro
+  box('granito',.0,1.02,7.7,13.35,1.07,8.55,{b:.006});box('nogueira',0,0,8.1,13.35,1.02,8.32,{d:20});box('latao',0,.1,8.32,13.35,.14,8.33);col(0,7.7,13.35,8.55,1.07);col(0,8.0,13.35,8.1,h,1.07);for(let i=0;i<=6;i++){const x=i*2.21;box('aluminio',x,1.07,8.0,x+.07,h,8.08,{b:.004})}box('aluminio',0,2.4,8.0,13.35,2.48,8.08);box(A,0,2.48,7.98,13.35,h,8.1,{d:14});for(let i=0;i<6;i++){glass.push([i*2.21+.07,1.3,8.04,2.14,1.1,'x']);box(A,i*2.21+.75,2.52,8.1,i*2.21+1.5,2.86,8.12,{b:.004});box('luzledf',i*2.21+.82,2.58,8.12,i*2.21+1.43,2.8,8.123,{d:16})}placa('BANCO AURORA',6.7,2.98,8.11,2.4,.6,'+z',{d:26});
+  for(let i=0;i<5;i++){const x=1.1+i*2.21;box('carvalho',x-.9,.72,7.0,x+.9,.76,7.72,{b:.005});box('carvalho',x-.9,0,7.05,x-.86,.72,7.7);box('carvalho',x+.86,0,7.05,x+.9,.72,7.7);col(x-.9,7.0,x+.9,7.72,.76);pc(loc(x-.3,7.7,'-z'),.76,.14)}
+  box('aluminio',13.33,0,7.9,13.42,h,8.1,{b:.004});
+  // fila de espera, tapete, bancos, mesa de abertura de conta
+  for(const x of[10,12.2,14.4])for(const z of[9.6,10.8]){lathe('latao',[[0,0],[.16,0],[.16,.015],[.03,.04],[.022,.06],[.022,.92],[.035,.95],[0,.97]],x,0,z,18);col(x-.1,z-.1,x+.1,z+.1,.95)}for(const z of[9.6,10.8])for(const x of[10,12.2])surf(A,(u,v)=>[x+2.2*u,.9-.05*v-.4*u*(1-u),z],14,1,2.2,.05,{d:16});
+  box('carpete',12.3,.001,13.6,21.2,.014,17.4,{b:.004,skip:'-y'});for(let k=0;k<2;k++)for(let i=0;i<5;i++)cadeirinha(13.4+i*.62,15.0+k*1.3,A,1);
+  mesa(18.0,14.2,19.8,15.0,.75,'nogueira','latao');pc(loc(18.7,15.0,'-z'),.75,.12);cadeirinha(18.4,13.75,'plastico',0);cadeirinha(19.3,15.5,A,1);
+  // gerência
+  box('carpetev',17.5,.001,9.0,21.4,.014,12.4,{b:.004,skip:'-y'});mesa(18.6,10.6,20.8,11.5,.76,'nogueira','latao');pc(loc(20.0,10.6,'+z'),.76,.14);box('nogueira',21.55,0,8.4,22,2.3,11.8,{b:.004,d:20});for(let i=0;i<4;i++)for(let j=0;j<3;j++)box(['vinhoc','azulm','verdes','couro'][(i+j)%4],21.5,.35+j*.62,8.5+i*.82,21.56,.75+j*.62,9.1+i*.82,{b:.004});col(21.5,8.4,22,11.8,2.3);quadro(19.6,1.5,8.09,1.3,.8,'arte2','x',1);placa('GERÊNCIA',16.92,2.25,9.1,.8,.2,'-x',{d:34});
+  // copa e sala de segurança
+  geladeira(loc(17.5,4.17,'+z'));pia(loc(19.0,4.17,'+z'),1.6,'lacab');mesa(19.4,6.3,20.8,7.1,.75,'lacab');cadeirinha(19.8,5.95,'plasticob',0);cadeirinha(20.4,7.4,'plasticob',1);
+  mesa(17.4,.1,20.8,.95,.75,'plasticob','aco');for(let i=0;i<5;i++){const x=17.8+i*.62;box('preto',x-.27,.95+(i%2)*.0,.12,x+.27,1.32,.16,{b:.004});box('luzledf',x-.25,.97,.16,x+.25,1.30,.163,{d:12});box('preto',x-.27,1.36,.12,x+.27,1.73,.16,{b:.004});box('tela',x-.25,1.38,.16,x+.25,1.71,.163)}quadroluz(loc(21.98,2.6,'-x'));armarioaco(loc(21.98,3.6,'-x'),.8,1.9,4);
+  // antessala e caixa-forte
+  placa('COFRE',6.82,2.6,2.3,1.6,.4,'+x',{d:26});placa('NÃO ENTRE',11.6,2.3,4.508,1.1,.275,'-z',{d:30});placa('NÃO ENTRE',11.6,2.3,4.692,1.1,.275,'+z',{d:30});for(let i=0;i<12;i++)box(i%2?'fita':'preto',7.0,.001,.3+i*.35,7.25,.004,.3+(i+1)*.35,{skip:'-y'});armarioaco(loc(14.2,.0,'+z'),1.2,2.0,5);
+  for(let k=0;k<2;k++){const z=k?4.5:.02,d=k?'-z':'+z';const l=loc(k?5.6:.5,z,d);l.B('aco',0,.1,0,5.1,2.5,.38,{b:.004});for(let i=0;i<15;i++)for(let j=0;j<8;j++){const a=.03+i*.337,y=.14+j*.292;l.B((i*7+j*5)%11===0?'latao':'inox',a,y,.38,a+.32,y+.275,.392,{b:.003,d:10})}l.C(0,0,5.1,.39,2.5)}
+  mesa(2.2,1.75,4.6,2.75,.85,'aco','aco');estante(.05,1.2,.55,3.3,2.0,4);
+  for(const[x,z,a,m]of[[4,15,1],[2,13.6,0],[6,17,0],[11,10.2,1],[15,10.4,0],[3,10.2,1],[14,15.5,0],[19,16,1],[19.5,11.9,1],[6,6.3,1],[12,6.3,0],[16,3.4,1],[19.4,2.2,1],[19.5,6,1],[10.4,2.3,1],[3.4,2.25,1]])painel(x,z,h,a,1.2,.6);
+  return o.fim()}
+export const PX=[0,0,.9,25,21];
+export const PROPS=[['plant.floor-tall',8.5,12.5,0,0,1.3],['plant.floor-tall',21.5,17.4,0,0,1.3],['plant.floor-tall',16.4,12.5,90,0,1.3],['plant.floor-tall',.45,17.5,40,0,1.3],['chair.arm-modern',19.7,9.7,0,0,.95],['chair.dining',19.1,12.1,180,0,.97],['chair.dining',20.3,12.1,170,0,.97],['chair.shell-stacking',1.1,6.4,0,0,.95],['chair.shell-stacking',3.3,6.4,15,0,.95],['chair.shell-stacking',5.5,6.4,-10,0,.95],['chair.shell-stacking',9.9,6.35,0,0,.95],['chair.shell-stacking',18.8,1.6,180,0,.95],['chair.shell-stacking',20.0,1.6,160,0,.95],['light.pendant-industrial',19.7,11.0,0,2.34,0]];
+export const LOOT=[['g1','Dinheiro do caixa 1','f:maco',1.55,7.35,10,.76,1,700,1500,1],['g2','Dinheiro do caixa 2','f:maco',3.8,7.35,-12,.76,1,700,1500,1],['g4','Dinheiro do caixa 4','f:maco',8.2,7.35,6,.76,1,700,1500,1],['ger','Escultura de latão','f:escultura',18.9,10.85,0,.76,.9,900,1700,2],['gn','Notebook da gerente','f:note',19.3,11.1,180,.76,1,700,1300,1],['hd','Gravador das câmeras','f:gravador',20.5,.55,180,.75,1,150,300,1],
+  ['p1','Pilha de dinheiro','f:pilha',2.7,2.2,0,.85,1,4200,6800,2],['p2','Pilha de dinheiro','f:pilha',3.4,2.25,90,.85,1,4200,6800,2],['b1','Barras de ouro','f:barras',4.15,2.1,15,.85,1,5200,8200,2],['b2','Barras de ouro','f:barras',.3,1.7,90,.755,1,5200,8200,2],['m1','Malote','f:malote',.3,2.8,90,.755,1,1800,3200,2],['m2','Malote','f:malote',.3,2.2,80,.145,1,1800,3200,2],['b3','Barras de ouro','f:barras',.3,2.45,90,1.37,1,5200,8200,2]];
+export const SEARCH=[['Estante da gerência',21.5,1.2,10,.8,'escrit'],['Arquivo de aço',14.2,1.0,.44,.6,'escrit'],['Armário da segurança',21.5,1.0,3.6,.6,'gaveta'],['Armário da copa',19.0,.5,4.7,.6,'cozinha'],['Gavetas alugadas',2.0,1.3,.42,.6,'joia'],['Gavetas alugadas',4.2,1.3,.42,.6,'joia'],['Gavetas alugadas',3.0,1.3,4.1,.6,'joia'],['Gavetas alugadas',5.0,1.3,4.1,.6,'joia']];
+export const ROOMS=[['Caixas eletrônicos',0,12,8,18],['Gerência',17,8,22,13],['Guichês',0,4.6,15,8],['Caixa-forte',0,0,6.6,4.6],['Antessala do cofre',6.6,0,15,4.6],['Corredor de serviço',15,0,17,8],['Sala de segurança',17,0,22,4.1],['Copa',17,4.1,22,8],['Salão',0,8,22,18]];
+export const FORA='Rua';
+export const SPOTS={start:[4,17,0],exit:[4,1.2,18.0]};
+export const DOORS=[['frente',8,16.68,90,-95,{nome:'Porta do salão',modo:'gazua',t:4}],['interna',13.85,8,0,95,{nome:'Porta dos funcionários',modo:'gazua',t:4}],['interna',15,6.7,90,90,{nome:'Corredor de serviço',modo:'aberta'}],['aco',11.12,4.6,0,95,{nome:'Antessala do cofre',modo:'gazua',t:5.5}],['interna',17,2.9,90,-90,{nome:'Sala de segurança',modo:'aberta'}],['interna',17,6.6,90,-90,{nome:'Copa',modo:'aberta'}],['interna',17,9.5,90,-90,{nome:'Gerência',modo:'gazua',t:3}],['portacofre',6.62,3.05,90,100,{nome:'Caixa-forte',modo:'broca',nivel:2,t:16}]];
+export const CAMERAS=[[.35,3.2,17.7,140,38,8.5],[21.6,3.3,17.6,-140,42,12],[13.0,3.2,4.95,-30,45,9],[14.6,3.2,4.3,-125,25,8],[21.6,3.2,8.4,-60,30,0]].filter(c=>c[5]);
+export const LASERS=[[8.3,.1,8.3,4.5,1.22,0],[9.7,.1,9.7,4.5,.5,3.0],[10.4,.1,10.4,4.5,1.22,0]];
+export const QUADRO={x:21.86,y:1.4,z:2.6,t:3,nome:'Quadro de luz'};
+export const COFRES=[{x:1.2,y:1.0,z:12.86,nome:'Caixa eletrônico',nivel:1,t:10,v:[2400,4200]},{x:4.6,y:1.0,z:12.86,nome:'Caixa eletrônico',nivel:1,t:10,v:[2400,4200]}];
+export const GUARDAS=[['seguranca',16,3]];
+export const PATROL=[[16,7],[16,1.2],[19,2.6],[14.2,6.2],[8,5.6],[2,5.6],[14.2,9.6],[10,11.4],[3,10.8],[12.5,14.4],[16.6,16],[20.6,13.7],[17.8,8.9],[9,14.5],[21,7.4],[12.6,2.6],[5.7,1.2]];
+export const INTRO='Há um vigia e câmeras. O quadro de luz fica na sala de segurança';

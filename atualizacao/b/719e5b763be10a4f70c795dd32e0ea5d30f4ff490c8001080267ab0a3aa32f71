@@ -1,0 +1,59 @@
+// Casa do tráfico: fachada de casa comum; dentro, sala da contagem, estufa e laboratório. Cenário de ficção, sem processo real.
+import {obra} from './kit.js';
+const {PI,sin,cos,floor}=Math;
+export function build(){
+  const o=obra(34,13),{quad,box,surf,lathe,tube,col,cols,wall,door,win,quadro,room,loc,fogao,geladeira,pia,privada,cadeirinha,mesa,estante,armarioaco,pe,arvore,placa,cama,painel}=o,DX=13,t=.15,F='bloco';
+  wall('x',12.07,0,5.65,t,'cinzac',F,[door(1.3,1.0,2.16),win(3.7,1.5,1.0,2.1,1)],{dP:DX,inside:-1});wall('x',12.07,5.65,10.15,t,'cinzac',F,[win(7.9,1.4,1.0,2.1,1)],{dP:DX,inside:-1});
+  wall('x',-.07,0,5.65,t,F,'branco',[door(3.3,.94,2.16),win(1.1,1.0,1.5,2.1)],{dN:DX,noskirt:1});wall('x',-.07,5.65,10.15,t,F,'cimento',[],{dN:DX});
+  wall('z',-.07,0,4.25,t,F,'branco',[win(2.2,1.0,1.5,2.1,1)],{dN:DX,noskirt:1});wall('z',-.07,4.25,7.15,t,F,'rosa',[win(5.7,1.1,1.1,2.1,1)],{dN:DX,tP:['azulejo',1.5],noskirt:1});wall('z',-.07,7.15,12,t,F,'cinzac',[win(9.6,1.6,1.0,2.1,1)],{dN:DX});
+  wall('z',10.07,0,2.95,t,'cimento',F,[],{dP:DX});wall('z',10.07,2.95,8.35,t,'folha',F,[],{dP:DX,noskirt:1});wall('z',10.07,8.35,12,t,'cinzac',F,[],{dP:DX});
+  wall('x',7.15,0,5.65,.1,'rosa','cinzac',[door(4.5,1.0,2.14)]);wall('x',4.25,0,5.65,.1,'branco','rosa',[door(1.2,.86)],{noskirt:1,tP:['azulejo',1.5]});
+  wall('z',5.65,0,2.95,.1,'branco','cimento',[door(1.6)],{noskirt:1});wall('z',5.65,2.95,4.25,.1,'branco','folha',[],{noskirt:1});wall('z',5.65,4.25,7.15,.1,'rosa','folha',[door(5.6)],{noskirt:1,tN:['azulejo',1.5]});wall('z',5.65,7.15,8.35,.1,'cinzac','folha',[],{noskirt:1});wall('z',5.65,8.35,12,.1,'cinzac','cinzac',[door(9.8)]);
+  wall('x',2.95,5.7,10,.1,'cimento','folha',[],{noskirt:1});wall('x',8.35,5.7,10,.1,'folha','cinzac',[],{noskirt:1});
+  room(0,7.15,5.65,12,'cimento');room(0,4.25,5.65,7.15,'piso');room(0,0,5.65,4.25,'cimento');room(5.65,0,10,2.95,'cimento');room(5.65,2.95,10,8.35,'cimento');room(5.65,8.35,10,12,'cimento');
+  box('cimento',-.4,2.73,-.5,10.5,2.95,12.7,{d:6});for(const q of[[-.4,12.14,10.9,.56],[-.4,-.5,10.9,.36],[-.4,-.14,.26,12.28],[10.15,-.14,.35,12.28]])quad('t4',[q[0],2.71,q[1]],[q[2],0,0],[0,0,q[3]],{d:6});
+  for(const[x,z]of[[-.07,-.07],[10.07,-.07],[-.07,12.07],[10.07,12.07]])o.canto(x,z,.15,F);
+  // terreno
+  quad('terra',[-1.6,-.05,17],[13.4,0,0],[0,0,-4.93],{d:9});quad('cimento',[-1.6,-.05,12.07],[1.53,0,0],[0,0,-12.14],{d:8});quad('terra',[-1.6,-.05,-.07],[13.4,0,0],[0,0,-3.9],{d:9});quad('terra',[10.15,-.05,12.07],[1.65,0,0],[0,0,-12.14],{d:6});box('cimento',.6,-.05,12.14,2.0,0,12.9,{b:.01,d:12});
+  const mu=(ax,p,a,b,q=[])=>wall(ax,p,a,b,.14,'bloco','bloco',q,{h:2.3,dN:7,dP:7,noskirt:1,trim:'cimento'});mu('z',-1.67,-4,17.1);mu('z',11.87,-4,17.1);mu('x',-4.04,-1.6,11.8);mu('x',17.07,-1.6,11.8,[{c:8.6,w:1.2,y0:0,y1:2.3}]);
+  box('aluminio',8.01,.02,17.05,9.19,2.25,17.08,{b:.004,d:8});box('aluminio',8.0,1.1,17.03,9.2,1.16,17.1,{d:8});quad('cimento',[-4,-.06,22],[20,0,0],[0,0,-4.86],{d:3});
+  arvore(2.8,15.2,-.05,4.6,1.7,5,22);arvore(10.9,2,-.05,5.2,1.8,9,22);for(const[x,z,s]of[[10.5,13.4,.4],[10.7,14.1,.35],[10.2,14.3,.38]])surf('plastico',(u,v)=>{const p=u*2*PI,q=v*2*PI;return[x+cos(p)*(s*.7+.1*cos(q)),.05+.1*sin(q),z+sin(p)*(s*.7+.1*cos(q))]},16,8,1.6,.5,{d:8});
+  box('papelao',4.4,-.05,13.0,5.1,.45,13.6,{b:.01,d:9});box('papelao',5.2,-.05,12.9,5.8,.35,13.4,{b:.01,d:9});
+  for(let i=0;i<7;i++)box('cimento',-1.55+(i%2)*.42,-.05+floor(i/2)*.2,-3.8+0*i,-1.15+(i%2)*.42,.14+floor(i/2)*.2,-3.6,{b:.004,d:9});
+  // sala da contagem
+  mesa(1.9,9.0,3.7,10.1,.76,'nogueira','aco');cadeirinha(2.4,8.65,'plasticob',0);cadeirinha(3.2,10.45,'plasticob',1);{const l=loc(5.58,10.95,'-x');l.B('nogueira',-.5,.0,.02,.5,.45,.4,{b:.006});l.C(-.5,0,.5,.42,.47)}
+  box('tapete',.4,.002,10.2,1.8,.014,11.7,{b:.004,skip:'-y'});for(const[x,y,z]of[[3.2,.0,7.5],[2.72,.0,7.46]])box('papelao',x-.2,y,z-.2,x+.2,.36,z+.2,{b:.008,col:1});quadro(.011,1.4,8.2,.6,.45,'arte1','z',-1);
+  for(const x of[2.95,4.45]){box('plastico',x-.02,1.0,11.96,x+.02,2.1,11.985);}surf('plastico',(u,v)=>[2.9+1.6*u,1.02+1.1*v,11.93+.02*sin(u*14+v*5)],16,6,1.6,1.1,{d:14}); // lona preta tapando a janela
+  // cozinha
+  pia(loc(1.0,4.31,'+z'),1.5,'laca');fogao(loc(2.3,4.31,'+z'));geladeira(loc(.0,6.75,'+x'),'lacab',1.5);
+  // estufa: bancadas baixas, paredes de folha metálica, luminárias, ventilador e tubos
+  for(const x of[6.0,7.45,8.9])for(let k=0;k<5;k++){const z=3.55+k*.98,X=x+.35;if((x<7&&k===2)||(x>7&&x<8&&k===1)||(x>8&&k===3)||(x<7&&k===4)||(x>7&&x<8&&k===3)||(x>8&&k===0))continue;pe(X,z,.0,.95+.2*sin(k*2.3+x),floor(k*3+x*7)+1);col(X-.2,z-.2,X+.2,z+.2,.8)}
+  for(const x of[6.35,7.8,9.25]){for(const z of[4.6,6.7]){box('aluminio',x-.2,2.06,z-.55,x+.2,2.14,z+.55,{b:.01,d:12});quad('cultivo',[x-.15,2.055,z-.5],[.3,0,0],[0,0,1.0],{d:6});for(const e of[-.4,.4])tube('corda',[x,2.14,z+e],[x,2.7,z+e],.005,4)}tube('plastico',[x,.05,3.2],[x,.05,8.1],.018,6)}
+  surf('folha',(u,v)=>{const a=u*2*PI;return[5.9+4.0*v,2.45+.13*cos(a),8.05+.13*sin(a)+.02*sin(v*70)]},14,40,.8,4,{d:12});lathe('plastico',[[.22,0],[.24,.02],[.24,.3],[.22,.32]],9.65,2.3,7.4,18,{d:10});lathe('barril',[[0,0],[.29,0],[.3,.03],[.29,.3],[.305,.32],[.29,.34],[.29,.6],[.305,.62],[.29,.64],[.3,.88],[.27,.88],[.27,.8],[0,.8]],9.6,0,8.0,20,{d:12});col(9.3,7.7,9.9,8.3,.9);
+  // laboratório: duas bancadas com vidraria, tambores, prateleira, exaustor
+  mesa(.35,.55,2.2,1.35,.86,'inox','aco');mesa(3.0,2.3,4.9,3.2,.86,'inox','aco');const vid=(x,y,z,h,r)=>{lathe('vidrob',[[r,0],[r*1.02,.008],[r*.3,h*.72],[r*.3,h],[r*.36,h*1.01]],x,y,z,16,{d:14});lathe('liquido',[[0,.004],[r*.96,.004],[r*.72,h*.25],[0,h*.25]],x,y,z,16,{d:12})};
+  for(const[x,z,h,r]of[[.6,.8,.24,.08],[.85,1.05,.18,.06],[1.8,.75,.28,.09],[4.55,2.55,.24,.08],[4.65,2.95,.17,.06],[3.2,2.9,.2,.07]])vid(x,.86,z,h,r);for(const[x,z]of[[1.25,.85],[3.6,2.5]]){box('plasticob',x-.13,.86,z-.11,x+.13,.93,z+.11,{b:.01,d:16});lathe('inox',[[.0,.07],[.09,.07],[.09,.08],[0,.08]],x,.86,z,18);lathe('inox',[[.1,.08],[.105,.085],[.11,.24],[.105,.24],[.1,.1],[0,.095]],x,.86,z,20,{d:16})}
+  tube('inox',[1.55,.86,1.1],[1.55,1.5,1.1],.008,6);tube('inox',[1.55,1.4,1.1],[1.8,1.4,.9],.006,5);
+  for(const[x,z,m]of[[5.2,.45,'barril'],[4.55,.42,'barril'],[4.9,.95,'azulm'],[.4,3.7,'barril'],[1.0,3.75,'plasticob']]){lathe(m,[[0,0],[.29,0],[.3,.03],[.29,.3],[.305,.32],[.29,.34],[.29,.6],[.305,.62],[.29,.64],[.3,.88],[.27,.9],[0,.9]],x,0,z,20,{d:14});col(x-.27,z-.27,x+.27,z+.27,.9)}
+  estante(.03,1.75,.45,3.2,2.0,4);for(let i=0;i<12;i++){const y=[.15,.77,1.39][i%3],z=1.9+floor(i/3)*.32;lathe(['plasticob','plasticob','vidrob','lacab'][i%4],[[0,0],[.08,0],[.085,.02],[.085,.2],[.05,.24],[.04,.29],[0,.29]],.24,y,z,14,{d:12})}
+  box('inox',2.95,1.95,2.25,4.95,2.1,3.25,{b:.01,d:14});box('inox',3.8,2.1,2.6,4.1,2.7,2.9,{d:12,skip:'+y'});placa('NÃO ENTRE',1.2,2.2,4.312,.9,.225,'+z',{d:30});
+  // depósito e quarto
+  estante(6.2,.05,9.6,.55,2.0,4);for(let i=0;i<14;i++){const y=.145+floor(i/5)*.62,x=6.3+(i%5)*.66;box(i%3?'papelao':'plastico',x,y,.1,x+.5,y+.3+(i%2)*.1,.5,{b:.008})}for(let i=0;i<3;i++)surf('lona',(u,v)=>{const a=-u*2*PI,b=(v-.5)*PI;return[8.0+i*.62+cos(a)*cos(b)**.6*.3,.16+sin(b)*.16+0*i,2.35+sin(a)*cos(b)**.6*.42]},16,8,1.2,.5,{d:12});col(7.7,1.95,9.6,2.8,.35);
+  cama(loc(9.98,10.6,'-x'),.95,1.9,'nogueira','edredom');o.roupeiro(loc(7.2,8.41,'+z'),1.5,2.0,'nogueira',3);
+  // lâmpadas nuas
+  for(const[x,z]of[[2.8,9.5],[2.6,2.2],[7.8,1.5],[2.9,5.7],[7.6,10.4]]){tube('corda',[x,2.7,z],[x,2.3,z],.004,4);lathe('bulbo',[[0,-.05],[.03,-.035],[.045,0],[.03,.04],[.015,.06]],x,2.24,z,14,{k:2})}
+  return o.fim()}
+export const PX=[-1.6,-4,.75,19,29];
+export const PROPS=[['sofa.three-seat',.55,8.6,-90,0,1.0,.86],['chair.dining',1.5,2.0,20,0,.97],['chair.dining',4.0,3.75,0,0,.97],['table.coffee-industrial',1.1,10.9,0,.014,.64],['ottoman.round',4.6,8.9,0,0,.6]];
+export const LOOT=[['din','Dinheiro da contagem','f:pilha',2.7,9.45,8,.76,.9,1800,3400,1],['pk1','Pacotes lacrados','f:pacote',3.35,9.75,60,.76,1,1100,2000,1],['bal','Balança','f:balanca',2.2,9.8,10,.76,1,120,300,1],['tv','TV de 50 polegadas','f:tv',5.38,10.95,90,.45,.95,700,1100,3],
+  ['m1','Vaso de maconha','f:muda',6.35,5.51,0,0,1,700,1200,2],['m2','Vaso de maconha','f:muda',7.8,4.53,40,0,1.1,700,1200,2],['m3','Vaso de maconha','f:muda',9.25,6.49,80,0,1,700,1200,2],['m4','Vaso de maconha','f:muda',6.35,7.47,120,0,1.05,700,1200,2],['m5','Vaso de maconha','f:muda',7.8,6.49,200,0,.95,700,1200,2],['m6','Vaso de maconha','f:muda',9.25,3.55,250,0,1,700,1200,2],
+  ['pk2','Pacotes do laboratório','f:pacote',4.0,2.65,15,.86,1,1300,2300,1],['pk3','Pacotes do laboratório','f:pacote',2.0,1.15,-20,.86,1,1300,2300,1],['vd','Vidraria do laboratório','f:vidraria',4.4,2.95,30,.86,1,300,650,1],['bl2','Balança de precisão','f:balanca',3.35,2.62,0,.86,1,250,500,1],['gr','Dinheiro escondido','f:maco',7.4,.32,0,.79,1,800,1600,1]];
+export const SEARCH=[['Guarda-roupa',6.8,1.1,8.95,.7,'dinheiro'],['Guarda-roupa',7.6,1.1,8.95,.7,'roupa'],['Armário da pia',1.0,.5,4.85,.6,'cozinha'],['Caixas do depósito',8.8,.9,.5,.8,'dinheiro'],['Sacos de lona',8.6,.3,2.3,.7,'dinheiro'],['Geladeira',.6,.9,6.75,.6,'nada']];
+export const ROOMS=[['Sala',0,7.15,5.65,12],['Cozinha',0,4.25,5.65,7.15],['Laboratório',0,0,5.65,4.25],['Depósito',5.65,0,10,2.95],['Estufa',5.65,2.95,10,8.35],['Quarto',5.65,8.35,10,12]];
+export const FORA='Quintal';
+export const SPOTS={start:[8.6,16.4,20],exit:[8.6,1.2,17.0]};
+export const DOORS=[['frente',.815,12.07,0,-95,{nome:'Porta da frente',modo:'gazua',t:3.6}],['fundos',2.84,-.07,0,95,{nome:'Porta do laboratório',modo:'gazua',t:5}],['interna',.8,4.25,0,95,{nome:'Laboratório',modo:'aberta'}],['interna',5.65,6.0,90,90,{nome:'Estufa',modo:'aberta'}],['interna',5.65,2.0,90,90,{nome:'Depósito',modo:'forca',t:1.6}]];
+export const GUARDAS=[['tr1',3.0,8.2,[0,1,12,16,2]],['tr2',8.5,5.2,[3,4,5,7,8,9]]];
+export const DONOS='trafico'; // ao perceber, começam a tirar as coisas; sobra o que eles não levaram
+export const PATROL=[[4.4,9.6],[1.3,9.0],[4.5,6.0],[2.8,5.7],[1.2,3.2],[2.7,1.6],[3.9,1.2],[6.2,5.6],[8.5,5.0],[8.5,7.6],[7.0,3.3],[6.6,1.6],[6.8,10.0],[3.6,-1.6],[-.8,3],[-.8,10],[5.6,14.5]];
+export const INTRO='Dois homens tomam conta. A porta dos fundos dá direto no laboratório';
