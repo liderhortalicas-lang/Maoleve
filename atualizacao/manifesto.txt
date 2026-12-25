@@ -1,5 +1,5 @@
 maoleve 1
-v 14
+v 15
 nome 3.7
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
