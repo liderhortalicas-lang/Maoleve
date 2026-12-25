@@ -1,13 +1,13 @@
 maoleve 1
-v 20
-nome 0.1.7
+v 21
+nome 0.1.8
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Câmera por cima do ombro e personagem de agasalho, máscara e bolsa (primeira pessoa num botão)
-novo Sol forte, céu azul e cores vivas na cidade inteira, com roupas para comprar
-novo Rotatórias, esquinas curvas, canal e lago sinuosos, mapa novo, bússola e casas de arma
-novo Abre mais rápido: os lugares já chegam prontos
+novo Cinco carros novos nas ruas: compacto, sedã, furgão, micro-ônibus e esportivo, cada um com velocidade e valor no desmanche
+novo Chuva com chão molhado, relâmpago e trovão: a rua esvazia e enxergam menos você
+novo Pedestres com roupas, tons de pele e cabelos variados
+novo Mais leve: carro de longe em um desenho só e modo de 30 quadros firmes
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f c4ce1a9d6b41681dfba0d3ba8a25cd50b986f5e9efc87c8d130359d9feb53fc1 15917 bases.js
 f bcb7f7eab3a5e7d2a3b907e864b893cde56af6e20ce9685f410647bc1b88bad7 53138 kit.js
@@ -19,14 +19,14 @@ f 7025247866b6b40212e473011a60c81fa07ad63af0c69fb352675e429d7bcf2c 3227925 pele.
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f 5d2071ee2ee22db127645c6a22a6c6b5308f302aa261f89271b614fcdb2cc67a 16888 planta.js
-f 6ae124925597380af1323de66f5e8217b6ff764d618370d58ef7a1649dab0192 297934 jogo.js
+f f4cf47292f18587e9ea37bf09ad656011fe6241ab5d9ac9babde4d9e0a66d625 311128 jogo.js
 f e63c742b31e5e8738293f7975d2868e4b576a331e73b72d997b1c307f7fd3e03 23911 index.html
 f 0001ea203d10edefcb09dd7ff7156f11c07bd5954062a07c3791a4e5b5f7958d 7005 armas.js
-f 2ac9337920917d6dfff056eaae89f0d07d37ed4d03576a7b067d367bb5e0f62b 1081 creditos.txt
+f e24c1a03edaaf57e037e8723ef3608bfc2ce3e55a33d1e6709a765d62f92fd8b 1372 creditos.txt
 f 1e8cfbbb837bfe78db4def1f0255b3ee6d998ef491e49704aa692e71dc81ceae 9117 joalheria.js
 f 17275667a4924df8e5a92726c33ba3ba3f2e2d8be9546f403ebd3feed73c551d 10803 delegacia.js
 f dd1bb7658eee263bdb979235d1a04feb273ae71b21c595e769e5f5619b6a2dff 11233627 moldes.gz
-f 8f63132043601d1913a51a3d5e11a5204a5d083d067105f04a7063632b21f737 834081 carros.json
+f 0177aa78eaeef6c2cb3d19f82707515fc9d2c982c4f9900586758616574d49f1 1849431 carros.json
 f d6a0382d6e42d07297325db732b8c54f5f5b6c8bddc3785cfcb2d1377b63ba73 5314579 cidade.gz
 f b20d1db064396ca0fd831f9a67ef2eb41f0408df5a67c61e417e19a31fa167dc 637 camadas.js
 f 483993d5e49b9185b22614addda21132977563a73cedd2606109a5190fd11c74 10814 trafico.js
