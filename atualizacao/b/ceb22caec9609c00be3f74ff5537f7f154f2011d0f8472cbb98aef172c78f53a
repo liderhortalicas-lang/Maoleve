@@ -57,7 +57,7 @@ let px=min(devicePixelRatio||1,touch?1.6:2);
 const size=()=>{const w=innerWidth,h=innerHeight;R.setPixelRatio(px);R.setSize(w,h,false);cam.aspect=w/h;const hf=74*PI/180,v=2*Math.atan(Math.tan(hf/2)/cam.aspect)*180/PI;cam.fov=clamp(v,52,82);cam.updateProjectionMatrix();document.documentElement.style.setProperty('--k',min(1.45,max(.84,min(h/392,w/850))).toFixed(3))};addEventListener('resize',size);size();
 
 /* ---------- carga: progresso no começo, texturas entrando e saindo conforme a distância ---------- */
-const BYTES=79373103;let got=0;const prog=t=>{$('bar').firstElementChild.style.width=min(100,got/BYTES*100)+'%';if(t)$('load').textContent=t};
+const BYTES=81815228;let got=0;const prog=t=>{$('bar').firstElementChild.style.width=min(100,got/BYTES*100)+'%';if(t)$('load').textContent=t};
 // arquivo grande vem em pedaços (fp/partes.mjs): cada um é aberto e colado no lugar, quatro por vez, sem guardar tudo duas vezes na memória
 const getPartes=async P=>{const B=new Uint8Array(P.n);let i=0;if(P.h)B.set(Uint8Array.from(atob(P.h),c=>c.charCodeAt(0)));const vez=async()=>{while(i<P.p.length){const[f,o]=P.p[i++],b=new Uint8Array(await getBin('./partes/'+f+'.gz'));if(!P.h)B.set(b,o);else{let a=0;const n=min(P.G,P.c-o);for(const[l,t]of P.niv){B.set(b.subarray(a,a+n*t),l+o*t);a+=n*t}}}};await Promise.all([vez(),vez(),vez(),vez()]);return B.buffer};
 const getBin=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);const b=await r.arrayBuffer();got+=b.byteLength;prog();return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()};
@@ -130,7 +130,7 @@ varying vec3 vT;varying vec2 vE;
 #ifdef BK_P
 varying vec3 vW;
 #endif
-#if defined(BK_EU)||defined(BK_GT)
+#if defined(BK_EU)||defined(BK_GT)||defined(BK_RP)
 varying vec3 vQ;
 #endif
 #ifdef BK_I
@@ -186,7 +186,7 @@ vT=vec3(uv,floor(aR.z*255.+.5));vE=vec2(aR.w*2.55,aK.w*12.);
 #ifdef BK_P
 vW=position;
 #endif
-#if defined(BK_EU)||defined(BK_GT)
+#if defined(BK_EU)||defined(BK_GT)||defined(BK_RP)
 vQ=position;
 #endif
 #ifdef BK_I
@@ -238,7 +238,7 @@ uniform vec3 uC[6];
 #ifdef BK_SK
 varying vec4 vSk;uniform vec3 uSa;uniform vec3 uSb;uniform vec3 uSc;uniform vec4 uSt;
 #endif
-#ifdef BK_EU
+#if defined(BK_EU)||defined(BK_RP)
 varying vec3 vQ;uniform vec4 uEu;uniform vec3 uR1;uniform vec3 uR2;uniform vec3 uR3;
 #endif
 #ifdef BK_GT
@@ -264,6 +264,11 @@ tv=texture(tV,vec3(vC.xy,abs(vC.z)-1.));diffuseColor.rgb=tv.rgb+max(0.,tv.a-.25)
 #endif
 #ifdef BK_MT
 tv=texture(tV,vec3(vC.xy,floor(vC.z+.1)));diffuseColor.rgb*=tv.rgb;
+#ifdef BK_RP
+{float rp=smoothstep(.46,.52,tv.a),ax=abs(vQ.x);diffuseColor.rgb=mix(diffuseColor.rgb,tv.rgb*2.*(vQ.y>uEu.x?uR1:uR3),rp);
+if(uR2.x>=0.){float br=(1.-rp)*smoothstep(.34,.55,dot(tv.rgb,vec3(.33)))*(1.-smoothstep(.10,.22,(max(tv.r,max(tv.g,tv.b))-min(tv.r,min(tv.g,tv.b)))))*step(.12,vQ.y)*step(vQ.y,uEu.y);diffuseColor.rgb=mix(diffuseColor.rgb,uR2*tv.g*1.3,br);}
+if(uEu.w>.5&&rp<.5){if(vQ.y>uEu.y){vec2 o=vec2(ax/.062,(vQ.y-uEu.z)/.0175);if(vQ.z<.02||dot(o,o)>1.){float t2=.75+.25*sin(vQ.y*900.)*sin(atan(vQ.z,vQ.x)*60.);diffuseColor.rgb=vec3(.017,.017,.020)*t2*(vQ.z>.02&&dot(o,o)<1.35?.5:1.);}}else if(ax>.62)diffuseColor.rgb=vec3(.020,.020,.022);}}
+#endif
 #endif
 #ifdef BK_K
 diffuseColor.rgb*=vK;
@@ -332,6 +337,9 @@ roughnessFactor=mix(mix(.07,.86,min(1.,tv.a*4.)),.24,clamp(tv.a*4.-1.,0.,1.));me
 #endif
 #ifdef BK_MT
 metalnessFactor=step(.5,tv.a);roughnessFactor=clamp((tv.a-.5*metalnessFactor)*2.,.16,1.);metalnessFactor*=.85;
+#ifdef BK_TG
+metalnessFactor=0.;
+#endif
 #endif
 #ifdef BK_K
 roughnessFactor*=vR.x;metalnessFactor=vR.y;
@@ -589,9 +597,16 @@ function preparaProgramas(){// vidro de dois lados desenhado uma vez só: em dua
 let PES=null;const modelo={},NOMET=['position','quaternion','scale'];
 const sombraMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'varying vec2 v;void main(){v=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;void main(){gl_FragColor=vec4(0.,0.,0.,.62*(1.-smoothstep(.08,.5,length(v))));}'}),sombraG=new THREE.CircleGeometry(.42,20);
 function abrePessoas(B){const[D,o]=cabeca(B);PES={D,o,B}}
-function modeloGente(k){if(modelo[k])return modelo[k];const{D,o,B}=PES,m=D.m[k],V=(T,a,n)=>new T(B,o+a,n),n=m.nv,A={position:attr(V(Float32Array,m.g.p,n*3),3),normal:attr(V(Int8Array,m.g.n,n*4),4,true),uv:attr(V(Float32Array,m.g.u,n*2),2),skinIndex:attr(V(Uint8Array,m.g.j,n*4),4),skinWeight:attr(V(Uint8Array,m.g.w,n*4),4,true),aK:attr(V(Uint8Array,m.g.k,n*4),4,true),aR:attr(V(Uint8Array,m.g.r,n*4),4,true)};
+// quem ganhou corpo novo (fp/gente2.py): policiais, seguranças, tráfico e bando
+const GMY={},GTEX={value:new THREE.DataArrayTexture()},CORPO={eu:'jogador',p1:'pedm1',p2:'pedh1',p3:'pedh2',p4:'pedm2',pa:'policial',pb:'policial',seguranca:'seguranca',tr1:'gangue',tr2:'bandido',bandido:'bandido'};
+async function abreGente(){const B=await getBin('./frota/gente.gz'),[D,o]=cabeca(B);await enviaPilha(GTEX,D.tex,D.n,FRACO?1:0,FRACO?1:2,await semETC(),(k,l)=>{let a=o+D.geo;for(let q=0;q<l;q++)a+=D.tex[q][1]*D.n;return new Uint8Array(B,a+k*D.tex[l][1],D.tex[l][1])});
+  for(const k in D.m){const m=D.m[k],n=m.nv,P=new Int16Array(B,o+m.p,n*4),U=new Uint16Array(B,o+m.u,n*2),p=new Float32Array(n*3),u=new Float32Array(n*2);for(let v=0;v<n;v++){for(let e=0;e<3;e++)p[v*3+e]=P[v*4+e]/14000;u[v*2]=U[v*2]/65535*.9998+.0001+2*m.lay;u[v*2+1]=U[v*2+1]/65535}
+    const A={position:attr(p,3),normal:attr(new Int8Array(B.slice(o+m.n,o+m.n+n*4)),4,true),uv:attr(u,2),skinIndex:attr(new Uint8Array(B.slice(o+m.j,o+m.j+n*4)),4),skinWeight:attr(new Uint8Array(B.slice(o+m.w,o+m.w+n*4)),4,true)};
+    GMY[k]={mt:1,m,an:[],geo:m.l.map(([c,a])=>{const g=new THREE.BufferGeometry();for(const q in A)g.setAttribute(q,A[q]);g.setIndex(attr(new Uint16Array(B.slice(o+a,o+a+c*2)),1));g.boundingSphere=new THREE.Sphere(V3(0,.9,0),1.6);return g}),ib:m.joints.map((_,i)=>new THREE.Matrix4().fromArray(new Float32Array(B.slice(o+m.ibm+i*64,o+m.ibm+i*64+64))))}}}
+const clipesDe=(m,V)=>m.an.map(a=>new THREE.AnimationClip(a.n,-1,a.t.map(([b,t,c,x,y,st])=>new(t===1?THREE.QuaternionKeyframeTrack:THREE.VectorKeyframeTrack)(b+'.'+NOMET[t],V(Float32Array,x,c),V(Float32Array,y,c*(t===1?4:3)),st?THREE.InterpolateDiscrete:THREE.InterpolateLinear))));
+function modeloGente(k){if(GMY[CORPO[k]])return GMY[CORPO[k]];if(modelo[k])return modelo[k];const{D,o,B}=PES,m=D.m[k],V=(T,a,n)=>new T(B,o+a,n),n=m.nv,A={position:attr(V(Float32Array,m.g.p,n*3),3),normal:attr(V(Int8Array,m.g.n,n*4),4,true),uv:attr(V(Float32Array,m.g.u,n*2),2),skinIndex:attr(V(Uint8Array,m.g.j,n*4),4),skinWeight:attr(V(Uint8Array,m.g.w,n*4),4,true),aK:attr(V(Uint8Array,m.g.k,n*4),4,true),aR:attr(V(Uint8Array,m.g.r,n*4),4,true)};
   const geo=m.l.map(([c,a])=>{const g=new THREE.BufferGeometry();for(const q in A)g.setAttribute(q,A[q]);g.setIndex(attr(V(Uint16Array,a,c),1));g.boundingSphere=new THREE.Sphere(V3(0,.9,0),1.6);return g});
-  const an=m.an.map(a=>new THREE.AnimationClip(a.n,-1,a.t.map(([b,t,c,x,y,st])=>new(t===1?THREE.QuaternionKeyframeTrack:THREE.VectorKeyframeTrack)(b+'.'+NOMET[t],V(Float32Array,x,c),V(Float32Array,y,c*(t===1?4:3)),st?THREE.InterpolateDiscrete:THREE.InterpolateLinear))));
+  const an=clipesDe(m,V);
   return modelo[k]={geo,an,m,ib:m.joints.map((_,i)=>new THREE.Matrix4().fromArray(V(Float32Array,m.ibm+i*64,16)))}}
 // o sol desenha o volume do corpo: quanto a pessoa está no sol vira uma luz com direção
 const uSd={value:V3(...SUN)},solG=(v,a)=>{a*=1-CL.v;const s=a*TOM.f.y*2.2;v.set(1.06*s,s,.86*s,1-.38*a*passo(.3,.9,TOM.f.y))};
@@ -609,18 +624,22 @@ function esqueleto(m){const k=m.skeleton,n=k.bones.length,h=ceil(n/4),a=new Floa
       x=r1*b0+r5*b1+r9*b2;y=r1*b4+r5*b5+r9*b6;z=r1*b8+r5*b9+r9*b10;w=r1*b12+r5*b13+r9*b14+r13;a[o+4]=x*i0+y*i1+z*i2;a[o+5]=x*i4+y*i5+z*i6;a[o+6]=x*i8+y*i9+z*i10;a[o+7]=x*i12+y*i13+z*i14+w;
       x=r2*b0+r6*b1+r10*b2;y=r2*b4+r6*b5+r10*b6;z=r2*b8+r6*b9+r10*b10;w=r2*b12+r6*b13+r10*b14+r14;a[o+8]=x*i0+y*i1+z*i2;a[o+9]=x*i4+y*i5+z*i6;a[o+10]=x*i8+y*i9+z*i10;a[o+11]=x*i12+y*i13+z*i14+w}
     k.boneTexture.needsUpdate=true}}
-async function pessoa(k,kx='',ex={}){const uSo={value:new THREE.Vector4(0,0,0,1)};const M=modeloGente(k),uC={value:CB()},cena=new THREE.Group(),O=M.m.bones.map(([n,p,t,r,s])=>{const b=new THREE.Bone();b.name=n;b.position.fromArray(t);b.quaternion.fromArray(r);b.scale.fromArray(s);return b});M.m.bones.forEach((b,i)=>(b[1]<0?cena:O[b[1]]).add(O[i]));
-  const mat=mk('A K TA TG'+kx,{color:0xffffff,roughness:1,metalness:1,alphaTest:.5},'dentro',{uC,tA:PELE.A,tN:PELE.N,uSo,uSd,...ex}),malha=new THREE.SkinnedMesh(M.geo[0],mat);malha.frustumCulled=false;cena.add(malha);cena.updateMatrixWorld(true);malha.bind(new THREE.Skeleton(M.m.joints.map(i=>O[i]),M.ib),new THREE.Matrix4());esqueleto(malha);
-  const root=new THREE.Group();root.add(cena);root.visible=false;const mx=new THREE.AnimationMixer(cena),cl={};let an=M.an;if(!an.length){const h=cena.getObjectByName('Hips'),y=h?h.position.y:.97;an=M.anA||(M.anA=clips.map(c=>{const n=c.clone();for(const t of n.tracks)if(/Hips\.position/.test(t.name))t.values=t.values.map(v=>v*y/clips.y);return n}))}else if(k==='pa'&&!clips){clips=an;clips.y=cena.getObjectByName('Hips').position.y}
+const DEDO=/(Hand(Thumb|Index|Middle|Ring|Pinky)\d|Eye|Jaw|_End)\.(quaternion|position|scale)$/;
+async function pessoa(k,kx='',ex={}){const uSo={value:new THREE.Vector4(0,0,0,1)};if(!clips){const{D,o,B}=PES,m=D.m.pa;clips=clipesDe(m,(T,a,n)=>new T(B,o+a,n));clips.y=m.bones.find(b=>b[0]==='Hips')[2][1]}const M=modeloGente(k);let ur=null;if(M.mt&&M.m.cint&&!/RP/.test(kx)){ur=uRoupa(CORPO[k]);kx=' RP';ex={...ex,...ur}}const uC={value:CB()},cena=new THREE.Group(),O=M.m.bones.map(([n,p,t,r,s])=>{const b=new THREE.Bone();b.name=n;b.position.fromArray(t);b.quaternion.fromArray(r);b.scale.fromArray(s);return b});M.m.bones.forEach((b,i)=>(b[1]<0?cena:O[b[1]]).add(O[i]));
+  const mat=M.mt?mk('A MT TG'+(/RP/.test(kx)?kx:''),{color:0xffffff,roughness:1,metalness:1},'dentro',{uC,tV:GTEX,uSo,uSd,...ex}):mk('A K TA TG'+kx,{color:0xffffff,roughness:1,metalness:1,alphaTest:.5},'dentro',{uC,tA:PELE.A,tN:PELE.N,uSo,uSd,...ex}),malha=new THREE.SkinnedMesh(M.geo[0],mat);malha.frustumCulled=false;cena.add(malha);cena.updateMatrixWorld(true);malha.bind(new THREE.Skeleton(M.m.joints.map(i=>O[i]),M.ib),new THREE.Matrix4());esqueleto(malha);
+  const root=new THREE.Group();root.add(cena);root.visible=false;const mx=new THREE.AnimationMixer(cena),cl={};let an=M.an;if(!an.length){const h=cena.getObjectByName('Hips'),y=h?h.position.y:.97;an=M.anA||(M.anA=clips.map(c=>{const n=c.clone();for(const t of n.tracks)if(/Hips\.position/.test(t.name))t.values=t.values.map(v=>v*y/clips.y);return n}))}
+  // dedos, olhos e queixo quase não mexem: ficam na pose do primeiro quadro e saem da conta de cada quadro (eram 45 dos 69 ossos)
+  if(k!=='cao'){const F=M.anF||(M.anF=an.map(c=>{const n=c.clone();n.fixo=n.tracks.filter(t=>DEDO.test(t.name));n.tracks=n.tracks.filter(t=>!DEDO.test(t.name));return n})),f=F.find(c=>/idle/i.test(c.name))||F[0];for(const t of f.fixo){const b=cena.getObjectByName(t.name.slice(0,t.name.lastIndexOf('.')));if(b&&/quaternion$/.test(t.name)){b.quaternion.fromArray(t.values,0);b.updateMatrix();b.matrixAutoUpdate=false}}an=F}
   for(const a of an){const n=a.name.toLowerCase().replace(/[^a-z]/g,'');cl[n]=mx.clipAction(a);cl[n].play();cl[n].weight=0}
   const bl=new THREE.Mesh(sombraG,sombraMat);bl.rotation.x=-PI/2;bl.position.y=.022;root.add(bl);if(k==='cao'){bl.scale.setScalar(1.2);cena.scale.setScalar(.0088);for(const[n,s]of[['b_Tail01_012',.8],['b_Tail02_013',.78],['b_Tail03_014',.7]]){const b=cena.getObjectByName(n);if(b)b.scale.setScalar(s)}const ub=cena.getObjectByName('b_Neck_04');if(ub)ub.scale.setScalar(1.04)}
-  scene.add(root);const K={tipo:k,root,mx,cl,uC,uSo:uSo.value,malha,geo:M.geo,x:0,z:0,a:0,on:false,sp:0,w:{idle:1,walk:0,run:0,lookaround:0,survey:1}};daSombra(K);return K}
+  scene.add(root);const K={tipo:k,root,mx,cl,uC,uSo:uSo.value,malha,geo:M.geo,x:0,z:0,a:0,on:false,sp:0,w:{idle:1,walk:0,run:0,lookaround:0,survey:1}};daSombra(K);if(ur){K.ur=ur;varia(K)}return K}
 /* pedestres: a mesma malha com outra roupa, outro tom de pele e outro cabelo a cada vez que alguém aparece na rua */
-const VARIA={p1:['pol-hk6cfb','pol-x1leed','pol-1k514hj',.98,.047,.064,[.149,.060,.035],.36],p2:['pol-1gj7ci5','pol-kcq9wc','pol-fa1v46',.955,.062,.072,[.713,.374,.234],.049],p3:['pol-14v7sw8','pol-1ig7skx','pol-1ynh7oe',.93,.068,.020,[.716,.409,.247],.015,1],p4:['pol-1ltukzv','pol-18u2laq','pol-1hon7z2',.90,.089,.058,[.662,.399,.278],.088]};
+const TERNO={p3:1};
 const TCIMA=[[.55,.53,.50],[.40,.05,.04],[.04,.10,.28],[.52,.34,.06],[.05,.22,.12],[.02,.02,.025],[.45,.16,.20],[.20,.38,.50],[.30,.30,.32],[.42,.20,.06],[.16,.05,.22],[.55,.48,.34]],TTERNO=[[.03,.035,.05],[.11,.075,.045],[.075,.08,.085],[.045,.06,.035],[.24,.20,.145],[.075,.02,.022],[.02,.02,.024],[.05,.07,.13]],TBAIXO=[[.05,.07,.12],[.02,.02,.025],[.20,.17,.12],[.09,.12,.19],[.14,.14,.15],[.30,.27,.22],[.06,.05,.04]],TPELE=[[.56,.33,.23],[.44,.24,.15],[.33,.165,.095],[.22,.105,.058],[.13,.058,.032],[.075,.035,.021]],TCAB=[[.012,.010,.009],[.03,.018,.011],[.075,.038,.019],[.02,.013,.009],[.24,.15,.07],[.22,.21,.20]];
-const camG=n=>PES.D.cam.findIndex(c=>c[0]===n+'.webp'),uGente=k=>{const v=VARIA[k];return{uGl:{value:new THREE.Vector4(camG(v[0]),camG(v[1]),camG(v[2]),v[3])},uTa:{value:new THREE.Vector4()},uTb:{value:new THREE.Vector4()},uTp:{value:V3(1,1,1)},uTc:{value:V3(1,1,1)}}};
-async function pedestre(k){if(!VARIA[k])return pessoa(k);const u=uGente(k),K=await pessoa(k,' GT',u);K.ug=u;varia(K);return K}
-function varia(K){const u=K.ug;if(!u)return;const v=VARIA[K.tipo],a=pick(v[8]?TTERNO:TCIMA),b=pick(v[8]?TTERNO:TBAIXO),s=floor(random()*TPELE.length),pe=TPELE[s],c=TCAB[s>2?pick([0,0,1,3,5]):floor(random()*TCAB.length)],q=random()<.18;u.uTa.value.set(...a,q?0:1/v[4]);u.uTb.value.set(...(K.tipo==='p1'?a:b),q?0:1/v[5]);u.uTp.value.set(...pe.map((t,i)=>t/v[6][i]));u.uTc.value.set(...c.map(t=>min(6,t/v[7])))}
+const pedestre=k=>pessoa(k);
+// roupa que muda de cor no corpo novo: de cima, detalhes (x<0 desliga) e de baixo; uEu: cintura, pescoço, olhos, touca
+const uRoupa=k=>{const m=GMY[k].m;return{uEu:{value:new THREE.Vector4(m.cint,m.H*.848,m.H*.925,0)},uR1:{value:V3(.5,.5,.5)},uR2:{value:V3(-1,0,0)},uR3:{value:V3(.2,.2,.2)}}};
+function varia(K){if(K.ur){const t=TERNO[K.tipo],a=pick(t?TTERNO:TCIMA);K.ur.uR1.value.set(...a);K.ur.uR3.value.set(...(t?a:pick(TBAIXO)));}}
 const cops=[],peds=[],atend=[],morad=[],vigias=[],caes=[];const andam=()=>[...cops,...morad,...vigias,...caes];
 
 /* ---------- carros: modelos em frota/ (fp/frota.mjs e fp/frotatex.py), uma malha e um material só para todos, roda girando no sombreador ---------- */
@@ -666,10 +685,11 @@ function carro(k,cor,pol){const uC={value:CB()},g=new THREE.Group();let giro=nul
 const luzCarro=(c,x,z)=>{for(let i=0;i<6;i++)probeAt(x,z,i,c.uC.value[i])};
 
 /* ---------- trânsito: cada carro segue faixas, respeita o sinal e vira nos cruzamentos ---------- */
+const TS={seg:[],np:0,id:0,t:0,te:0,ts:0,reserva:[],lev:new Set()}; // trânsito da sala: quem me segue, carros guardados e carros parados já levados
 const trans=[],estrada=[],obst=[],VE={k:'picape',cor:'#39424c',x:0,z:0,a:0,v:0,st:0,c:null,dentro:false,cam:0},viat=[];
 const CORES=['#d8d8d4','#0c0c0e','#7d8186','#6d0d0f','#10284a','#c9c4b6','#30332f','#8a4a12','#e9e7df'];
-const semaf=n=>n._s??(n._s=(n.mx>6||n.mz>6)&&!n.rot&&n.z<360),verde=(n,ax)=>{const t=(T+n.i*3.7)%22;return ax==='x'?t<9.2:t>11&&t<20.2};
-const espT=c=>c.k==='forte'||c.rota||c.fura; // carro-forte, rivais do racha e furgão do bando não entram na conta do trânsito
+const semaf=n=>n._s??(n._s=(n.mx>6||n.mz>6)&&!n.rot&&n.z<360),verde=(n,ax)=>{const t=(T+MP.dT+n.i*3.7)%22;return ax==='x'?t<9.2:t>11&&t<20.2};
+const espT=c=>c.k==='forte'||c.rota||c.fura||c.gh; // carro-forte, rivais do racha e furgão do bando não entram na conta do trânsito
 const util=t=>NOS[t.b].z<360&&NOS[t.a].z<360;
 const seg=(c)=>{if(c._t!==c.t||c._f!==c.f){c._t=c.t;c._f=c.f;const t=TRECHOS[c.t],[a,b]=CID.pontos(t,c.f);c.pa=a;c.L=abs(b[0]-a[0])+abs(b[1]-a[1]);c.tr=t}return c};
 function escolhe(c){if(c.rota)return rotaR(c);const t=c.tr,n=NOS[t.b],v=n.sai.map(i=>TRECHOS[i]).filter(q=>util(q)&&q.b!==t.a);const q=v.length?(random()<.55&&v.find(q=>q.dx===t.dx&&q.dz===t.dz))||pick(v):TRECHOS[n.sai.find(i=>util(TRECHOS[i]))];const f=min(q.fx.length-1,q.dx===t.dx?c.f:floor(random()*q.fx.length));return{t:q.i,f}}
@@ -678,7 +698,7 @@ function volteio(c,q,n){const T1=TRECHOS[q.t],t=c.tr,[p2]=CID.pontos(T1,q.f),R=c
   let P=L;for(let k=0;k<2;k++){const Q=[P[0]];for(let i=0;i+1<P.length;i++){const[a,b]=[P[i],P[i+1]];Q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}Q.push(P[P.length-1]);P=Q}
   const S1=[0];for(let i=1;i<P.length;i++)S1.push(S1[i-1]+hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));return{L:max(1,S1[S1.length-1]),s:0,q:{t:q.t,f:q.f},reto:0,P,S:S1,i:0,rot:n.i}}
 function curva(c,q){const nr=NOS[c.tr.b];if(nr.rot)return volteio(c,q,nr);const e={t:q.t,f:q.f},p0=[c.x,c.z],T1=TRECHOS[q.t],[p2]=CID.pontos(T1,q.f),t=c.tr,reto=t.dx===T1.dx&&t.dz===T1.dz,p1=reto?[(p0[0]+p2[0])/2,(p0[1]+p2[1])/2]:t.dx?[p2[0],p0[1]]:[p0[0],p2[1]];let L=0,x=p0[0],z=p0[1];for(let i=1;i<=8;i++){const s=i/8,X=(1-s)**2*p0[0]+2*s*(1-s)*p1[0]+s*s*p2[0],Z=(1-s)**2*p0[1]+2*s*(1-s)*p1[1]+s*s*p2[1];L+=hypot(X-x,Z-z);x=X;z=Z}return{p0,p1,p2,L:max(1,L),s:0,q:e,reto}}
-function nasce(c,lo,hi){const cx=cam.position.x,cz=cam.position.z,L=[];for(let i=0;i<TRECHOS.length;i++){const q=TRECHOS[i],a=NOS[q.a],b=NOS[q.b];if(util(q)&&hypot(clamp(cx,min(a.x,b.x),max(a.x,b.x))-cx,clamp(cz,min(a.z,b.z),max(a.z,b.z))-cz)<hi)L.push(i)}if(L.length)for(let n=0;n<40;n++){const t=pick(L),q=TRECHOS[t];c.t=t;c.f=floor(random()*q.fx.length);seg(c);c.s=random()*max(1,c.L-6);const x=c.pa[0]+q.dx*c.s,z=c.pa[1]+q.dz*c.s,d=hypot(x-cam.position.x,z-cam.position.z);if(d<lo||d>hi)continue;if(d<150&&lo>0){const f=(x-cam.position.x)*fwd.x+(z-cam.position.z)*fwd.z;if(f>d*.55&&sees(cam.position.x,2,cam.position.z,x,1.5,z))continue}if(trans.some(o=>o!==c&&hypot(o.x-x,o.z-z)<9))continue;c.x=x;c.z=z;c.a=atan2(q.dx,q.dz);c.v=7;c.cv=null;c.prox=null;c.pr=rnd(.86,1.18);return true}return false}
+function nasce(c,lo,hi){if(c.gh)return false;const Q=lo>0&&TS.seg.length?pick([cam.position,...TS.seg]):cam.position,cx=Q.x,cz=Q.z,L=[];for(let i=0;i<TRECHOS.length;i++){const q=TRECHOS[i],a=NOS[q.a],b=NOS[q.b];if(util(q)&&hypot(clamp(cx,min(a.x,b.x),max(a.x,b.x))-cx,clamp(cz,min(a.z,b.z),max(a.z,b.z))-cz)<hi)L.push(i)}if(L.length)for(let n=0;n<40;n++){const t=pick(L),q=TRECHOS[t];c.t=t;c.f=floor(random()*q.fx.length);seg(c);c.s=random()*max(1,c.L-6);const x=c.pa[0]+q.dx*c.s,z=c.pa[1]+q.dz*c.s,d=hypot(x-cx,z-cz);if(d<lo||d>hi)continue;if(TS.seg.length&&lo>0&&(hypot(x-cam.position.x,z-cam.position.z)<min(lo,75)||TS.seg.some(k=>hypot(x-k.x,z-k.z)<min(lo,75))))continue;if(d<150&&lo>0){const f=(x-cam.position.x)*fwd.x+(z-cam.position.z)*fwd.z;if(f>d*.55&&sees(cam.position.x,2,cam.position.z,x,1.5,z))continue}if(trans.some(o=>o!==c&&hypot(o.x-x,o.z-z)<9))continue;c.x=x;c.z=z;c.a=atan2(q.dx,q.dz);c.v=7;c.cv=null;c.prox=null;c.pr=rnd(.86,1.18);return true}return false}
 function andaTrans(c,dt){const meu=carT(c.k).l+.05,X0=c.x,Z0=c.z,sa=sin(c.a),ca=cos(c.a);
   let vm;if(c.cv){vm=c.cv.P?(c.rota?10.2:7.6*c.pr):c.cv.reto?(c.tr.r.av?(c.rota?15.5:13):8.5)*c.pr:c.rota?8.4:6.2}else{seg(c);const t=c.tr,n=NOS[t.b],falta=c.L-c.s;vm=(t.r.av?15.5:9)*c.pr;if(!c.prox)c.prox=escolhe(c);const q=TRECHOS[c.prox.t],reto=q.dx===t.dx&&q.dz===t.dz;if(semaf(n)){if(!c.fura&&!verde(n,t.dx?'x':'z')&&falta>.2)vm=min(vm,Math.sqrt(max(0,2*5.2*(falta-.8))));else if(!reto)vm=min(vm,Math.sqrt(c.rota?70+2*8*falta:36+2*5*falta))}else vm=min(vm,Math.sqrt((n.rot?(c.rota?100:46):reto?(c.rota?190:49):c.rota?70:30)+2*(c.rota?8:4.5)*falta));if(n.rot&&falta<9){const ex=n.x-t.dx*11+(-t.dz)*4,ez=n.z-t.dz*11+t.dx*4;for(const o of trans)if(o!==c&&o.cv&&o.cv.rot===n.i&&hypot(o.x-ex-(-t.dz)*-7,o.z-ez-t.dx*-7)<6.5){vm=min(vm,max(0,falta-2));break}}
     if(!c.rota&&!n.rot&&falta<7&&n.dono&&n.dono!==c&&T-n.quando<2.6&&n.eixo!==(t.dx?1:2))vm=min(vm,max(0,falta-1.5));if(falta<1.2){n.dono=c;n.quando=T;n.eixo=t.dx?1:2}}
@@ -697,16 +717,16 @@ const sorteiaCarro=(r=random())=>{for(const[k,q]of FROTA){if((r-=q)<0)return FRO
 function abreTransito(){for(let i=0;i<(FRACO?22:32);i++){const k0=sorteiaCarro(),c={k:k0,cor:corCarro(k0),x:-99,z:-99,a:0,v:0,s:0,t:0,f:0,pr:1};if(i%9===8){c.k='moto';c.cor=pick(CORES)}nasce(c,0,260);trans.push(c)}
   // rodovia: seis faixas de carros rápidos
   for(let i=0;i<16;i++){const s=i%2?1:-1,f=[4.8,7.8,10.9][i%3];const k0=sorteiaCarro();estrada.push({k:k0,cor:corCarro(k0),x:-55+i*76,z:408+s*f,a:s>0?PI/2:-PI/2,s,v:0,vm:[29,25,21][i%3]*rnd(.93,1.07),f})}}
-let vezT=0;function stepTransito(dt){obst.length=0;obst.push({x:VE.x,z:VE.z,r:2.2});if(!VE.dentro)obst.push({x:p.x,z:p.z,r:.6});for(const v of viat)if(v.on)obst.push({x:v.x,z:v.z,r:2.2});for(const k of cops)if(k.on)obst.push({x:k.x,z:k.z,r:.5});
-  vezT^=1;for(let i=0;i<trans.length;i++){const c=trans[i],d=hypot(c.x-cam.position.x,c.z-cam.position.z);if(d>100&&!c.rota&&!c.para&&(i&1)===vezT){c.dv=(c.dv||0)+dt;continue}andaTrans(c,dt+(c.dv||0));c.dv=0;if(d>235&&!c.para&&!c.rota)nasce(c,95,215)}
-  if(p.z>300)for(const c of estrada){let vm=c.vm;for(const o of obst){const f=(o.x-c.x)*c.s,l=abs(o.z-c.z);if(f>0&&f<44&&l<1.4+o.r*.5)vm=min(vm,max(0,(f-5-o.r)*.9))}for(const o of estrada)if(o!==c&&o.s===c.s&&o.f===c.f){const f=(o.x-c.x)*c.s;if(f>0&&f<26)vm=min(vm,o.v*.8+max(0,f-8)*.6)}if(vm<c.v-9&&T-(c.bz||0)>3){c.bz=T;const d=hypot(c.x-p.x,c.z-p.z);if(d<60)em(c.x,c.z,()=>sfx.buzina(.8))}c.v+=clamp(vm-c.v,-15*dt,5*dt);c.x+=c.s*c.v*dt;c.roda=(c.roda||0)+c.v/.39*dt;if(c.x*c.s>(c.s>0?1155:58))c.x-=c.s*1213}}
+let vezT=0;function stepTransito(dt){obst.length=0;obst.push({x:VE.x,z:VE.z,r:2.2});if(!VE.dentro)obst.push({x:p.x,z:p.z,r:.6});for(const v of viat)if(v.on)obst.push({x:v.x,z:v.z,r:2.2});for(const k of cops)if(k.on)obst.push({x:k.x,z:k.z,r:.5});if(MP.on)for(const k of amigos){if(k.on)obst.push({x:k.x,z:k.z,r:.6});if(k.temCarro&&k.car)obst.push({x:k.car.x,z:k.car.z,r:2.2})}
+  vezT^=1;for(let i=trans.length-1;i>=0;i--){const c=trans[i];if(c.gh){andaGh(c,dt);continue}let d=hypot(c.x-cam.position.x,c.z-cam.position.z);for(const k of TS.seg)d=min(d,hypot(c.x-k.x,c.z-k.z));if(d>100&&!c.rota&&!c.para&&(i&1)===vezT){c.dv=(c.dv||0)+dt;continue}andaTrans(c,dt+(c.dv||0));c.dv=0;if(d>235&&!c.para&&!c.rota)nasce(c,95,215)}
+  if(p.z>300)for(const c of estrada){if(c.gT&&T-c.gT<1.6){c.gx+=c.s*c.v*dt;const e=c.gx-c.x;c.x+=abs(e)>40?e:e*min(1,5*dt);c.roda=(c.roda||0)+c.v/.39*dt;continue}let vm=c.vm;for(const o of obst){const f=(o.x-c.x)*c.s,l=abs(o.z-c.z);if(f>0&&f<44&&l<1.4+o.r*.5)vm=min(vm,max(0,(f-5-o.r)*.9))}for(const o of estrada)if(o!==c&&o.s===c.s&&o.f===c.f){const f=(o.x-c.x)*c.s;if(f>0&&f<26)vm=min(vm,o.v*.8+max(0,f-8)*.6)}if(vm<c.v-9&&T-(c.bz||0)>3){c.bz=T;const d=hypot(c.x-p.x,c.z-p.z);if(d<60)em(c.x,c.z,()=>sfx.buzina(.8))}c.v+=clamp(vm-c.v,-15*dt,5*dt);c.x+=c.s*c.v*dt;c.roda=(c.roda||0)+c.v/.39*dt;if(c.x*c.s>(c.s>0?1155:58))c.x-=c.s*1213}}
 const desenhaCarros=()=>{frotaZera();if(VE.c&&!VE.vazio)poeFrota(VE);for(const v of viat)if(v.on)poeFrota(v);for(const v of fantV)if(v.j&&v.c.g.visible)poeFrota(v);for(const c of trans)poeFrota(c);if(cam.position.z>210)for(const c of estrada)poeFrota(c);for(const c of parados)poeFrota(c);for(const k of amigos)if(k.temCarro&&k.car&&k.car.k&&VE.carona!==k.id)poeFrota(k.car);frotaFim()};
 const parados=[];let sinal=null;
-function abreParados(){const poe=(k,x,z,a,cor,y=0)=>{const s=abs(sin(a))>.5;const q=carT(k),L=q.l+.05,W=q.w+.04,col=[x-(s?L:W),z-(s?W:L),x+(s?L:W),z+(s?W:L),(k==='esporte'?1.1:k==='furgao'?2.2:k==='hatch'||k==='seda'?1.5:1.75)+y,0,0,0];parados.push({k,x,z,a,cor,y,roda:0,col,base:1});poeCol(col)};// os carros da planta trocam de modelo por sorteio fixo: a mesma vaga tem sempre o mesmo carro
+function abreParados(){const poe=(k,x,z,a,cor,y=0)=>{const s=abs(sin(a))>.5;const q=carT(k),L=q.l+.05,W=q.w+.04,col=[x-(s?L:W),z-(s?W:L),x+(s?L:W),z+(s?W:L),(k==='esporte'?1.1:k==='furgao'?2.2:k==='hatch'||k==='seda'?1.5:1.75)+y,0,0,0];parados.push({k,x,z,a,cor,y,roda:0,col,base:1,pid:++TS.np});poeCol(col)};// os carros da planta trocam de modelo por sorteio fixo: a mesma vaga tem sempre o mesmo carro
   CID.CARROS.forEach(([k,x,z,a,c],i)=>{const r=((i*7919+13)%997)/997,lux=z>-20&&z<110&&x>240&&x<760;if(c==='#e4e4e0'||k==='picape'&&r<.24)return poe(k,x,z,a*PI/180,c);const k2=k==='picape'?(r<.85?'furgao':'picape'):lux&&r<.24?'esporte':r<.46?'hatch':r<.80?'seda':'suv';poe(FRO[k2]?k2:k,x,z,a*PI/180,k2==='esporte'?corCarro(k2,r*3.7%1):c)});for(const s of SITIOS)for(const[k,x,z,a,c]of s.T.mo.carros)poe(k,x+s.x,z+s.z,a*PI/180,c,s.T.Y0-.05);
   // luzes do sinal
   const L=CID.SEMAF,g=new THREE.PlaneGeometry(.2,.2),m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({toneMapped:false}),L.length*3);sinal={m,L};L.forEach(([x,y,z,dx,dz],i)=>{for(let k=0;k<3;k++){qI.setFromAxisAngle(eixoY,atan2(dx,dz));pI.set(x,y+.32-k*.33,z);mI.compose(pI,qI,um);m.setMatrixAt(i*3+k,mI);m.setColorAt(i*3+k,corDe('#111'))}});m.frustumCulled=false;scene.add(m)}
-let sinT=0;function stepSinal(dt){sinT-=dt;if(sinT>0)return;sinT=.25;const{m,L}=sinal;L.forEach((s,i)=>{const n=NOS[s[5]],v=verde(n,s[6]),t=(T+n.i*3.7)%22,am=s[6]==='x'?t>=9.2&&t<11:t>=20.2;[v||am?'#250505':'#ff2a18',am?'#ffb020':'#241a05',v?'#18e070':'#05210f'].forEach((c,k)=>m.setColorAt(i*3+k,corDe(c)))});m.instanceColor.needsUpdate=true}
+let sinT=0;function stepSinal(dt){sinT-=dt;if(sinT>0)return;sinT=.25;const{m,L}=sinal;L.forEach((s,i)=>{const n=NOS[s[5]],v=verde(n,s[6]),t=(T+MP.dT+n.i*3.7)%22,am=s[6]==='x'?t>=9.2&&t<11:t>=20.2;[v||am?'#250505':'#ff2a18',am?'#ffb020':'#241a05',v?'#18e070':'#05210f'].forEach((c,k)=>m.setColorAt(i*3+k,corDe(c)))});m.instanceColor.needsUpdate=true}
 
 /* ---------- pedestres ---------- */
 const volta=(x0,z0,x1,z1,r=.8)=>{const P=[];const lin=(a,b,c,d)=>{const n=max(1,round(hypot(c-a,d-b)));for(let i=0;i<n;i++)P.push([a+(c-a)*i/n,b+(d-b)*i/n])};lin(x0,z0,x1,z0);lin(x1,z0,x1,z1);lin(x1,z1,x0,z1);lin(x0,z1,x0,z0);return P};let ANEIS=null;
@@ -1040,7 +1060,7 @@ function alvosExtra(a){
 /* troca de veículo: o corpo do carro parado passa a ser o do jogador, e o anterior fica na rua */
 const corpos={};function vesteCarro(k,cor){if(VE.c)VE.c.g.visible=false;const id=k+cor;const c=corpos[id]||(corpos[id]=carro(k,cor));VE.c=c;VE.k=k;VE.cor=cor;c.g.visible=true}
 function largaCarro(){const s=abs(sin(VE.a))>.5,c={k:VE.k,x:VE.x,z:VE.z,a:VE.a,cor:VE.cor,y:0,roda:0,minha:VE.minha?1:0,roubado:VE.roubado,valor:VE.valor,mala:VE.mala};colCarro(false);c.col=[c.x-(s?2.55:1.08),c.z-(s?1.08:2.55),c.x+(s?2.55:1.08),c.z+(s?1.08:2.55),1.75,0,0,0];poeCol(c.col);parados.push(c)}
-function pegaCarro(c){if(!VE.vazio)largaCarro();const i=parados.indexOf(c);if(i>=0)parados.splice(i,1);if(c.col)tiraCol(c.col);vesteCarro(c.k,c.cor);const lux=c.z<110;Object.assign(VE,{x:c.x,z:c.z,a:c.a,v:0,st:0,vazio:false,minha:!!c.minha,roubado:!c.minha,mala:c.mala||[],valor:c.valor||round(rnd(carT(c.k).v0,carT(c.k).v1)*(lux&&c.k!=='esporte'?1.9:1)/50)*50});entraCarro();if(VE.roubado)dica('desm','Leve o carro até o esconderijo para vender no desmanche',4.5)}
+function pegaCarro(c){if(!VE.vazio)largaCarro();if(c.pid){TS.lev.add(c.pid);if(MP.on)MP.ev.push([18,c.pid])}const i=parados.indexOf(c);if(i>=0)parados.splice(i,1);if(c.col)tiraCol(c.col);vesteCarro(c.k,c.cor);const lux=c.z<110;Object.assign(VE,{x:c.x,z:c.z,a:c.a,v:0,st:0,vazio:false,minha:!!c.minha,roubado:!c.minha,mala:c.mala||[],valor:c.valor||round(rnd(carT(c.k).v0,carT(c.k).v1)*(lux&&c.k!=='esporte'?1.9:1)/50)*50});entraCarro();if(VE.roubado)dica('desm','Leve o carro até o esconderijo para vender no desmanche',4.5)}
 function vendeCarro(){S.money+=VE.valor;S.total+=VE.valor;gain('Carro no desmanche',VE.valor);sfx.cash();save();evt('desmanche');minhaPicape()}
 // a picape do jogador volta para a porta do esconderijo
 function minhaPicape(){colCarro(false);const i=parados.findIndex(c=>c.minha);if(i>=0){if(parados[i].col)tiraCol(parados[i].col);VE.mala=[...(VE.mala||[]),...(parados[i].mala||[])];parados.splice(i,1)}vesteCarro('picape',CORMINHA);const b=BS.lote&&hypot(p.x-(BS.lote.x0+BS.lote.x1)/2,p.z-(BS.lote.z0+BS.lote.z1)/2)<40,[x,z,a]=b?[(BS.lote.x0+BS.lote.x1)/2-5,ZA+(BS.lote.o==='s'?-2.4:2.4),90]:CID.SPOTS.carro,l=MP.id>1&&!b?(MP.id-1)*3.1:0;Object.assign(VE,{x:x+cos(a*PI/180)*l,z:z-sin(a*PI/180)*l,a:a*PI/180,v:0,vazio:false,minha:true,roubado:false});colCarro(true);poeCarro()}
@@ -1429,9 +1449,6 @@ const ROUPAS=[['Agasalho petróleo',[.012,.105,.125],[.80,.76,.62],[.010,.040,.0
 function trocaVisao(){S.ter=S.ter===0?1:0;save();if(mode==='play'&&!VE.dentro){TP.r=.4;toast(S.ter?'Terceira pessoa':'Primeira pessoa',1.2)}}
 const dA=a=>{a=(a+PI)%(2*PI);return a<0?a+PI:a-PI};
 const olhoP=()=>V3(p.x,p.y+p.eye+(p.deg||0),p.z);
-// camada da pilha que cada parte do corpo usa: roupa, pele, sapato e cabelo
-function partesEu(M){const a=M.geo[0].attributes,ix=M.geo[0].index.array,n={};for(const v of ix){const l=round(a.aR.getZ(v)*255);const q=n[l]||(n[l]={n:0,y0:9,y1:-9});q.n++;q.y0=min(q.y0,a.position.getY(v));q.y1=max(q.y1,a.position.getY(v))}const L=Object.entries(n).map(([l,q])=>({l:+l,...q})),sap=L.find(q=>q.y0<.01).l,roupa=L.filter(q=>q.l!==sap).sort((x,y)=>y.n-x.n).find(q=>q.y0<.2).l,cab=L.filter(q=>q.y0>1.5&&q.y1-q.y0>.12).sort((x,y)=>y.n-x.n)[0].l,pele=L.filter(q=>q.y0>.7&&q.y0<1.2&&q.l!==roupa)[0].l;return{sap,roupa,cab,pele}}
-const semParte=(g,ls)=>{const a=g.attributes.aR,ix=g.index.array,o=[];for(let i=0;i<ix.length;i+=3)if(!ls.includes(round(a.getZ(ix[i])*255)))o.push(ix[i],ix[i+1],ix[i+2]);const q=new THREE.BufferGeometry();for(const k in g.attributes)q.setAttribute(k,g.attributes[k]);q.setIndex(attr(new Uint16Array(o),1));q.boundingSphere=g.boundingSphere;return q};
 // malha lisa pintada, no formato dos materiais do jogo
 const lisa=(g,c,ru,me=0)=>{g=g.index?g:g;const n=g.attributes.position.count,k=new Uint8Array(n*4),r=new Uint8Array(n*4);for(let i=0;i<n;i++){for(let j=0;j<3;j++)k[i*4+j]=min(255,round(Math.sqrt(c[j]/1.3)*255));r[i*4]=ru*255;r[i*4+1]=me*255}g.setAttribute('aK',attr(k,4,true));g.setAttribute('aR',attr(r,4,true));return g};
 const soma=L=>{let nv=0,ni=0;for(const g of L){nv+=g.attributes.position.count;ni+=g.index.count}const o=new THREE.BufferGeometry(),p=new Float32Array(nv*3),n=new Float32Array(nv*3),k=new Uint8Array(nv*4),r=new Uint8Array(nv*4),i=new Uint16Array(ni);let a=0,b=0;for(const g of L){p.set(g.attributes.position.array,a*3);n.set(g.attributes.normal.array,a*3);k.set(g.attributes.aK.array,a*4);r.set(g.attributes.aR.array,a*4);const x=g.index.array;for(let j=0;j<x.length;j++)i[b+j]=x[j]+a;a+=g.attributes.position.count;b+=x.length}o.setAttribute('position',attr(p,3));o.setAttribute('normal',attr(n,3));o.setAttribute('aK',attr(k,4,true));o.setAttribute('aR',attr(r,4,true));o.setIndex(attr(i,1));return o};
@@ -1446,8 +1463,8 @@ function geoBolsa(){const lona=[.030,.030,.034],cinta=[.075,.072,.066],L=[],cil=
   L.push(lisa(new THREE.BoxGeometry(.20,.13,.02).translate(0,-.01,-R0*1.02),[.040,.040,.046],.8));return soma(L)}
 // fita da mochila cruzando o peito, em volta do tronco na pose de descanso
 function geoFita(){const C=new THREE.CatmullRomCurve3([[.03,1.485,-.075],[.085,1.50,.0],[.095,1.455,.085],[.045,1.33,.150],[-.055,1.18,.168],[-.135,1.05,.135],[-.185,1.00,.03],[-.165,1.02,-.10],[-.10,1.08,-.17]].map(q=>V3(...q))),n=34,p=[],no=[],ix=[],q=V3(0,0,0),t=V3(0,0,0),f=V3(0,0,0),s=V3(0,0,0);for(let i=0;i<=n;i++){C.getPoint(i/n,q);C.getTangent(i/n,t);f.set(q.x*.8,0,q.z-.02);if(q.y>1.46)f.y=.25;f.normalize();s.crossVectors(t,f).normalize();for(const e of[-1,1]){p.push(q.x+s.x*e*.021+f.x*.006,q.y+s.y*e*.021+f.y*.006,q.z+s.z*e*.021+f.z*.006);no.push(f.x,f.y,f.z)}if(i<n){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}const g=new THREE.BufferGeometry();g.setAttribute('position',attr(new Float32Array(p),3));g.setAttribute('normal',attr(new Float32Array(no),3));g.setIndex(ix);return lisa(g,[.075,.072,.066],.75)}
-async function abreEu(){const M=modeloGente('p2'),q=TP.q=partesEu(M);TP.uC={value:CB()};TP.u={uEu:{value:new THREE.Vector4(q.roupa,q.pele,q.sap,0)},uR1:{value:V3(0,0,0)},uR2:{value:V3(0,0,0)},uR3:{value:V3(0,0,0)},uLan:{value:0}};
-  EU=await pessoa('p2',' EU',{uC:TP.uC,...TP.u});TP.g=[EU.geo,EU.geo.map(g=>semParte(g,[q.cab]))];EU.root.visible=true;daSombra(EU);EU.somb.geometry=EU.geo[1];EU.malha.visible=false;TP.manchas=EU.root.children.filter(o=>o.material===sombraMat);
+async function abreEu(){TP.uC={value:CB()};TP.u={...uRoupa('jogador'),uLan:{value:0}};
+  EU=await pessoa('eu',' RP',{uC:TP.uC,...TP.u});TP.g=[EU.geo,EU.geo];EU.root.visible=true;daSombra(EU);EU.somb.geometry=EU.geo[1];EU.malha.visible=false;TP.manchas=EU.root.children.filter(o=>o.material===sombraMat);
   const g=n=>EU.root.getObjectByName(n);TP.o={quad:g('Hips'),es:g('Spine'),e1:g('Spine1'),e2:g('Spine2'),pe:g('Neck'),ca:g('Head')};for(const[a,L]of[['L','Left'],['R','Right']])Object.assign(TP.o,{[a+'b']:g(L+'Arm'),[a+'c']:g(L+'ForeArm'),[a+'m']:g(L+'Hand'),[a+'x']:g(L+'UpLeg'),[a+'j']:g(L+'Leg'),[a+'p']:g(L+'Foot'),[a+'t']:g(L+'ToeBase')});
   // mochila presa nas costas
   const sk=EU.malha.skeleton,ib=sk.boneInverses[sk.bones.indexOf(TP.o.e2)],mt=mk('A K',{color:0xffffff,roughness:1,metalness:1,side:THREE.DoubleSide},'fora',{uC:TP.uC,uLan:TP.u.uLan}),H=new THREE.Group();H.matrixAutoUpdate=false;H.matrix.copy(ib);TP.o.e2.add(H);TP.bolsa=new THREE.Mesh(geoBolsa(),mt);TP.bolsa.rotation.set(.12,0,.30);H.add(TP.bolsa,TP.fita=new THREE.Mesh(geoFita(),mt));H.traverse(o=>{o.frustumCulled=false});TP.H=H;
@@ -1520,9 +1537,7 @@ function stepClima(dt){const c=CL;if(dt){c.t-=dt;if(c.t<=0)chove(!c.quer);const 
 /* ---------- bando rival: três assaltantes levam um lugar da cidade num furgão; dá para tomar as bolsas deles ---------- */
 const BD={on:false,t:rnd(150,240),f:'',s:null,c:null,vida:0,bol:0,v:0,al:0,tempo:0,col:null,n:0},bando=[];
 const VALB={banco:9500,joalheria:7800,deposito:5200,loterica:4200};
-// alguém com o agasalho e a touca do jogo, em outras cores
-async function trajado(r){const q=partesEu(modeloGente('p2')),K=await pessoa('p2',' EU',{uEu:{value:new THREE.Vector4(q.roupa,q.pele,q.sap,1)},uR1:{value:V3(...r[0])},uR2:{value:V3(...r[1])},uR3:{value:V3(...r[2])}});K.geo=K.geo.map(g=>semParte(g,[q.cab]));K.malha.geometry=K.geo[0];return K}
-async function abreBando(){for(const r of[[[.24,.014,.012],[.02,.02,.022],[.014,.014,.016]],[[.018,.018,.021],[.36,.02,.016],[.018,.018,.02]],[[.09,.09,.095],[.30,.018,.014],[.014,.014,.016]]])bando.push(Object.assign(await trajado(r),{papel:'bando',m:'posto',al:0}));
+async function abreBando(){for(const c of[[1,1,1],[.55,.62,.80],[.95,1.05,.62]]){const K=Object.assign(await pessoa('bandido'),{papel:'bando',m:'posto',al:0});K.malha.material.color.setRGB(...c);bando.push(K)}
   // o terceiro carrega a bolsa
   const K=bando[2],o=K.root.getObjectByName('Spine2'),sk=K.malha.skeleton,H=new THREE.Group();H.matrixAutoUpdate=false;H.matrix.copy(sk.boneInverses[sk.bones.indexOf(o)]);o.add(H);const m=mk('A K',{color:0xffffff,roughness:1,metalness:1,side:THREE.DoubleSide},'fora',{uC:K.uC}),b=new THREE.Mesh(geoBolsa(),m);b.rotation.set(.12,0,.30);b.scale.set(1.1,1.25,1.25);b.position.set(0,1.13,-.32);H.add(b,new THREE.Mesh(geoFita(),m));H.traverse(q=>{q.frustumCulled=false})}
 const nomeS=s=>s.nome||NOMES[s.t]?.[0]||'uma loja',portaS=s=>[(s.r[0]+s.r[2])/2,s.o==='s'?s.r[3]+1.3:s.r[1]-1.3];
@@ -1614,9 +1629,9 @@ const abaConq=L=>{const f=CONQ.filter(feitaC).length,P=CONQ.filter(c=>!feitaC(c)
 const din=v=>()=>{S.money+=v;return money(v)},PRES=[din(300),()=>{const k=S.arma||'pist';S.mun[k]=(S.mun[k]||0)+60;return`60 balas de ${ARMAS[k].n.toLowerCase()}`},din(700),()=>{S.it.dec=(S.it.dec||0)+1;return'um decodificador'},din(1200),()=>{S.it.jam=min(9,(S.it.jam||0)+2);return'dois bloqueadores'},()=>{if(!S.pins?.[3]){S.pins={...S.pins,3:1};return'a pintura Urbana, na bancada'}S.money+=3000;return money(3000)}];
 function presente(){const h=hoje();if(S.pres?.d===h||S.ms<2)return;const n=(S.pres?.n||0)%7;S.pres={d:h,n:n+1};const q=PRES[n]();save();sfx.cash();toast(`Presente do dia ${n+1} de 7: ${q}`,4.5)}
 /* ---------- jogar com amigos: sala com código, até 4 pessoas na mesma cidade ---------- */
-// cada um simula a própria polícia e o próprio trânsito; gente, carros, tiros e tudo o que muda nos lugares vai pela sala
+// cada um simula a própria polícia; quem está perto de outro jogador usa o trânsito dele; gente, carros, tiros e tudo o que muda nos lugares vai pela sala
 const PROT='1',SERV=location.hostname==='localhost'?new URLSearchParams(location.search).get('serv')||'':'wss://mao-leve-salas.liderhortalicas.workers.dev'/*SERVIDOR*/;
-const MP={ws:null,on:false,sala:'',id:0,dono:0,sem:1,vez:{},ev:[],fila:[],tE:0,ult:'',tU:0,tS:0,tH:0,tR:15,tP:0,tent:0,visto:0,ping:0,lat:0,som:new Map(),car:'',cod:'',msg:'',liga:0},amigos=[];
+const MP={dT:0,segue:0,ws:null,on:false,sala:'',id:0,dono:0,sem:1,vez:{},ev:[],fila:[],tE:0,ult:'',tU:0,tS:0,tH:0,tR:15,tP:0,tent:0,visto:0,ping:0,lat:0,som:new Map(),car:'',cod:'',msg:'',liga:0},amigos=[];
 const ROUPAJ=[0,0,[0,[.012,.045,.20],[.85,.80,.72],[.010,.014,.035]],[0,[.30,.13,.012],[.05,.045,.04],[.03,.026,.022]],[0,[.20,.022,.10],[.85,.80,.72],[.022,.014,.020]]],roupaA=k=>!k.rou&&ROUPAJ[k.id]||ROUPAS[k.rou]||ROUPAS[0],poeRoupaA=k=>{if(!k.u)return;const r=roupaA(k);k.u.uR1.value.set(...r[1]);k.u.uR2.value.set(...r[2]);k.u.uR3.value.set(...r[3])},CORJ=['#fff','#5fd0ff','#ffb43d','#ff7ad1','#b69bff'],FALAS=['Vem cá!','Polícia!','Bora fugir','Me espera','Boa!','Entra no carro'],CAMPOS=['code','cartao','mestre','chg'];
 if(SERV)$('bami').hidden=false;
 const nomeJ=()=>(S.nj||'').trim()||'Jogador',chaveJ=()=>{if(!S.cj){S.cj=Array.from({length:4},()=>floor(random()*2**31).toString(36)).join('');save()}return S.cj};
@@ -1636,10 +1651,10 @@ function controle(q){if(q.dono!==undefined)MP.dono=q.dono;
   if(q.t==='ocupada'){if(MP.sala)return negou('Não consegui voltar para a sala');if(++MP.tentC<6)return ligaSala(String(10000+floor(random()*90000)),true);return negou('Não consegui criar a sala. Tente de novo.')}
   if(q.t==='vazia'){if(MP.sala)return ligaSala(MP.sala,true);MP.cod='';return negou('Não existe sala com esse código agora. Confira o número com o seu amigo.')}
   if(q.t==='cheia')return negou('Essa sala já tem 4 pessoas.');if(q.t==='versao')return negou('Vocês estão em versões diferentes do jogo. Fechem e abram os dois para atualizar.');
-  if(q.t==='oi'){const volta=!!MP.sala,criei=MP.liga===2;MP.id=q.id;MP.liga=0;MP.tent=0;MP.msg='';MP.sala=MP.quer;MP.on=true;MP.ult='';MP.car='';for(const k of[...amigos])if(!q.J.some(j=>j.id===k.id))perdeAmigo(k);for(const j of q.J)achaAmigo(j.id,j.n);if(!volta){MP.sem=floor(random()*2**31);MP.vez={};MP.novo=!criei;repoe();MP.som.clear();ladoSala()}else gain('Você voltou para a sala');preparaFan();telaSala();return}
-  if(q.t==='entrou'){const k=achaAmigo(q.id,q.n);MP.ult='';MP.car='';if(!q.volta){toast(`${k.n} entrou na sala`,2.6);sfx.bip()}if(MP.dono===MP.id)contaMundo(q.id);telaSala();return}
+  if(q.t==='oi'){const volta=!!MP.sala,criei=MP.liga===2;MP.id=q.id;MP.liga=0;MP.tent=0;MP.msg='';MP.sala=MP.quer;MP.on=true;MP.ult='';MP.car='';for(const k of[...amigos])if(!q.J.some(j=>j.id===k.id))perdeAmigo(k);for(const j of q.J)achaAmigo(j.id,j.n);if(!volta){MP.sem=floor(random()*2**31);MP.vez={};MP.novo=!criei;repoe();MP.som.clear();ladoSala()}else gain('Você voltou para a sala');TS.t=TS.te=0;preparaFan();telaSala();return}
+  if(q.t==='entrou'){TS.t=TS.te=0;const k=achaAmigo(q.id,q.n);MP.ult='';MP.car='';if(!q.volta){toast(`${k.n} entrou na sala`,2.6);sfx.bip()}if(MP.dono===MP.id)contaMundo(q.id);telaSala();return}
   if(q.t==='saiu'){const k=amigos.find(k=>k.id===q.id);if(k){toast(`${k.n} saiu da sala`,2.4);perdeAmigo(k)}telaSala()}}
-function saiSala(m){const w=MP.ws;MP.ws=null;try{w?.close()}catch{}if(VE.carona)desceCarona();for(const k of[...amigos])perdeAmigo(k);const era=MP.on;Object.assign(MP,{on:false,sala:'',id:0,liga:0,tent:0,ev:[],fila:[],msg:m||''});MP.som.clear();if(era)repoe();if(m&&mode==='play')toast(m,3.5);telaSala()}
+function saiSala(m){const w=MP.ws;MP.ws=null;try{w?.close()}catch{}if(VE.carona)desceCarona();for(const k of[...amigos])perdeAmigo(k);const era=MP.on;Object.assign(MP,{on:false,sala:'',id:0,liga:0,tent:0,ev:[],fila:[],msg:m||''});mudaChefe(0);TS.seg=[];MP.som.clear();if(era)repoe();if(m&&mode==='play')toast(m,3.5);telaSala()}
 // na chegada cada um fica no seu canto do esconderijo, com a sua picape
 function ladoSala(){if(MP.id<2||VE.dentro||hypot(p.x-TOCA.x,p.z-TOCA.z)>40)return;if(VE.minha&&!VE.vazio)minhaPicape();const s=CID.SPOTS.start;if(hypot(p.x-s[0],p.z-s[1])<3)vaiPara(s[0]+(MP.id-1)*1.1,s[1])}
 function vaiPara(x,z){const i=free(cell(x,z));p.x=NV.OX+(i%NV.NX+.5)*NV.C;p.z=NV.OZ+(floor(i/NV.NX)+.5)*NV.C;p.y=chaoY(p.x,p.z);p.vx=p.vz=p.vy=0;p.chao=1;p.mant=null;p.desl=0;centraNav(p.x,p.z,1);camera(0,0,0);vizinhanca(0,1);adapt(0)}
@@ -1653,7 +1668,7 @@ function mudaS(i,t,k,quem){const s=porS(i);if(!s||!valeS(s))return;const e=EST[i
   else if(t==='a'){s.alarme=T+20;o.al=s.alarme+6;if(quem){const d=distR(s.r,p.x,p.z);if(d<70)em((s.r[0]+s.r[2])/2,(s.r[1]+s.r[3])/2,()=>sfx.alarme());gain(`${quem.n}: alarme em ${nomeS(s)}`);if(G.mask&&d<45)chama('Seu amigo disparou o alarme!',15,2)}}}
 function zeraS(s){if(s.on)desliga(s);delete EST[s.i];MP.som.delete(s.i);s.leva=0;s.gritou=0;for(const d of s.portas){d.lock=d.lock0;d.to=0;d.open=0;d.c[7]=0;d.npc=0;ANDAM.delete(d)}}
 // quem chega recebe do dono da sala a semente, a hora, o tempo e o que já foi mexido
-function contaMundo(id){for(const s of MA.soltos)if(s.uid)MP.fila.push(`>${id}|`+JSON.stringify([0,[15,...msgSolto(s)]]));MP.fila.push(`>${id}|`+JSON.stringify([0,[10,MP.sem,round(NO.h*100)/100,CL.quer?1:0,MP.vez]]));for(const[i,o]of MP.som){const L=[];for(const t of['f','b','c','x','p'])for(const k in o[t])L.push([2,i,t,t==='f'?k:+k]);if(!o.l)L.push([2,i,'l',0]);for(let a=0;a<L.length;a+=120)MP.fila.push(`>${id}|`+JSON.stringify([0,...L.slice(a,a+120)]))}}
+function contaMundo(id){for(const n of TS.lev)MP.fila.push(`>${id}|`+JSON.stringify([0,[18,n]]));for(const s of MA.soltos)if(s.uid)MP.fila.push(`>${id}|`+JSON.stringify([0,[15,...msgSolto(s)]]));MP.fila.push(`>${id}|`+JSON.stringify([0,[10,MP.sem,round(NO.h*100)/100,CL.quer?1:0,MP.vez]]));for(const[i,o]of MP.som){const L=[];for(const t of['f','b','c','x','p'])for(const k in o[t])L.push([2,i,t,t==='f'?k:+k]);if(!o.l)L.push([2,i,'l',0]);for(let a=0;a<L.length;a+=120)MP.fila.push(`>${id}|`+JSON.stringify([0,...L.slice(a,a+120)]))}}
 function horaMP(h,q){let d=abs(NO.h-h);d=min(d,24-d);if(!S.semN&&d>.12){NO.h=h;aplicaNoite(1)}if(!!CL.quer!==!!q)chove(!!q);CL.t=999}
 function evento(k,q){switch(q[0]){
   case 1:{const a=arma(ORDEM[q[1]])||ARMAS.pist,o=[q[2]/50,q[3]/50,q[4]/50],b=[q[5]/50,q[6]/50,q[7]/50],d=hypot(o[0]-cam.position.x,o[2]-cam.position.z);if(d>160)break;risco(o,b);k.clT=.08;k.tiro=T;if(d<14)em(o[0],o[2],()=>sfx.tiro(a.som[0],a.som[1]*.8/(1+d*.05)));else em(o[0],o[2],()=>sfx.tiroLonge(d));if(!q[8])for(const g of peds)if(g.on&&hypot(g.x-o[0],g.z-o[2])<44)g.foge=max(g.foge,6);break}
@@ -1664,7 +1679,7 @@ function evento(k,q){switch(q[0]){
   case 6:{const c=k.car||(k.car={x:0,z:0,a:0,v:0,y:0,roda:0});colAmigo(k,0);if(!q[1]){k.temCarro=0;break}k.temCarro=1;c.k=q[1];c.cor=q[2];if(!q[6]){c.x=q[3]/50;c.z=q[4]/50;c.a=q[5]/500;c.v=0;colAmigo(k,1)}break}
   case 7:vePol(k,q);break;case 8:danoFan(q[1],q[2],q[3],k);break;case 9:caiVig(q[1]);break;case 12:if(q[1]===MP.id)levantaMP(k);break;case 13:if(q[1]===MP.id&&q[2]>0&&q[2]<1e6){S.money+=q[2];S.total+=q[2];save();sfx.cash();gain(`Sua parte da venda de ${k.n}`,q[2])}break;
   case 10:if(MP.novo){MP.novo=0;MP.sem=q[1];MP.vez=q[4]||{};repoe();MP.som.clear();toast(`Você está na sala de ${k.n}`,3)}horaMP(q[2],q[3]);break;
-  case 11:horaMP(q[1],q[2]);break;case 14:chegaADM(k,q);break;case 15:chegaMao(k,q)}}
+  case 11:horaMP(q[1],q[2]);break;case 14:chegaADM(k,q);break;case 15:chegaMao(k,q);break;case 16:k.segue=q[1];if(q[1]===MP.id)for(const c of[...trans,...estrada])c.inf=-99;TS.seg=amigos.filter(o=>o.segue===MP.id);break;case 17:chegaTr(k,q);break;case 18:levaram(q[1])}}
 const podeDormir=()=>!MP.on||!amigos.some(k=>k.z<LIM),dormiuMP=()=>{if(!MP.on)return;MP.sem=floor(random()*2**31);MP.vez={};repoe();MP.som.clear();MP.ev.push([4,MP.sem,round(NO.h*100)/100])};
 function falaMP(i){MP.ev.push([5,i]);gain('Você: '+FALAS[i])}
 function tiroMP(a,b){if(MP.on&&amigos.length&&MP.ev.length<40)MP.ev.push([1,ORDEM.indexOf(A.k),...a.map(v=>round(v*50)),...b.map(v=>round(v*50)),arma(A.k).mudo?1:0])}
@@ -1674,7 +1689,7 @@ function stepMP(dt){contaCaido();if(!MP.sala)return;const ag=performance.now();
   if(ag-MP.visto>14000){const w=MP.ws;MP.ws=null;try{w.close()}catch{}caiu();return}
   if((MP.tP-=dt)<=0){MP.tP=4.5;MP.ping=ag;manda('p')}
   if(!MP.on)return;MP.tE+=dt;if(MP.tE<.078)return;const q=MP.tE;MP.tE=0;
-  if((MP.tS-=q)<=0){MP.tS=.25;olhaS();olhaVig()}if(amigos.length&&(FT.t^=1))contaPol();
+  if((MP.tS-=q)<=0){MP.tS=.25;olhaS();olhaVig()}if(amigos.length&&(FT.t^=1))contaPol();passoTr(q);
   if(MP.dono===MP.id&&(MP.tR-=q)<=0){MP.tR=20;for(const i in EST){const s=porS(+i);if(!s||!valeS(s)||Date.now()-EST[i].t<8*60e3)continue;if(distR(s.r,p.x,p.z)<90||amigos.some(k=>distR(s.r,k.x,k.z)<90))continue;MP.vez[i]=(MP.vez[i]||0)+1;zeraS(s);MP.ev.push([3,+i,MP.vez[i]])}MP.ev.push([11,round(NO.h*100)/100,CL.quer?1:0])}
   if(MP.fila.length)manda(MP.fila.shift());if(!amigos.length){MP.ev.length=0;return}
   if(!VE.carona){const c=VE.vazio?[6,0]:[6,VE.k,VE.cor,round(VE.x*50),round(VE.z*50),round(VE.a*500),VE.dentro?1:0],t=VE.dentro?VE.k+VE.cor:c.join();if(t!==MP.car){MP.car=t;MP.ev.push(c)}}else if(MP.car!=='c'){MP.car='c';MP.ev.push([6,0])}
@@ -1686,10 +1701,10 @@ function guardaMP(k,E){const t=E[0],ag=performance.now(),q={t,x:E[1]/50,y:E[2]/5
   if(k.off===undefined||abs(d-k.off)>1500){k.off=d;B.length=0}else k.off+=d<k.off?(d-k.off)*.5:(d-k.off)*.02;k.osc=max((k.osc||0)*.985,min(180,d-k.off));
   if(u&&B.length){if(t<=u.t)return;const g=t-u.t;if(g<900)k.gap=max(g,(k.gap||80)*.96);if(g>900)B.push({...u,t:t-85})}B.push(q);if(B.length>40)B.splice(0,B.length-40);if(q.rou!==k.rou){k.rou=q.rou;poeRoupaA(k)}}
 const achaAmigo=(id,n)=>{let k=amigos.find(k=>k.id===id);if(k){k.n=n;return k}k={id,n,B:[],on:false,x:0,y:0,z:0,yaw:0,pit:0,vx:0,vz:0,f:0,ar:-1,ch:0,hp:100,a:0,sp:0,cr:0,ap:0,lz:0,w:{},rou:-1,vj:true,visto:T,seg:performance.now(),cor:CORJ[id]||'#fff'};amigos.push(k);etiqueta(k);corpoAmigo().then(c=>{if(!amigos.includes(k)){CORPOS.push(c);return}Object.assign(k,c);poeRoupaA(k)});return k};
-function perdeAmigo(k){const i=amigos.indexOf(k);if(i<0)return;if(VE.carona===k.id)desceCarona();amigos.splice(i,1);colAmigo(k,0);if(k.mao){limpaMao(k.mao);k.mao=null}k.et?.remove();if(k.K){k.K.root.visible=false;for(const q in k.armas)k.armas[q].visible=false;k.cl.visible=false;CORPOS.push({K:k.K,matI:k.matI,u:k.u,uL:k.uL,o:k.o,bolsa:k.bolsa,H:k.H,armas:k.armas,matA:k.matA,cl:k.cl,base:k.base})}}
+function perdeAmigo(k){const i=amigos.indexOf(k);if(i<0)return;if(VE.carona===k.id)desceCarona();amigos.splice(i,1);colAmigo(k,0);TS.seg=amigos.filter(o=>o.segue===MP.id);if(MP.segue===k.id)mudaChefe(0);if(k.mao){limpaMao(k.mao);k.mao=null}k.et?.remove();if(k.K){k.K.root.visible=false;for(const q in k.armas)k.armas[q].visible=false;k.cl.visible=false;CORPOS.push({K:k.K,matI:k.matI,u:k.u,uL:k.uL,o:k.o,bolsa:k.bolsa,H:k.H,armas:k.armas,matA:k.matA,cl:k.cl,base:k.base})}}
 const CORPOS=[];
 // o mesmo corpo do jogador, com roupa, mochila e arma próprias
-async function corpoAmigo(){if(CORPOS.length)return CORPOS.pop();const q=TP.q,uL={value:CB()},u={uEu:{value:new THREE.Vector4(q.roupa,q.pele,q.sap,0)},uR1:{value:V3(0,0,0)},uR2:{value:V3(0,0,0)},uR3:{value:V3(0,0,0)},uLan:{value:0}},K=await pessoa('p2',' EU',{uC:uL,...u}),g=n=>K.root.getObjectByName(n),o={quad:g('Hips'),es:g('Spine'),e1:g('Spine1'),e2:g('Spine2'),ca:g('Head')};
+async function corpoAmigo(){if(CORPOS.length)return CORPOS.pop();const uL={value:CB()},u={...uRoupa('jogador'),uLan:{value:0}},K=await pessoa('eu',' RP',{uC:uL,...u}),g=n=>K.root.getObjectByName(n),o={quad:g('Hips'),es:g('Spine'),e1:g('Spine1'),e2:g('Spine2'),ca:g('Head')};
   for(const[a,L]of[['L','Left'],['R','Right']])Object.assign(o,{[a+'b']:g(L+'Arm'),[a+'c']:g(L+'ForeArm'),[a+'m']:g(L+'Hand'),[a+'x']:g(L+'UpLeg'),[a+'j']:g(L+'Leg'),[a+'p']:g(L+'Foot')});
   const sk=K.malha.skeleton,H=new THREE.Group(),mt=mk('A K',{color:0xffffff,roughness:1,metalness:1,side:THREE.DoubleSide},'fora',{uC:uL,uLan:u.uLan});mt.forceSinglePass=true;H.matrixAutoUpdate=false;H.matrix.copy(sk.boneInverses[sk.bones.indexOf(o.e2)]);o.e2.add(H);const bolsa=new THREE.Mesh(TP.bolsa.geometry,mt);bolsa.rotation.set(.12,0,.30);H.add(bolsa,new THREE.Mesh(TP.fita.geometry,mt));H.traverse(q=>{q.frustumCulled=false});
   const cl=A.clarao.clone();cl.material=new THREE.SpriteMaterial({map:A.clT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false});cl.scale.setScalar(.34);cl.visible=false;scene.add(cl);
@@ -1866,6 +1881,34 @@ function chegaMao(k,q){const t=q[1],S1=v=>typeof v==='string'&&v.length<60,N=v=>
   else if(t==='t'){const i=MA.soltos.findIndex(s=>s.uid===q[2]);if(i>=0)limpaMao(MA.soltos.splice(i,1)[0].m);else if(MA.it&&MA.it.uid===q[2]&&k.id<MP.id)perdeMao()}
   else if(t==='c'&&N(q[2])&&S1(q[3])&&S1(q[4])&&S1(q[5])&&[6,7,8,9,10,11].every(i=>N(q[i]))&&q[6]>=0&&q[6]<2e4&&!MA.soltos.some(s=>s.uid===q[2])){const m=montaMao(q[3],q[4]);if(m)poeSolto({n:q[5],v:q[6],w:clamp(q[7],1,6),m,uid:q[2]},q[8],q[9],q[10],q[11])}}
 $('blarga').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();largaMao()});addEventListener('keydown',e=>{if(e.code==='KeyG'&&mode==='play'&&MA.it)largaMao()});
+/* ---------- o mesmo trânsito para quem está perto: um celular anda com os carros e os outros copiam ---------- */
+const temChefe=k=>k.B.length&&!k.mudo&&!(k.f&256)&&k.segue===0&&k.id<MP.id;
+function escolheChefe(){let a=amigos.find(k=>k.id===MP.segue);if(a&&(!temChefe(a)||hypot(a.x-p.x,a.z-p.z)>290||RC.f))a=null;if(!a&&!RC.f){let b=210;for(const k of amigos){const d=hypot(k.x-p.x,k.z-p.z);if(temChefe(k)&&d<b){b=d;a=k}}}const n=a?a.id:0;if(n!==MP.segue)mudaChefe(n)}
+function mudaChefe(n){const era=MP.segue;MP.segue=n;if(n&&!era){for(let i=trans.length-1;i>=0;i--)if(!espT(trans[i]))TS.reserva.push(trans.splice(i,1)[0])}
+  else if(n)limpaGh();
+  else if(era){ // volto a andar com os meus: os carros que eu estava vendo continuam de onde estão
+    const G2=trans.filter(c=>c.gh);limpaGh();for(const c of TS.reserva.splice(0)){const g=G2.pop();c._t=c._f=undefined;c.cv=c.prox=null;c.livra=0;let ok=false;if(g){c.k=g.k;c.cor=g.cor;c.v=g.v;c.sx=undefined;ok=achaFaixa(c,g)}if(!ok)nasce(c,g?95:0,g?215:260);trans.push(c)}}
+  if(MP.on)MP.ev.push([16,n])}
+const limpaGh=()=>{for(let i=trans.length-1;i>=0;i--)if(trans[i].gh)trans.splice(i,1)};
+// acha a faixa em que o carro copiado está
+function achaFaixa(c,g){let b=3.2,m=null;const sa=sin(g.a),ca=cos(g.a);for(let t=0;t<TRECHOS.length;t++){const q=TRECHOS[t];if(!util(q)||q.dx*sa+q.dz*ca<.86)continue;for(let f=0;f<q.fx.length;f++){const[a,e]=CID.pontos(q,f),s=(g.x-a[0])*q.dx+(g.z-a[1])*q.dz,L=abs(e[0]-a[0])+abs(e[1]-a[1]),l=abs((g.x-a[0])*q.dz)+abs((g.z-a[1])*q.dx);if(s>-1&&s<L-.5&&l<b){b=l;m=[t,f,max(0,s)]}}}if(!m)return false;[c.t,c.f,c.s]=m;seg(c);c.x=c.pa[0]+c.tr.dx*c.s;c.z=c.pa[1]+c.tr.dz*c.s;c.a=atan2(c.tr.dx,c.tr.dz);return true}
+// carro copiado: segue em frente entre um aviso e outro e corrige aos poucos
+function andaGh(c,dt){if(T-c.gT>1.8){const i=trans.indexOf(c);if(i>=0)trans.splice(i,1);return}c.tx+=sin(c.ta)*c.v*dt;c.tz+=cos(c.ta)*c.v*dt;c.ta+=c.w*dt;const ex=c.tx-c.x,ez=c.tz-c.z,f=min(1,6*dt);if(abs(ex)+abs(ez)>16){c.x=c.tx;c.z=c.tz;c.a=c.ta}else{c.x+=ex*f;c.z+=ez*f}c.a+=voltaA(c.ta-c.a)*min(1,8*dt);c.roda=(c.roda||0)+c.v/carT(c.k).r*dt}
+function passoTr(q){if((TS.t-=q)<=0){TS.t=.8;escolheChefe();if((TS.te-=1)<=0){TS.te=7;MP.ev.push([16,MP.segue])}}
+  if(!TS.seg.length||MP.segue||(TS.ts-=q)>0)return;TS.ts=.24;const S1=TS.seg.filter(k=>!k.mudo);if(!S1.length)return;
+  const perto=(c,r)=>S1.some(k=>hypot(c.x-k.x,c.z-k.z)<r),L=[],poe=(c,id)=>{const o=[id,round(c.x*10),round(c.z*10),round(voltaA(c.a)*100),round(c.v*10)];if(T-(c.inf??-99)>5){c.inf=T;o.push(c.k,c.cor)}L.push(o)};
+  for(const c of trans)if(!c.gh&&!c.rota&&!c.fura&&c.k!=='forte'){c.id||(c.id=++TS.id);if(perto(c,225))poe(c,c.id)}
+  if(p.z>300)estrada.forEach((c,i)=>{if(perto(c,260))poe(c,1000+i)});
+  // em partes, para a mensagem não ficar grande
+  for(let i=0;i<L.length;i+=24)MP.ev.push([17,i?-1:round((T+MP.dT)%22*100),...L.slice(i,i+24)])}
+function chegaTr(k,q){if(k.id!==MP.segue)return;if(q[1]>=0){const d=voltaN(q[1]/100-(T+MP.dT)%22,22);if(abs(d)>.25)MP.dT+=d}
+  for(let i=2;i<q.length;i++){const[id,x0,z0,a0,v0,kk,cor]=q[i],x=x0/10,z=z0/10,a=a0/100;if(![id,x,z,a,v0].every(Number.isFinite))continue;
+    if(id>=1000){const c=estrada[id-1000];if(!c)continue;if(kk&&FRO[kk]){c.k=kk;c.cor=String(cor).slice(0,9)}c.gx=x;c.v=v0/10;if(!(c.gT&&T-c.gT<1.6))c.x=x;c.gT=T;continue}
+    let c=trans.find(c=>c.gh===id);if(!c){if(!kk||!FRO[kk]||trans.length>70)continue;c={gh:id,k:kk,cor:String(cor).slice(0,9),x,z,a,v:0,w:0,tx:x,tz:z,ta:a,gT:T,s:0,t:0,f:0,pr:1};trans.push(c)}
+    const dt=T-c.gT;c.w=dt>.05&&dt<.6?clamp(voltaA(a-c.ga)/dt,-2,2):0;c.ga=a;c.tx=x;c.tz=z;c.ta=a;c.v=v0/10;c.gT=T}}
+const voltaN=(d,n)=>{d%=n;return d>n/2?d-n:d<-n/2?d+n:d};
+// carro parado que alguém da sala levou some da vaga para todos
+function levaram(n){if(TS.lev.has(n))return;TS.lev.add(n);const i=parados.findIndex(c=>c.pid===n);if(i>=0){const c=parados[i];if(c.col)tiraCol(c.col);parados.splice(i,1)}}
 
 /* ---------- telas ---------- */
 function sheet(k,h){sheetKind=k;mode='sheet';clearIn();motorSom(0,0,1);if(locked)document.exitPointerLock?.();$('sheet').innerHTML=h;$('sheet').scrollTop=0;$('veil').hidden=false;$('hud').hidden=true;$('sheet').querySelector('.big')?.focus({preventScroll:true})}
@@ -1970,7 +2013,7 @@ function reflexos(){const pm=new THREE.PMREMGenerator(R),B=m=>new THREE.MeshBasi
   {const s=new THREE.Scene(),q=(w,h,c,x,y,z,rx,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),B(c));m.position.set(x,y,z);m.rotation.set(rx,ry,0);s.add(m)};q(6,5,C(.30,.23,.17),0,-1.3,0,-PI/2,0);q(6,5,C(.62,.58,.52),0,1.4,0,PI/2,0);q(6,2.7,C(.46,.42,.37),0,.05,-2.5,0,0);q(6,2.7,C(.52,.47,.40),0,.05,2.5,0,PI);q(5,2.7,C(.44,.40,.36),-3,.05,0,0,PI/2);q(5,2.7,C(.42,.38,.34),3,.05,0,0,-PI/2);q(1.8,1.3,C(5.5,4.6,3.7),-2.96,.35,.4,0,PI/2);q(1.4,1.2,C(2.4,2.3,2.3),.8,.35,2.46,0,PI);q(.7,.4,C(5,4.2,3.2),0,1.36,-.6,PI/2,0);env.dentro=pm.fromScene(s,.012,.1,40).texture;DENTRO.uEK.value=1.15}
   pm.dispose();for(const m of mats){m.envMap=env[m.userData.lado];m.needsUpdate=true}env.vidro.envMap=env.fora;env.vidro.needsUpdate=true}
 async function abre(){await carrega();prog('Baixando a cidade…');const PT=await get('./partes.json');
-  const lista=[...new Set(SITIOS.map(chaveT))],J={},[ml,pol,car,CD,CB_,CP,PL]=await Promise.all([getPartes(PT.moldes),getBin('./pessoas.gz'),Promise.all([abreModelosCarro(),abreCoisas('armas'),abreCoisas('itens')]),get('./cidade.json'),getPartes(PT.cidade),getPartes(PT.camadas),getBin('./pele.gz')]);abrePessoas(pol);fora=[CD.EW,CD.EH];DADOS.D=CD;for(const k of['CARROS','SEMAF','LUZES','PASSEIOS','TORRES'])CID[k]=CD[k];DADOS.cid={PX:CD.PX,...lePro({pb:new Uint8Array(CB_,CD.p[0],CD.p[1])})};
+  const lista=[...new Set(SITIOS.map(chaveT))],J={},[ml,pol,car,CD,CB_,CP,PL]=await Promise.all([getPartes(PT.moldes),getBin('./pessoas.gz'),Promise.all([abreModelosCarro(),abreCoisas('armas'),abreCoisas('itens'),abreGente()]),get('./cidade.json'),getPartes(PT.cidade),getPartes(PT.camadas),getBin('./pele.gz')]);abrePessoas(pol);fora=[CD.EW,CD.EH];DADOS.D=CD;for(const k of['CARROS','SEMAF','LUZES','PASSEIOS','TORRES'])CID[k]=CD[k];DADOS.cid={PX:CD.PX,...lePro({pb:new Uint8Array(CB_,CD.p[0],CD.p[1])})};
   await abrePilha(CP,PIL);await abrePilha(PL,PELE);
   // céu, vidro, brilhos
   const sk=tex('ceu-l.e2',0,{mip:0}),sc=tex('ceu-c.e2',0,{mip:0});sk.fixa=sc.fixa=1; // brilho e cor separados: comprime sem marcar o azul

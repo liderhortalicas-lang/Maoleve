@@ -1,27 +1,26 @@
 maoleve 1
-v 31
-nome 0.2.8
+v 32
+nome 0.2.9
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Policiais da TROVÃO, seguranças, quadrilha e bando rival com corpo novo
-novo Jogando junto, vocês dois veem o mesmo trânsito e o mesmo sinal
-novo Carro estacionado que um leva some da vaga para os dois
-novo Pessoas 35% mais leves para o processador
+novo Seu personagem com corpo novo, e as 6 roupas funcionam nele
+novo Pedestres, moradores e atendentes novos, com roupas de cores variadas
+novo Memória de vídeo menor: saíram as texturas antigas de gente
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f c4ce1a9d6b41681dfba0d3ba8a25cd50b986f5e9efc87c8d130359d9feb53fc1 15917 bases.js
 f d018d66c8c8d0b41098a5973d8479ab5574e31ec1bbe57e30d93953aabd67467 53402 kit.js
 f 96d42569f893ef0ab0fb8f1587c8d80fc7a7669f60dbdff824e5854dcaee14ca 15745 pecas.js
 f bd1e14427ee0ef660a841ec6939e18f756cd12a7fd77e660999a1430cd3f4c53 6982 casa2.js
 f e17bf6204a1f92022e3bd98128fa10b6f788da07e3b41a3ba93c5d3d0d1cb737 3877 galpao.js
-f 7025247866b6b40212e473011a60c81fa07ad63af0c69fb352675e429d7bcf2c 3227925 pele.gz
+f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f 5d2071ee2ee22db127645c6a22a6c6b5308f302aa261f89271b614fcdb2cc67a 16888 planta.js
-f 7789587111f35f26723b273b654f5a869508c2c472cd39c79bcb9de38eb6663e 423045 jogo.js
+f ceb22caec9609c00be3f74ff5537f7f154f2011d0f8472cbb98aef172c78f53a 422172 jogo.js
 f 0a6ce3b03d6059a9339472287883a84c7dd0e413ac5ac8fc4468d25164a008bb 38926 index.html
 f 0a7bb6cda2195cfdda9cae9135a34a6813cd3d0939f877baa7d85d18593a2aa4 4846 armas.js
-f 3ce7c3175d7391c481659d63111d234be993f0c15931d7f23f26937856ada9d8 1343 creditos.txt
+f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
 f 1e8cfbbb837bfe78db4def1f0255b3ee6d998ef491e49704aa692e71dc81ceae 9117 joalheria.js
 f 17275667a4924df8e5a92726c33ba3ba3f2e2d8be9546f403ebd3feed73c551d 10803 delegacia.js
 f 613f3b8ac3f5a530215cb8a347c7976e35a3a9caf84cca06cd5c8e0e0fa50f52 3270 partes.json
@@ -35,7 +34,7 @@ f 2453c0058c465babb180479f16de3185a1ad86b00a63dbdd752b0d4142572d03 3021 molde.js
 f 9ca1ac1953b9e91c8c46ae3b0de8c2447f34578202788c87ab3e91eb1e6871d6 240765 cidade.json
 f b58976ef433c4268a344edf920a5a0e65a03d0d9c8e008c39e97bbc033a16fcb 3294 etc.js
 f ff4421eed42ef5895d2d2333bf3a4d7a7fd54f344f876b6ee5f5ec7a5b455acf 182748 capa.webp
-f 63cc1a98a6286bf1216a5c5ae0ae1fd97c0736e359a7c1fcf8c4e83032f2892d 1494080 pessoas.gz
+f bed6366df0a94c4a07f741e65a88a90d78e8e1a54cc901701263360eb7b66267 66727 pessoas.gz
 f e09764af5171a2ab360baf8858250176824df9c356e9d3ff63483b36b296e844 1236 malha.js
 f 79d492b093fe0d5e4a46d56aedde520f866282f5dab6cb40b7d02b0dff38ad8b 20050 lojas2.js
 f 9737e9ea4dde61b5c95587f9054b5186cbe17325a44b9df50017a08d4cbb69b9 6196 deposito.js
@@ -461,6 +460,6 @@ f 15dfa7e5e58a7fe495df1e4977200ad39fa8914701d8b8bdd7cec7210c23bf7d 3922617 frota
 f 1786a3bb404072e1c2899cda4c028cce258f3ea0ad3663cae31db330a14cb99e 1158016 frota/forte.gz
 f 2a05b4c1769371e99c68ffa314fc36605c6d0ec8cfdfa881114d3f5463257c61 902460 frota/furgao.gz
 f 2dda2c7877e87331c76978922f63a67e0b3239f5b6aa2697620c63c969bf0cf1 916554 frota/onibus.gz
-f 947e67f2341e8e1c5a68ab001b9b6f37e62efbf6c58ee244ad2667b282f1634d 3720101 frota/gente.gz
+f 74bba25f0e080748b38f6482ac700313db938844cfddd20e861965550dca79cb 8287696 frota/gente.gz
 f 852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d 1081 lib/LICENCA-three.txt
 f 19b09d1f0a1d345df520f50b760ec88ba05c9bfdb00562d3d66d97ca60242e55 652433 lib/three.module.min.js
