@@ -1,16 +1,16 @@
 maoleve 1
-v 36
-nome 0.2.13
+v 37
+nome 0.2.14
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Duelo entre amigos: o dono da sala liga ou desliga na tela de amigos (começa desligado)
-novo Casas com muros pintados, antenas, ar-condicionado e bicicletas, e cores novas
-novo Cama de solteiro, pia comprida e armário alto novos
-novo Mais leve: o jogo manda 13% menos desenhos para a tela
+novo Lojas com porta de vidro que abre sozinha, porta dos fundos e estoque trancado
+novo Cadeiras, mesas de escritório e tambores novos
+novo Mesas com guarda-sol e placas de oferta nas calçadas do comércio
+novo Mais leve: 15% menos desenhos na tela, e o jogo pinta bem mais rápido dentro das lojas
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
-f c4ce1a9d6b41681dfba0d3ba8a25cd50b986f5e9efc87c8d130359d9feb53fc1 15917 bases.js
-f 0665b945bd6637372b2b772717dfd5d712e449f118094a294661009bdaf9a8a8 53808 kit.js
+f b14589ac0687cd0078bc597571e224e7884ea95313448ae2f3a87b475a5ea67c 15986 bases.js
+f a4a57391d91ff57f030afc709ce8b9d2e0ce64cf4e6e5d815329f0c14d879bd9 54021 kit.js
 f 9fc6b32b6a90c8933a7a346c6a653eee2351a4c0acc94849b820f5d9cc68a59e 15742 pecas.js
 f bd1e14427ee0ef660a841ec6939e18f756cd12a7fd77e660999a1430cd3f4c53 6982 casa2.js
 f e17bf6204a1f92022e3bd98128fa10b6f788da07e3b41a3ba93c5d3d0d1cb737 3877 galpao.js
@@ -18,7 +18,7 @@ f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f c6f33cc30c97f9f91fec26d24f658efee0689daa10eb17adbe3eb0002c464822 16972 planta.js
-f 9258d896ccedd4570b55afb0a4bcd1e37ae6b2929c981a83e55bdbd8fe5975b7 482100 jogo.js
+f 2be3c4ca2762483f28765d45baa6ab06b4b30728e02f9e3a4f85a44c1e38a8d9 491737 jogo.js
 f 632b07071175daf7c0de375426e56ac557265530a4950b78cdf874e474555e56 40517 index.html
 f 0a7bb6cda2195cfdda9cae9135a34a6813cd3d0939f877baa7d85d18593a2aa4 4846 armas.js
 f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
@@ -26,8 +26,8 @@ f 1e8cfbbb837bfe78db4def1f0255b3ee6d998ef491e49704aa692e71dc81ceae 9117 joalheri
 f 17275667a4924df8e5a92726c33ba3ba3f2e2d8be9546f403ebd3feed73c551d 10803 delegacia.js
 f 613f3b8ac3f5a530215cb8a347c7976e35a3a9caf84cca06cd5c8e0e0fa50f52 3270 partes.json
 f 1e8aad4186ed52d57d4b69650ecac1dc69e75ebbbe2071798d900da0d0d50db8 679 camadas.js
-f 483993d5e49b9185b22614addda21132977563a73cedd2606109a5190fd11c74 10814 trafico.js
-f 9a52d6ddd96c2b5551c0a811b417b105775027e653c435f34bf5809d8d798410 16257 lojas.js
+f 4132e9e2e7ba95afe93c385183e456aae70e23324ab795f9b91234d3e26a81bf 10875 trafico.js
+f e1e690230948e831df0ebe8d61507b8d735d200e59a0a5a289a1e54f471f1888 16655 lojas.js
 f d166e094411ca90f9c63e1cc7c1b4c79ebf060492f73361f34335c04c43a3360 7816 simples.js
 f 10c1e03c41e1f44ad19c98865a8b1da0d4af85caebad7d8db486ff822507605e 19036 casa.js
 f ef2ed7cad59259e68bf6c27a36d7716d369962c616e561fefa1d6a7e8d623f7a 8295 launcher.html
@@ -37,7 +37,7 @@ f b58976ef433c4268a344edf920a5a0e65a03d0d9c8e008c39e97bbc033a16fcb 3294 etc.js
 f ff4421eed42ef5895d2d2333bf3a4d7a7fd54f344f876b6ee5f5ec7a5b455acf 182748 capa.webp
 f bed6366df0a94c4a07f741e65a88a90d78e8e1a54cc901701263360eb7b66267 66727 pessoas.gz
 f e09764af5171a2ab360baf8858250176824df9c356e9d3ff63483b36b296e844 1236 malha.js
-f 79d492b093fe0d5e4a46d56aedde520f866282f5dab6cb40b7d02b0dff38ad8b 20050 lojas2.js
+f cd809902df296c5fffea2faade3c247f320ae7eae14da4be8135ae574a27567e 19986 lojas2.js
 f 9737e9ea4dde61b5c95587f9054b5186cbe17325a44b9df50017a08d4cbb69b9 6196 deposito.js
 f 4a213f485fd8f2d4033c11fc18a54e7ac44a3c99939e234ae3930afe6dea6b9d 9478 hotel.js
 f 5ed80bfb26534800b866296062775674267e85a92d0699939ef0d295881656b0 14813 shopping.js
@@ -455,9 +455,9 @@ f f990311247b2a5ca072457eb76a83ddf8217476d977ea2cf9b8db7722184c4e1 1084212 frota
 f 9929f91a101f8752b076a049fb7f0511e0eeffda0b71e3ab1a06ed821acdb1bb 1118928 frota/blindado.gz
 f 458d2a0ac4cb5c90311037b0de6667afb9ab46c5e8b5cd0789cc86b8f24e62a9 997014 frota/suv.gz
 f 39383ecc95e3618fdb531313ce6981df5bc6a0c8aa3a1439ab9869d517a3c60d 1004237 frota/picape.gz
-f e2c11f7aa4bd25ceb37cab94dcf030b1b57f0ffe41fdc6f339f33f25e95cc474 3384488 frota/rua.gz
+f 8315526cae0612751b1dd00868ec83945b6e20f9ce0a43755cee46e876bccddc 4147717 frota/rua.gz
 f 175c3b365c3ba2e86c2339fe614dd5310a7320ad9f96c20897e15bb49ac60684 1115459 frota/viatura.gz
-f 5ee6732a1fa288d8992416aff5ec07ac80ed24ee6293c5dde92bb430bd332b21 4334736 frota/itens.gz
+f 201b8b0c530028f00ae188d745cc917817cdbe20577ff6450152f99ef41467a3 4769650 frota/itens.gz
 f 15dfa7e5e58a7fe495df1e4977200ad39fa8914701d8b8bdd7cec7210c23bf7d 3922617 frota/armas.gz
 f 1786a3bb404072e1c2899cda4c028cce258f3ea0ad3663cae31db330a14cb99e 1158016 frota/forte.gz
 f 2a05b4c1769371e99c68ffa314fc36605c6d0ec8cfdfa881114d3f5463257c61 902460 frota/furgao.gz
