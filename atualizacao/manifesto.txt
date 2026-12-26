@@ -1,13 +1,13 @@
 maoleve 1
-v 27
-nome 0.2.4
+v 28
+nome 0.2.5
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo MULTIPLAYER: jogue com até 3 amigos! Toque em Amigos, crie a sala e passe o código
-novo Assalto em equipe: dinheiro dividido e bônus por amigo perto na venda
-novo Atire de carona enquanto o amigo dirige e levante o parceiro caído
-novo Desempenho: até 7 vezes menos dados por quadro, menos aquecimento
+novo CONTROLES NOVOS: botões redondos, segundo gatilho à esquerda, bússola com graus e armas em cartões
+novo Barras de colete e vida com número e minimapa no alto à direita
+novo Botões ajustados ao tamanho de cada tela, do celular ao tablet
+novo Desempenho: o trânsito distante gasta metade do processador
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f c4ce1a9d6b41681dfba0d3ba8a25cd50b986f5e9efc87c8d130359d9feb53fc1 15917 bases.js
 f d018d66c8c8d0b41098a5973d8479ab5574e31ec1bbe57e30d93953aabd67467 53402 kit.js
@@ -18,8 +18,8 @@ f 7025247866b6b40212e473011a60c81fa07ad63af0c69fb352675e429d7bcf2c 3227925 pele.
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f 5d2071ee2ee22db127645c6a22a6c6b5308f302aa261f89271b614fcdb2cc67a 16888 planta.js
-f 3a0d4d21ae8e49d56211f54b03f26a369f97c2d09569ced7bac24e067f0c087d 383423 jogo.js
-f 724c30af285d3c63b910b0a2ea321e6aee882ea526995e0c7b47ee41cf4d1247 25976 index.html
+f 21e7e7194de25566b54302f425836f4cdb7168c1c640612da4acae6084f061d4 397812 jogo.js
+f 145e47084e319fac3340e3e72dffb8891c71aa46c465886ed3d0790eca5abf63 38108 index.html
 f 0001ea203d10edefcb09dd7ff7156f11c07bd5954062a07c3791a4e5b5f7958d 7005 armas.js
 f e24c1a03edaaf57e037e8723ef3608bfc2ce3e55a33d1e6709a765d62f92fd8b 1372 creditos.txt
 f 1e8cfbbb837bfe78db4def1f0255b3ee6d998ef491e49704aa692e71dc81ceae 9117 joalheria.js
