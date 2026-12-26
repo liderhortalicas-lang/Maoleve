@@ -1,13 +1,13 @@
 maoleve 1
-v 28
-nome 0.2.5
+v 29
+nome 0.2.6
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo CONTROLES NOVOS: botões redondos, segundo gatilho à esquerda, bússola com graus e armas em cartões
-novo Barras de colete e vida com número e minimapa no alto à direita
-novo Botões ajustados ao tamanho de cada tela, do celular ao tablet
-novo Desempenho: o trânsito distante gasta metade do processador
+novo GRÁFICOS NOVOS: sol quente, sombras fortes, asfalto escuro e céu novo
+novo Calçada de tijolinho, vitrines acesas, plantas mais naturais e carros com brilho
+novo Corrigido: carros e pessoas que ficavam invisíveis por um instante
+novo Desempenho: o céu usa menos da metade da memória
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f c4ce1a9d6b41681dfba0d3ba8a25cd50b986f5e9efc87c8d130359d9feb53fc1 15917 bases.js
 f d018d66c8c8d0b41098a5973d8479ab5574e31ec1bbe57e30d93953aabd67467 53402 kit.js
@@ -18,7 +18,7 @@ f 7025247866b6b40212e473011a60c81fa07ad63af0c69fb352675e429d7bcf2c 3227925 pele.
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f 5d2071ee2ee22db127645c6a22a6c6b5308f302aa261f89271b614fcdb2cc67a 16888 planta.js
-f 21e7e7194de25566b54302f425836f4cdb7168c1c640612da4acae6084f061d4 397812 jogo.js
+f 5dac96cadbffec17fa954a6dab0a84fad2c936212b3164dcafb2f2687e9b91c1 401142 jogo.js
 f 145e47084e319fac3340e3e72dffb8891c71aa46c465886ed3d0790eca5abf63 38108 index.html
 f 0001ea203d10edefcb09dd7ff7156f11c07bd5954062a07c3791a4e5b5f7958d 7005 armas.js
 f e24c1a03edaaf57e037e8723ef3608bfc2ce3e55a33d1e6709a765d62f92fd8b 1372 creditos.txt
@@ -93,7 +93,7 @@ f 893051109fda329b37416f9e7fad23ddc411f783d48fa55b1ae7086e8e07f2e8 223477 partes
 f 2700f170698b45bb225e4a1455ce8bed9fa79faded21436b46cb5eaa081b0003 315457 partes/moldes-delegacia-s.gz
 f 557efb9c8710c45df72fd4b79498aafc52e468d1536ad041c071585a4181fcc1 318 partes/cidade-q124.gz
 f 7378b97564ec2726d9304c77fa427049e3188a6e5ec23d2632c34dbda3bd813f 857010 partes/camadas-05.gz
-f bc1e03f747c7e7eda8955da500696e48cc12bb97edb53f954b99823c51e50058 928264 partes/camadas-06.gz
+f 6b22f4862ea60f1e002442e28f6ea55b2ca3d50d10b0f65d8d9204fd70d98280 1022464 partes/camadas-06.gz
 f 7c730cca9b79629c8565b1d51e951c24212bf5a8f07558d2a773693c87ba38c8 38520 partes/moldes-bar-s.gz
 f 340d56150ca02e7bc12d80278e90773fd992187a5e9289b9f85a9fba51cf65ab 89756 partes/moldes-mercado-n.gz
 f 481e83d66be6f7b210e08f063fdf9df9c43e45f3f45d68b0b946c842799011cb 35838 partes/moldes-academia-s.gz
@@ -252,7 +252,7 @@ f 78a0632a0471805a5d18b8a5904fd73f3c0b017839f5c239eae5b97dc7de7203 38814 tex/luz
 f 87e550d7407f805845255642af39e4d56b929e7023b1c343abf0195d71cf5bc4 20972 tex/art-frame-small-2_r.e2
 f eda7312586b1596a75fb2bd524a24fb3e1a1075613726865beecadb64e787585 76649 tex/luzd-trafico-s.e2
 f 3c26c216fe9c3a22b8e3fe9e7225122b714d588d4e4be85dbacddd9310f91f00 3783 tex/outdoor-table-set-4_n.e2
-f d24501eec8532da553b97e084682fdab08d09daa869e365cd85420f6d70dcd3d 424025 tex/ceu-c.e2
+f 65937f6a36c6b049eab090799c03b3d647ebc0be8d6b9b3b86d669b86a9ba5b5 122752 tex/ceu-c.e2
 f 0370a1cdbe5422f56e58a07f7f7298ef6ff309d4b91a82f20506f76d3c6bafce 21505 tex/luzd-brinquedos-n.e2
 f 68cd4726202ce39afe0cf045a217f5ca92da67bda57855ff3b2aa073f5a15bd8 117058 tex/luz-eletro-s.e2
 f 49cd1126688284dfbb6e69f1490d134cade6a33bfc603b31500ed46340b42c03 38740 tex/luzd-otica-s.e2
@@ -305,7 +305,7 @@ f aa9f70733932cb971798bfe721a1898d94da65a3afce49b80411872466d40ae3 31678 tex/cha
 f 5e3670b625de556ea063d27025ecf1149c90499100c3db9289722945aa00f952 37957 tex/stool-bar-metal-2_r.e2
 f c34e60c1c02afde6f78a06a908c9bd9312edab1bdd5ed913628f2b8597947f5f 12457 tex/table-side-low-1_n.e2
 f 396bf3f8c17b68df9af38bd647abdd41d71e0e2686407d75ea65577e5cd26329 24443 tex/plant-floor-tall-1_n.e2
-f e83760056583019ee0eafa191ee31c1d3acfe51003a90071cd813c9fad74174a 784766 tex/ceu-l.e2
+f 5f59d251f783208d25ffbe816f26436243cb2e585d1d53a52a0af449e2b9bc55 239363 tex/ceu-l.e2
 f 00e30788d5b1b108560fb505ffeddafce5da3f26e73cc908f76495afdbdfbb4a 192930 tex/produtos_c.e2
 f 8c995250904f8d7e50ee7d7a94d57b7ec8f163a808da73e09e21da3535d60732 56614 tex/luzc-academia-s.e2
 f d9fc19090ccba4f960e3dfa6ac5478f8a54cb2b9a62e5511651ad0319e6850e4 25941 tex/luzd-lanche-s.e2
