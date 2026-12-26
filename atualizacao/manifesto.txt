@@ -1,13 +1,13 @@
 maoleve 1
-v 29
-nome 0.2.6
+v 30
+nome 0.2.7
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo GRÁFICOS NOVOS: sol quente, sombras fortes, asfalto escuro e céu novo
-novo Calçada de tijolinho, vitrines acesas, plantas mais naturais e carros com brilho
-novo Corrigido: carros e pessoas que ficavam invisíveis por um instante
-novo Desempenho: o céu usa menos da metade da memória
+novo Todos os carros refeitos, a viatura TROVÃO e o blindado com quatro estrelas
+novo Armas novas: pistola, submetralhadora, escopeta e fuzil
+novo Itens grandes agora são carregados nas duas mãos e vão no carro
+novo Jogo mais leve: carros enviados de uma vez para a placa
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f c4ce1a9d6b41681dfba0d3ba8a25cd50b986f5e9efc87c8d130359d9feb53fc1 15917 bases.js
 f d018d66c8c8d0b41098a5973d8479ab5574e31ec1bbe57e30d93953aabd67467 53402 kit.js
@@ -18,14 +18,13 @@ f 7025247866b6b40212e473011a60c81fa07ad63af0c69fb352675e429d7bcf2c 3227925 pele.
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f 5d2071ee2ee22db127645c6a22a6c6b5308f302aa261f89271b614fcdb2cc67a 16888 planta.js
-f 5dac96cadbffec17fa954a6dab0a84fad2c936212b3164dcafb2f2687e9b91c1 401142 jogo.js
-f 145e47084e319fac3340e3e72dffb8891c71aa46c465886ed3d0790eca5abf63 38108 index.html
-f 0001ea203d10edefcb09dd7ff7156f11c07bd5954062a07c3791a4e5b5f7958d 7005 armas.js
-f e24c1a03edaaf57e037e8723ef3608bfc2ce3e55a33d1e6709a765d62f92fd8b 1372 creditos.txt
+f 7404935deea198c4f333e97c30865828de5354e64dd0dcc97c0376318aaaef6e 416127 jogo.js
+f 0a6ce3b03d6059a9339472287883a84c7dd0e413ac5ac8fc4468d25164a008bb 38926 index.html
+f 0a7bb6cda2195cfdda9cae9135a34a6813cd3d0939f877baa7d85d18593a2aa4 4846 armas.js
+f dc049a0fb68112674492c3ac69f0d1fd6732854ddec8c7081d537b76ef430b28 1295 creditos.txt
 f 1e8cfbbb837bfe78db4def1f0255b3ee6d998ef491e49704aa692e71dc81ceae 9117 joalheria.js
 f 17275667a4924df8e5a92726c33ba3ba3f2e2d8be9546f403ebd3feed73c551d 10803 delegacia.js
 f 613f3b8ac3f5a530215cb8a347c7976e35a3a9caf84cca06cd5c8e0e0fa50f52 3270 partes.json
-f 0177aa78eaeef6c2cb3d19f82707515fc9d2c982c4f9900586758616574d49f1 1849431 carros.json
 f 1e8aad4186ed52d57d4b69650ecac1dc69e75ebbbe2071798d900da0d0d50db8 679 camadas.js
 f 483993d5e49b9185b22614addda21132977563a73cedd2606109a5190fd11c74 10814 trafico.js
 f 9a52d6ddd96c2b5551c0a811b417b105775027e653c435f34bf5809d8d798410 16257 lojas.js
@@ -449,5 +448,18 @@ f 90d8d7110c9fbdcd1c53c1d327ba461bdb289dc83c21875e9d89f967337ad404 119300 tex/st
 f 8ab5c6ddf7cc54386c792519cbf789a44591320b658805d993e0f609956c99dd 64642 tex/luz-barbearia-s.e2
 f c75b147973c7c28c116f0e35b714ee8a00a4c5dc564cb9ed019a40f01bb12393 30163 tex/chair-arm-modern-3_c.e2
 f 2eee3ddb047f629d5b428d864b207690006797ca1997121c9930348e5164d234 28486 tex/ottoman-round-2_r.e2
+f eeb494c6c0376f258c4af671fe0d903e175d8629734ad4b24fc7829cbaafa226 1346090 frota/moto.gz
+f 735b0288206e671ad97ea60f6e90cf17979ec404c8bc17884f33718b67fbde2c 944816 frota/hatch.gz
+f 17ff114b2d3353db78e1eca53dc8fe0e6dedbc008303c96e2f30eb9cb1341105 1019179 frota/seda.gz
+f 9307abaf146a2e04517132227ebc94d62c94dce5e1f2bf14a200d2b7b591b6f9 1175519 frota/esporte.gz
+f df97a477a10e247947111351de757cb7e9c126ab938c287b71af46f8cd615602 1184509 frota/blindado.gz
+f 055f2c0ba4baf2897624c42701400e4630752072f53506c15a2041e831d5fd15 1068400 frota/suv.gz
+f 30f918da2369b2f58d698a83781f8b7f43b2500337474fe77214749bdb936810 1081087 frota/picape.gz
+f 7464b8a46ba21356fed95c02afeae71bb58b2bf2b82f7037752defe2d81afadb 1173047 frota/viatura.gz
+f cfad01148e0e39fb87850b4dec8966bb1d0a62e54f174cd1c5bc53256e19e397 2147383 frota/itens.gz
+f a10c8554ab63c3b06ed8ad889c12523621052acd86bb7ede485d36196395aa47 4171501 frota/armas.gz
+f ef05218031ff9eabe3c420fac26b322b6b3139607d4d7f33d1ff08057c8bbf6e 1214731 frota/forte.gz
+f 3d202386c623deae13ea5dcaa8165e74e479da104f0cbcffe91110458e6b549e 955661 frota/furgao.gz
+f d460453cc9f9c63ae420c0869f7e49696d0d04645b0686c204243092b5019b86 987003 frota/onibus.gz
 f 852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d 1081 lib/LICENCA-three.txt
 f 19b09d1f0a1d345df520f50b760ec88ba05c9bfdb00562d3d66d97ca60242e55 652433 lib/three.module.min.js

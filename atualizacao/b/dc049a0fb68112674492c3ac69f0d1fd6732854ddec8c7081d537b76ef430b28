@@ -1,0 +1,9 @@
+Mão Leve: créditos
+Móveis, plantas e a maioria das texturas: Poly Haven (polyhaven.com), CC0 1.0, pelo pacote fitout-assets.
+Câmera antiga e caixa de som: glTF Sample Assets do Khronos Group (Antique Camera e Boom Box), modelos em CC0 1.0.
+Cão de guarda: adaptado de "Fox", do glTF Sample Assets. Modelo de PixelMannen, CC0 1.0. Esqueleto e animações de tomkranis, CC BY 4.0 (creativecommons.org/licenses/by/4.0). Conversão para glTF de @AsoboStudio e @scurest, CC BY 4.0. Alterações: cores refeitas, cauda menor, escala mudada.
+Pessoas: dados do MakeHuman (CC0) montados com ara3d (MIT); movimentos do CMU Graphics Lab Motion Capture Database.
+Veículos, armas e parte dos itens de roubo: gerados com a Meshy (meshy.ai) para este jogo, simplificados, repintados e com nome próprio. A viatura "TROVÃO" foi gerada no plano gratuito: Meshy, CC BY 4.0 (creativecommons.org/licenses/by/4.0), com alterações.
+Motor 3D: three.js r158 (MIT), em lib/.
+Cidade, prédios, interiores, luz, céu, fachadas, letreiros, quadros, folhagens, objetos pequenos e código: feitos para este jogo. Marcas, lojas e lugares são inventados.
+Letras: Barlow e Barlow Condensed, The Barlow Project Authors, SIL Open Font License 1.1. Letreiros: Anton, Archivo Black e Montserrat, SIL Open Font License 1.1.
