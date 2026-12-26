@@ -1,16 +1,16 @@
 maoleve 1
-v 34
-nome 0.2.11
+v 35
+nome 0.2.12
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Carro-forte igual para todos da sala: assaltem juntos, com malotes, seguranças e prêmio divididos
-novo Baú do carro-forte agora mostra os malotes lá dentro
-novo Cozinha, quarto, banheiro e arquivos com móveis novos
-novo Mais leve: 5 a 7% menos trabalho para desenhar nos níveis médio e alto
+novo Mova e aumente os botões do seu jeito: Pausa, Controles e som, Mover botões
+novo Sensibilidade da câmera e da mira, força dos botões, alavanca fixa e volume
+novo Sons novos: passos por piso, eco, grilos à noite, portas e sirene que muda com a distância
+novo Mais leve dentro das lojas: cerca de 20% menos trabalho para desenhar
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f c4ce1a9d6b41681dfba0d3ba8a25cd50b986f5e9efc87c8d130359d9feb53fc1 15917 bases.js
-f c3fcb1098f2278cd78c20f095a44de5a842ff8a565e3e42eb4d1f712eebd4c64 53748 kit.js
+f 0665b945bd6637372b2b772717dfd5d712e449f118094a294661009bdaf9a8a8 53808 kit.js
 f 9fc6b32b6a90c8933a7a346c6a653eee2351a4c0acc94849b820f5d9cc68a59e 15742 pecas.js
 f bd1e14427ee0ef660a841ec6939e18f756cd12a7fd77e660999a1430cd3f4c53 6982 casa2.js
 f e17bf6204a1f92022e3bd98128fa10b6f788da07e3b41a3ba93c5d3d0d1cb737 3877 galpao.js
@@ -18,8 +18,8 @@ f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f 5d2071ee2ee22db127645c6a22a6c6b5308f302aa261f89271b614fcdb2cc67a 16888 planta.js
-f 3cddcb4aa4657d3c2438241ff45431c39282e3a0b96e81728a87584c02666511 448835 jogo.js
-f 0a6ce3b03d6059a9339472287883a84c7dd0e413ac5ac8fc4468d25164a008bb 38926 index.html
+f 02228fc1b607b4bd2684fe7bf9c5df798c6509060145925fd00e98eb411ef12b 466035 jogo.js
+f 632b07071175daf7c0de375426e56ac557265530a4950b78cdf874e474555e56 40517 index.html
 f 0a7bb6cda2195cfdda9cae9135a34a6813cd3d0939f877baa7d85d18593a2aa4 4846 armas.js
 f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
 f 1e8cfbbb837bfe78db4def1f0255b3ee6d998ef491e49704aa692e71dc81ceae 9117 joalheria.js
