@@ -1,12 +1,13 @@
 maoleve 1
-v 26
-nome 0.2.3
+v 27
+nome 0.2.4
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Cidade mais leve de desenhar: metade dos pedidos à placa de vídeo por quadro
-novo Menos trabalho do processador ao correr e dirigir pela rua
-novo Preparação para jogar com amigos na próxima versão
+novo MULTIPLAYER: jogue com até 3 amigos! Toque em Amigos, crie a sala e passe o código
+novo Assalto em equipe: dinheiro dividido e bônus por amigo perto na venda
+novo Atire de carona enquanto o amigo dirige e levante o parceiro caído
+novo Desempenho: até 7 vezes menos dados por quadro, menos aquecimento
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f c4ce1a9d6b41681dfba0d3ba8a25cd50b986f5e9efc87c8d130359d9feb53fc1 15917 bases.js
 f d018d66c8c8d0b41098a5973d8479ab5574e31ec1bbe57e30d93953aabd67467 53402 kit.js
@@ -17,8 +18,8 @@ f 7025247866b6b40212e473011a60c81fa07ad63af0c69fb352675e429d7bcf2c 3227925 pele.
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f 5d2071ee2ee22db127645c6a22a6c6b5308f302aa261f89271b614fcdb2cc67a 16888 planta.js
-f 078d1c70ecfa3355484578cc9b19f33bee4fec8ba000a386506490d3ab9d24c8 345364 jogo.js
-f e63c742b31e5e8738293f7975d2868e4b576a331e73b72d997b1c307f7fd3e03 23911 index.html
+f 3a0d4d21ae8e49d56211f54b03f26a369f97c2d09569ced7bac24e067f0c087d 383423 jogo.js
+f 724c30af285d3c63b910b0a2ea321e6aee882ea526995e0c7b47ee41cf4d1247 25976 index.html
 f 0001ea203d10edefcb09dd7ff7156f11c07bd5954062a07c3791a4e5b5f7958d 7005 armas.js
 f e24c1a03edaaf57e037e8723ef3608bfc2ce3e55a33d1e6709a765d62f92fd8b 1372 creditos.txt
 f 1e8cfbbb837bfe78db4def1f0255b3ee6d998ef491e49704aa692e71dc81ceae 9117 joalheria.js
