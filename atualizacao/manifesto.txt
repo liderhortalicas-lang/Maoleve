@@ -1,25 +1,25 @@
 maoleve 1
-v 43
-nome 0.2.20
+v 44
+nome 0.2.21
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Você começa na central. O Matheus vende armas e guarda até R$ 500 mil só seus
-novo Loja nova com foto de tudo: toque para comprar, e dá para desfazer
-novo Só 2 armas no corpo: uma grande e uma pistola ou submetralhadora
-novo Casa comprada pronta. Tudo vai para a placa de vídeo antes de entrar no mapa
+novo Itens por raridade: verde, azul, roxo e dourado. Roubo difícil dá coisa melhor
+novo Contrabandista na beira do rio compra a carga e paga em papel, que cai no chão
+novo Becos pagam 30% a mais, só de bandido. Pode vir polícia ou assalto
+novo Economia nova: preços em reais, procura que sobe e desce, R$ 100 mil por espaço
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f b14589ac0687cd0078bc597571e224e7884ea95313448ae2f3a87b475a5ea67c 15986 bases.js
 f 234d64a1dcfea77c6b7d71fd2174f53e0c484ac78612beca49d4f22c336a5058 54157 kit.js
-f 63438cadbd5629cece700341d4bfe90830cfef2052d12a30a9af1af52467bfd0 16592 pecas.js
+f d46518f7ac96dc835347f7d8b4a393ff26fa19bf2f8a912ca88b983859d3787d 18177 pecas.js
 f bd1e14427ee0ef660a841ec6939e18f756cd12a7fd77e660999a1430cd3f4c53 6982 casa2.js
 f e17bf6204a1f92022e3bd98128fa10b6f788da07e3b41a3ba93c5d3d0d1cb737 3877 galpao.js
 f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f c6f33cc30c97f9f91fec26d24f658efee0689daa10eb17adbe3eb0002c464822 16972 planta.js
-f e80dce2160c2c40440b09f6cad30482748f9da50fe264eb747ab796c6e9b8f60 561002 jogo.js
-f 7461bc9bcbb0ff4b740cfde5e40d8c9ee189801b333f755a0bbd54061e73d194 45193 index.html
+f ae5257af63b69bdf1c07102f65e21bceda3b33e8b8334867a4039e25042a9367 588265 jogo.js
+f eb3a6f0535c8231dae6a54aeb5812657b7b6316bf99a4d57c146d27348bdb428 46651 index.html
 f 881b840a3525b582f2ffb1c8ca146d6d9538a7c2d95d0199175998d3669d3485 5060 armas.js
 f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
 f 1e8cfbbb837bfe78db4def1f0255b3ee6d998ef491e49704aa692e71dc81ceae 9117 joalheria.js
@@ -211,6 +211,7 @@ f 5d4e66249f582ae008a509ba2cf859273b42d221dfd6018258ab430b36aaed9f 145153 tex/lu
 f cbf64396dfd869a7dc2fe8746d98403f9cd5df53a8c9db11fa5b37cb1e79879b 23256 tex/chair-arm-modern-1_n.e2
 f 86a25fa8c21627070a3f8ed58089a0df65388f19a07b83a8cf54010e99fa250f 57553 tex/luzc-academia-n.e2
 f e3117cec15dc733139b8651907e242a7506b95fe4f38a5a9233485da0eb3025f 108537 tex/shelf-steel-modern-3_c.e2
+f 2a2c3f43030644444daaef35876b72c4eea4a5f8970cb305f326462122937afe 122980 tex/itens.webp
 f 813ebd86b5edeb22209d35ce00e44ca4eef2cd1ff99f1690124c0039cd598163 181018 tex/luz-casa2-n.e2
 f 40314aaf224e1954907293070992f80123bf3d50807f148ec1a21bc031bbe6fd 72824 tex/luz-celular-s.e2
 f cc42cb6f59dce8e12cf2baa4287463ac43023a30e431123f3b63e5242f2208d9 156417 tex/luzd-shopping-s.e2
