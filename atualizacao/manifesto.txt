@@ -1,11 +1,13 @@
 maoleve 1
-v 40
-nome 0.2.17
+v 41
+nome 0.2.18
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Correção: com a imagem no modo leve a cidade ficava quase sem carros
-novo Carros e objetos da rua mais leves de desenhar
+novo Gente andando pela cidade inteira desde a entrada, sem surgir perto de você
+novo Batida agora amassa, solta fumaça e enfraquece o carro. Conserto no esconderijo
+novo Leve a moto do motoboy, com piloto de capacete
+novo Pedestres mais leves: 43% menos conta por quadro com muito mais gente
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f b14589ac0687cd0078bc597571e224e7884ea95313448ae2f3a87b475a5ea67c 15986 bases.js
 f 234d64a1dcfea77c6b7d71fd2174f53e0c484ac78612beca49d4f22c336a5058 54157 kit.js
@@ -16,7 +18,7 @@ f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f c6f33cc30c97f9f91fec26d24f658efee0689daa10eb17adbe3eb0002c464822 16972 planta.js
-f ec4056239b604c4c7d17815e1f7046fe3480be4cfdb3b72a378e8ac73e84539b 533597 jogo.js
+f 1d33a3efeba508cfc70db6c48e71f6169a421399612c6671cd51b8cf6487c754 549294 jogo.js
 f 4d1f307c428ab982bde82447be42cf53788131adb358cb97e009d2aab9e8bffb 41774 index.html
 f 881b840a3525b582f2ffb1c8ca146d6d9538a7c2d95d0199175998d3669d3485 5060 armas.js
 f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
@@ -446,7 +448,7 @@ f 90d8d7110c9fbdcd1c53c1d327ba461bdb289dc83c21875e9d89f967337ad404 119300 tex/st
 f 8ab5c6ddf7cc54386c792519cbf789a44591320b658805d993e0f609956c99dd 64642 tex/luz-barbearia-s.e2
 f c75b147973c7c28c116f0e35b714ee8a00a4c5dc564cb9ed019a40f01bb12393 30163 tex/chair-arm-modern-3_c.e2
 f 2eee3ddb047f629d5b428d864b207690006797ca1997121c9930348e5164d234 28486 tex/ottoman-round-2_r.e2
-f b9786ab59779b7d32aa2bff4796f0e9f53c876d43a635141ac8006574ea41c93 1215477 frota/moto.gz
+f 08faa60be66032dc869d680bcedbb7a28b52c169cc53dc744bb8e43f66bc5f91 1124014 frota/moto.gz
 f 8ca3dce25a5faa96773d1a0737e31c0081da7ecd51c5c6cad3b5d942a11fd77a 866057 frota/hatch.gz
 f 81d1cad31bc3f39aef9ced18daca75bfab41bd22981753426bc77205b3200a6e 943370 frota/seda.gz
 f f990311247b2a5ca072457eb76a83ddf8217476d977ea2cf9b8db7722184c4e1 1084212 frota/esporte.gz
@@ -461,6 +463,6 @@ f 9d2415adab546a234a60e56ce3f7115bdf5c53fa8c479c8f068f709d82b23625 1168062 frota
 f 1786a3bb404072e1c2899cda4c028cce258f3ea0ad3663cae31db330a14cb99e 1158016 frota/forte.gz
 f 2a05b4c1769371e99c68ffa314fc36605c6d0ec8cfdfa881114d3f5463257c61 902460 frota/furgao.gz
 f 2dda2c7877e87331c76978922f63a67e0b3239f5b6aa2697620c63c969bf0cf1 916554 frota/onibus.gz
-f 74bba25f0e080748b38f6482ac700313db938844cfddd20e861965550dca79cb 8287696 frota/gente.gz
+f e4a7051522065d0e39277c1a99341895e988e87f1db2acc8ac962c0e14857314 8452985 frota/gente.gz
 f 852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d 1081 lib/LICENCA-three.txt
 f 19b09d1f0a1d345df520f50b760ec88ba05c9bfdb00562d3d66d97ca60242e55 652433 lib/three.module.min.js
