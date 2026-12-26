@@ -64,13 +64,13 @@ export const SEARCH=[['Aparador',14.2,.5,8.7,.6,'cozinha'],['Rack da sala',14.5,
 export const ROOMS=[['Sala de estar',6,14,15,22],['Sala de jantar',6,8,15,14],['Hall',15,16,19,22],['Corredor',15,14,30,16],['Cozinha',15,8,21,14],['Escritório',19,16,24.6,22],['Suíte',24.6,16,30,22],['Closet',21,8,25,14],['Banheiro',25,8,30,14]];
 export const FORA='Jardim';
 export const SPOTS={start:[17,44,0],policia:[24.6,40.6]},LOTE=[-.24,-.24,34.24,42.24],Y0=.19,EXT=/^(fachada|t6|grama|pedra|cerca|nogueirae|agua|copa|tronco|palma)$/,CORPO=[6,8,30,22],BOM=1,VIZ=[[-20,-.2,16,-1.6,3.4,30,.6],[36,-.2,16,52,3.4,30,.6],[-20,-.2,62,54,3.4,74,.6]],CASCO=[[4.9,-.2,7,31,3.6,23.4],[-.24,-.2,42,23.3,2.7,42.24],[27.9,-.2,42,34.24,2.7,42.24],[-.24,-.2,-.24,0,2.7,42],[34,-.2,-.24,34.24,2.7,42]],CHAO=[-16,-8,50,60];
-export const DOORS=[['portao',23.4,42.12,0,0,{nome:'Portão da garagem',modo:'forca',t:8,desliza:-2.1,luz:2.2,w:2.2,h:2.4}],['portao',25.6,42.12,0,0,{fixa:1,w:2.2,h:2.4}],['frente',16.515,22.11,0,-95,{nome:'Porta da frente',modo:'gazua',t:6}],['fundos',15.745,7.89,0,95,{nome:'Porta da cozinha',modo:'forca',t:2.6}],['interna',20.0,16,0,-95,{nome:'Escritório',modo:'gazua',t:3.5}],['interna',25.5,16,0,-95,{nome:'Suíte',modo:'aberta'}],['interna',22.2,14,0,95,{nome:'Closet',modo:'aberta'}],['interna',26.6,14,0,95,{nome:'Banheiro',modo:'aberta'}]];
+export const DOORS=[['portao',23.4,42.12,0,0,{nome:'Portão da garagem',modo:'forca',t:8,desliza:-2.1,luz:2.2,w:2.2,h:2.4}],['portao',25.6,42.12,0,0,{par:0,nome:'Portão da garagem',modo:'forca',t:8,desliza:2.1,luz:2.2,w:2.2,h:2.4}],['frente',16.515,22.11,0,-95,{nome:'Porta da frente',modo:'gazua',t:6}],['fundos',15.745,7.89,0,95,{nome:'Porta da cozinha',modo:'forca',t:2.6}],['interna',20.0,16,0,-95,{nome:'Escritório',modo:'aberta',t:15,sala:1}],['interna',25.5,16,0,-95,{nome:'Suíte',modo:'aberta'}],['interna',22.2,14,0,95,{nome:'Closet',modo:'aberta'}],['interna',26.6,14,0,95,{nome:'Banheiro',modo:'aberta'}]];
 export const CAMERAS=[[14.9,2.85,23.35,0,48,13],[20.8,2.8,7.7,190,40,10],[29.7,2.8,14.35,-68,22,10],[6.35,2.8,14.8,30,35,9]];
 export const LASERS=[[19.3,14.1,19.3,15.9,1.22,0],[24.4,14.1,24.4,15.9,1.22,0],[21.9,14.1,21.9,15.9,.5,3.2]];
 export const QUADRO={x:31.2,y:1.4,z:42.5,t:3,nome:'Caixa de luz da rua',ferr:'alicate',cerca:1};
 export const PULOS=[{x0:1.6,x1:22.2,nome:'Pular o muro'},{x0:29,x1:32.8,nome:'Pular o muro'}];
 export const COFRES=[{x:19.55,y:.65,z:20.95,nome:'Cofre do escritório',nivel:1,t:9,v:[9000,15000],senha:1}];
-export const GUARDAS=[['seguranca',12,30,'fora'],['tr2',17.2,17.5,'dentro']];
+export const GUARDAS=[];// um segurança só, no cômodo do cofre (src/104.js)
 export const CAES=[[28,33],[24,5.2]];
 export const PATROL=[[17,33],[8,28],[4.4,36],[25.6,38],[23.6,26],[31.6,20],[23,6.6],[13,7.2],[4,10],[4.6,20],[17,24],[17,20.4],[12.8,19],[10.5,12.8],[18.6,13],[17,15],[23,15],[28.6,15],[26.4,18],[20.6,17.4]];
 export const INTRO='Corte a luz na caixa da rua para desligar a cerca, ou force o portão';
