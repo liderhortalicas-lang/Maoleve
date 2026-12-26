@@ -1,13 +1,13 @@
 maoleve 1
-v 35
-nome 0.2.12
+v 36
+nome 0.2.13
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Mova e aumente os botões do seu jeito: Pausa, Controles e som, Mover botões
-novo Sensibilidade da câmera e da mira, força dos botões, alavanca fixa e volume
-novo Sons novos: passos por piso, eco, grilos à noite, portas e sirene que muda com a distância
-novo Mais leve dentro das lojas: cerca de 20% menos trabalho para desenhar
+novo Duelo entre amigos: o dono da sala liga ou desliga na tela de amigos (começa desligado)
+novo Casas com muros pintados, antenas, ar-condicionado e bicicletas, e cores novas
+novo Cama de solteiro, pia comprida e armário alto novos
+novo Mais leve: o jogo manda 13% menos desenhos para a tela
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f c4ce1a9d6b41681dfba0d3ba8a25cd50b986f5e9efc87c8d130359d9feb53fc1 15917 bases.js
 f 0665b945bd6637372b2b772717dfd5d712e449f118094a294661009bdaf9a8a8 53808 kit.js
@@ -17,8 +17,8 @@ f e17bf6204a1f92022e3bd98128fa10b6f788da07e3b41a3ba93c5d3d0d1cb737 3877 galpao.j
 f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
-f 5d2071ee2ee22db127645c6a22a6c6b5308f302aa261f89271b614fcdb2cc67a 16888 planta.js
-f 02228fc1b607b4bd2684fe7bf9c5df798c6509060145925fd00e98eb411ef12b 466035 jogo.js
+f c6f33cc30c97f9f91fec26d24f658efee0689daa10eb17adbe3eb0002c464822 16972 planta.js
+f 9258d896ccedd4570b55afb0a4bcd1e37ae6b2929c981a83e55bdbd8fe5975b7 482100 jogo.js
 f 632b07071175daf7c0de375426e56ac557265530a4950b78cdf874e474555e56 40517 index.html
 f 0a7bb6cda2195cfdda9cae9135a34a6813cd3d0939f877baa7d85d18593a2aa4 4846 armas.js
 f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
@@ -455,9 +455,9 @@ f f990311247b2a5ca072457eb76a83ddf8217476d977ea2cf9b8db7722184c4e1 1084212 frota
 f 9929f91a101f8752b076a049fb7f0511e0eeffda0b71e3ab1a06ed821acdb1bb 1118928 frota/blindado.gz
 f 458d2a0ac4cb5c90311037b0de6667afb9ab46c5e8b5cd0789cc86b8f24e62a9 997014 frota/suv.gz
 f 39383ecc95e3618fdb531313ce6981df5bc6a0c8aa3a1439ab9869d517a3c60d 1004237 frota/picape.gz
-f 056cd023ad1da1a39611e0fa340aac12ee48444dcd7274dbd3dd429dc17bc545 2179603 frota/rua.gz
+f e2c11f7aa4bd25ceb37cab94dcf030b1b57f0ffe41fdc6f339f33f25e95cc474 3384488 frota/rua.gz
 f 175c3b365c3ba2e86c2339fe614dd5310a7320ad9f96c20897e15bb49ac60684 1115459 frota/viatura.gz
-f 8be924220d985928293e16d5d2e91e20fb520081a5dd57c5e0475d2a8ef12805 3646522 frota/itens.gz
+f 5ee6732a1fa288d8992416aff5ec07ac80ed24ee6293c5dde92bb430bd332b21 4334736 frota/itens.gz
 f 15dfa7e5e58a7fe495df1e4977200ad39fa8914701d8b8bdd7cec7210c23bf7d 3922617 frota/armas.gz
 f 1786a3bb404072e1c2899cda4c028cce258f3ea0ad3663cae31db330a14cb99e 1158016 frota/forte.gz
 f 2a05b4c1769371e99c68ffa314fc36605c6d0ec8cfdfa881114d3f5463257c61 902460 frota/furgao.gz
