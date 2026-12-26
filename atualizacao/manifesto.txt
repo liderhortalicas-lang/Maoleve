@@ -1,24 +1,24 @@
 maoleve 1
-v 33
-nome 0.2.10
+v 34
+nome 0.2.11
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Golpe em equipe: na sala, os passos valem para todos e o prêmio cresce 30% por amigo antes de dividir
-novo Chave dupla no banco e na delegacia: cada um gira a sua e a porta abre sem alarme. Dois no mesmo cofre abrem mais rápido
-novo Banca, feira, orelhão, pipoqueiro, caixas eletrônicos, cofres e plantas com modelos novos
-novo Mais leve: usa cerca de 31 MB a menos de memória. Salas escuras agora dão para enxergar
+novo Carro-forte igual para todos da sala: assaltem juntos, com malotes, seguranças e prêmio divididos
+novo Baú do carro-forte agora mostra os malotes lá dentro
+novo Cozinha, quarto, banheiro e arquivos com móveis novos
+novo Mais leve: 5 a 7% menos trabalho para desenhar nos níveis médio e alto
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f c4ce1a9d6b41681dfba0d3ba8a25cd50b986f5e9efc87c8d130359d9feb53fc1 15917 bases.js
-f 256d8905b73b1629b04949f90511f21473f4b1618ce9a31b08cb53819bf5ffae 53439 kit.js
-f 96d42569f893ef0ab0fb8f1587c8d80fc7a7669f60dbdff824e5854dcaee14ca 15745 pecas.js
+f c3fcb1098f2278cd78c20f095a44de5a842ff8a565e3e42eb4d1f712eebd4c64 53748 kit.js
+f 9fc6b32b6a90c8933a7a346c6a653eee2351a4c0acc94849b820f5d9cc68a59e 15742 pecas.js
 f bd1e14427ee0ef660a841ec6939e18f756cd12a7fd77e660999a1430cd3f4c53 6982 casa2.js
 f e17bf6204a1f92022e3bd98128fa10b6f788da07e3b41a3ba93c5d3d0d1cb737 3877 galpao.js
 f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f 5d2071ee2ee22db127645c6a22a6c6b5308f302aa261f89271b614fcdb2cc67a 16888 planta.js
-f ec8f599abe0a5b1222324c40c0076f2a7a6c4c199ba926ce104da8b17a6f3146 434763 jogo.js
+f 3cddcb4aa4657d3c2438241ff45431c39282e3a0b96e81728a87584c02666511 448835 jogo.js
 f 0a6ce3b03d6059a9339472287883a84c7dd0e413ac5ac8fc4468d25164a008bb 38926 index.html
 f 0a7bb6cda2195cfdda9cae9135a34a6813cd3d0939f877baa7d85d18593a2aa4 4846 armas.js
 f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
@@ -457,7 +457,7 @@ f 458d2a0ac4cb5c90311037b0de6667afb9ab46c5e8b5cd0789cc86b8f24e62a9 997014 frota/
 f 39383ecc95e3618fdb531313ce6981df5bc6a0c8aa3a1439ab9869d517a3c60d 1004237 frota/picape.gz
 f 056cd023ad1da1a39611e0fa340aac12ee48444dcd7274dbd3dd429dc17bc545 2179603 frota/rua.gz
 f 175c3b365c3ba2e86c2339fe614dd5310a7320ad9f96c20897e15bb49ac60684 1115459 frota/viatura.gz
-f 582eca184ee2b728c33f534fa93fad9c5235515284fe521cd63a56a38d80d71f 2163523 frota/itens.gz
+f 8be924220d985928293e16d5d2e91e20fb520081a5dd57c5e0475d2a8ef12805 3646522 frota/itens.gz
 f 15dfa7e5e58a7fe495df1e4977200ad39fa8914701d8b8bdd7cec7210c23bf7d 3922617 frota/armas.gz
 f 1786a3bb404072e1c2899cda4c028cce258f3ea0ad3663cae31db330a14cb99e 1158016 frota/forte.gz
 f 2a05b4c1769371e99c68ffa314fc36605c6d0ec8cfdfa881114d3f5463257c61 902460 frota/furgao.gz
