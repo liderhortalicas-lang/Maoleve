@@ -1,25 +1,25 @@
 maoleve 1
-v 46
-nome 0.2.23
+v 47
+nome 0.2.24
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Seu terreno agora sobe de nível: casa, muro, garagem, estufa e sala de química, cada um de 1 a 3
-novo Insumo não se compra: mudas nas casas do Subúrbio e reagentes nos laboratórios da cidade
-novo Garagem equipa o carro com motor, blindagem, pneus, porta-malas, película e cor
-novo Esquemas roubados liberam mira e silenciador na mesa de armas. Economia bem mais difícil
+novo Missões com foto e explicação, e ferro-velho que compra carro roubado com chave verde, roxa e dourada
+novo Advogado, empresas para lavar dinheiro e notebook em casa
+novo Imagem máxima ajusta a resolução ao seu celular; teste de FPS nas opções
+novo Portas e portões fecham, e o portão da mansão abre inteiro para o carro
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f b14589ac0687cd0078bc597571e224e7884ea95313448ae2f3a87b475a5ea67c 15986 bases.js
-f 234d64a1dcfea77c6b7d71fd2174f53e0c484ac78612beca49d4f22c336a5058 54157 kit.js
-f 4ef0983d8a4b2f8428ee49387c409922ab1e54536eee77ceb2efcab6f38b44c7 41076 pecas.js
+f 51037444e5093523226d5b70d850d416d3a0c6cc6e2121ff82a3585e1481749d 54218 kit.js
+f dd0e38733a0cc4e0ad1d689b7f931ef0b4c91cebcef6d9bf253d7b78b668bb96 44913 pecas.js
 f bd1e14427ee0ef660a841ec6939e18f756cd12a7fd77e660999a1430cd3f4c53 6982 casa2.js
 f e17bf6204a1f92022e3bd98128fa10b6f788da07e3b41a3ba93c5d3d0d1cb737 3877 galpao.js
 f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
-f c6f33cc30c97f9f91fec26d24f658efee0689daa10eb17adbe3eb0002c464822 16972 planta.js
-f be9665b7701626005d0a8778ae3f5b85d7f746c87c36c12fc23fce2ec04c4fdf 641596 jogo.js
-f 4f1a01d91a8cf8213efd8d5e5a794f56da157d52bdba653828600cce8ab460a1 48716 index.html
+f 207f8c90026b72b191c3c55fd4fc5836f078cbe24ff13fc837c9b5c14e951d92 16976 planta.js
+f 690a874e83f06c0c596ce320006b34ef13d9c2856392c358fa93cb6339755d94 678187 jogo.js
+f 36fa0f93a73fa5458217475db064e9dda304314d9fc63cab2ac8e740d7473c69 49125 index.html
 f 881b840a3525b582f2ffb1c8ca146d6d9538a7c2d95d0199175998d3669d3485 5060 armas.js
 f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
 f 1e8cfbbb837bfe78db4def1f0255b3ee6d998ef491e49704aa692e71dc81ceae 9117 joalheria.js
@@ -40,8 +40,8 @@ f e09764af5171a2ab360baf8858250176824df9c356e9d3ff63483b36b296e844 1236 malha.js
 f cd809902df296c5fffea2faade3c247f320ae7eae14da4be8135ae574a27567e 19986 lojas2.js
 f 9737e9ea4dde61b5c95587f9054b5186cbe17325a44b9df50017a08d4cbb69b9 6196 deposito.js
 f 4a213f485fd8f2d4033c11fc18a54e7ac44a3c99939e234ae3930afe6dea6b9d 9478 hotel.js
-f 5ed80bfb26534800b866296062775674267e85a92d0699939ef0d295881656b0 14813 shopping.js
-f ee5cf1c4ade3c96f5a4cbc1622a59df6e9ab82f0343d1476ffd8f77edc192870 15949 mansao.js
+f 59ebe0e933e94837c785000dd2a1a0c5b3be3eb38d936326dff874d843ac5d04 14815 shopping.js
+f 406f7996d8e501e3f6330942ac0b40633a68a454019b9f01388f66c404bc44d4 16011 mansao.js
 f 2d797dd8b35dcb3413e1af9d7052b3f4f8c341a147cdcb01f4f06af80db53289 22788 letras/barlow-700.woff2
 f cd759df8ef9efc98fee14307b4eb5ba27f08b1f8f2f3ad2872432e25c89907a8 22008 letras/barlow-500.woff2
 f 4b52ddd4836b592df0e4832b8286956883cdc651b015126bdd18f184b7f90cc3 22772 letras/barlow-600.woff2
@@ -67,7 +67,7 @@ f 23fc6e835fc0e352b6b1f36731e878d535c6408cf99e81e6623bff2e38a712d6 205540 partes
 f 96581d94fadb7407ee5a5b55a95c8d95495bf97ba97e51a244841a9500dccf92 618123 partes/cidade-fim.gz
 f 3d07d3d0b0a2f1109ed482f56dd3a84430d9052116cde3c8845e163121bc4a2d 50201 partes/moldes-bar-n.gz
 f fd0b73c8ad2b6807fc3152c3ee2b469289efa320523eb194b00388ef96bf7b93 40581 partes/moldes-pet-n.gz
-f d917aa873ca8dbad178c4805fe824017f380b40568499ebabe80ddf8f3fdf8b3 188786 partes/camadas-11.gz
+f f5a48b96dcff1888138bee4621b108162d7c4a1673852976fbc315e9cafc6282 157928 partes/camadas-11.gz
 f fe936a265814aebded2ffcb4c7b5ed2f1b59227c7076c5b96e8a8a1175f09c4f 601504 partes/cidade-q08.gz
 f c483602bc705dadc614f6f68f9148b3c64c53f19a564affc88a93ec40142aa2f 348587 partes/moldes-shopping-s.gz
 f 4d4d12c1173da34ee1835efa07e32c31b019bfda4656a57817fe49fa13f3a384 9279 partes/cidade-am.gz
@@ -140,14 +140,14 @@ f c78973ca0b3b40d42b92ccaa99162fc44923fb22280aeef78f8046bda786d3fe 310416 partes
 f dc6707be1e4fb187e7c6ee5522a106983203aa7e6ae7acdafa5aa36a97e74c6e 79995 partes/moldes-academia-n.gz
 f c41e47ef45531bbd3e1ba65ebe31da1320368907eb35bf3817e9f7be562d2df5 101510 partes/moldes-barbearia-n.gz
 f d25530960b6f393790eeb6adb9b61130c631190a100d7f9853532f398b35ea6b 62304 partes/moldes-eletro-n.gz
-f 24a4d0abb135efa8a5536d9f6579a2e5e72217f21bbaf30d0608ea3a6acd952b 332122 partes/camadas-10.gz
+f 797ebd0ec93d8c0926bd8c7aefe520dc13b4b8800b4ea3923fa0ecc20ddd6452 299429 partes/camadas-10.gz
 f 5b4feda0eb1bda7a6668d0e74e513f4d197f6931bad134c58b9b81b5e834d24f 40474 tex/luzd-eletro-s.e2
 f 3160aab25423709e25782e375a561529eeb90869c1b5bc1c1335c5348f59b819 62705 tex/luz-brinquedos-n.e2
 f 42e3f4395c5e4e8c1d0b45b675137dd20faae218df704bf23966970124ac0d8a 36405 tex/decor-pillows-1_n.e2
 f 44969fdbf633b5977f45f11d4822645c272eaabe654668dc4a1724f0840ed0b1 21328 tex/light-pendant-modern-2_r.e2
 f e0b324c11f6d4afc7063b35d5c2f05540704630abd7c21b522fbab88852119ad 4569 tex/shelf-steel-frame-1_n.e2
 f 1e9d2b5b810b4714ddfc257cbac8acc82d929ae424965187cf55a7c9a57b22bc 513552 tex/luz-shopping-s.e2
-f 50f3d213dad7a9736271a755f0307f3e388c51ebf7d85eab7d272d8858329829 695660 tex/fotos.webp
+f 9c3d50e80826958e0c07227994decd44c84ff69afbc9c46ab8f38edaef117b29 708068 tex/fotos.webp
 f f718238ba551b0b39d6fa49fba982112b32517ef4a4eee25299e722dd628472f 38141 tex/luzc-barbearia-s.e2
 f 5e3bd2068d9d35e4998173b6fa67bab9a58b8fbbaae2c549eb29b5f717999b69 96949 tex/luz-loterica-n.e2
 f 83202c2b488335134ec6c8143ae86ce11c50774dc1d4ead4a76b3d78cee32b6b 96398 tex/decor-vase-tall_c.e2
@@ -346,6 +346,7 @@ f 0ad21db77260c628266c2c73c0e9b655ea8659bdd4e2c38fa8e7b91c0176478a 18620 tex/dec
 f 08542caa099c36528b26b600cec09d952da71fcc004986900e225153f297a305 191670 tex/luzc-delegacia-s.e2
 f 81fe2ddf4fc91e1b20dc18e279dc2d714c88584cd4a2fa75f623303f6d33daf6 108067 tex/table-coffee-industrial_c.e2
 f 327d0d381567e6f3de5f014da1bd57ebef6450241ad3579cf31e05ac93cda779 133479 tex/plant-floor-tall_c.e2
+f 1e94ce6e4995548049aefe444cb256b9f343b1e25a7e80638790ba1a133aa4fa 292378 tex/missoes.webp
 f 3cec8d07319b72e6f247face4eb108078c20903f67a883cd0a65dc9edf3271e4 13732 tex/AntiqueCamera-1_n.e2
 f 71ac33dce481425ab1de2758294c03ca70903c85ce5ae2ce9352300ddb71de33 64843 tex/luz-base2-n.e2
 f a91d22f8db9eb59ac7007b490136f5c2a3742065f57ead4274e6df764f5dab57 112387 tex/luzd-casa-n.e2
