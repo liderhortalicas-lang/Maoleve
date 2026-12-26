@@ -1,23 +1,25 @@
 maoleve 1
-v 42
-nome 0.2.19
+v 43
+nome 0.2.20
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Corrigido: dirigindo, carros, casas e árvores ficavam invisíveis até chegar perto
-novo Agora o trânsito aparece de longe também de dentro do carro e da moto
+novo Você começa na central. O Matheus vende armas e guarda até R$ 500 mil só seus
+novo Loja nova com foto de tudo: toque para comprar, e dá para desfazer
+novo Só 2 armas no corpo: uma grande e uma pistola ou submetralhadora
+novo Casa comprada pronta. Tudo vai para a placa de vídeo antes de entrar no mapa
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f b14589ac0687cd0078bc597571e224e7884ea95313448ae2f3a87b475a5ea67c 15986 bases.js
 f 234d64a1dcfea77c6b7d71fd2174f53e0c484ac78612beca49d4f22c336a5058 54157 kit.js
-f 9fc6b32b6a90c8933a7a346c6a653eee2351a4c0acc94849b820f5d9cc68a59e 15742 pecas.js
+f 63438cadbd5629cece700341d4bfe90830cfef2052d12a30a9af1af52467bfd0 16592 pecas.js
 f bd1e14427ee0ef660a841ec6939e18f756cd12a7fd77e660999a1430cd3f4c53 6982 casa2.js
 f e17bf6204a1f92022e3bd98128fa10b6f788da07e3b41a3ba93c5d3d0d1cb737 3877 galpao.js
 f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f e7986215889ed14fa9c037e4c7b544e4563d35841f77a23ad2d554d4874b7661 8845 luxo2.js
 f c6f33cc30c97f9f91fec26d24f658efee0689daa10eb17adbe3eb0002c464822 16972 planta.js
-f 5b8cb6e6d61c9fe8c09379a4590d9f110ff767f4433f3873da26bbce5960712e 549321 jogo.js
-f 4d1f307c428ab982bde82447be42cf53788131adb358cb97e009d2aab9e8bffb 41774 index.html
+f e80dce2160c2c40440b09f6cad30482748f9da50fe264eb747ab796c6e9b8f60 561002 jogo.js
+f 7461bc9bcbb0ff4b740cfde5e40d8c9ee189801b333f755a0bbd54061e73d194 45193 index.html
 f 881b840a3525b582f2ffb1c8ca146d6d9538a7c2d95d0199175998d3669d3485 5060 armas.js
 f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
 f 1e8cfbbb837bfe78db4def1f0255b3ee6d998ef491e49704aa692e71dc81ceae 9117 joalheria.js
@@ -145,6 +147,7 @@ f 42e3f4395c5e4e8c1d0b45b675137dd20faae218df704bf23966970124ac0d8a 36405 tex/dec
 f 44969fdbf633b5977f45f11d4822645c272eaabe654668dc4a1724f0840ed0b1 21328 tex/light-pendant-modern-2_r.e2
 f e0b324c11f6d4afc7063b35d5c2f05540704630abd7c21b522fbab88852119ad 4569 tex/shelf-steel-frame-1_n.e2
 f 1e9d2b5b810b4714ddfc257cbac8acc82d929ae424965187cf55a7c9a57b22bc 513552 tex/luz-shopping-s.e2
+f 5b1214a0f790cd176b3f2065b87fd0ae2a5c60d21ab30f396fb8fcab56208cd4 422180 tex/fotos.webp
 f f718238ba551b0b39d6fa49fba982112b32517ef4a4eee25299e722dd628472f 38141 tex/luzc-barbearia-s.e2
 f 5e3bd2068d9d35e4998173b6fa67bab9a58b8fbbaae2c549eb29b5f717999b69 96949 tex/luz-loterica-n.e2
 f 83202c2b488335134ec6c8143ae86ce11c50774dc1d4ead4a76b3d78cee32b6b 96398 tex/decor-vase-tall_c.e2
