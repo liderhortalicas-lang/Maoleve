@@ -1,12 +1,13 @@
 maoleve 1
-v 55
-nome 0.2.31
+v 56
+nome 0.2.32
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Correção: não nasce mais capim no asfalto das saídas novas
-novo Três rodovias novas em volta da cidade, com cinco saídas ao todo
-novo Aviso de câmera e alarme para o policial, e barreira numa saída por vez
+novo Tela limpa: menos coisas ao mesmo tempo e nenhum botão em cima do outro
+novo Desempenho: a mesma imagem com menos conta por ponto, e o que um prédio tapa não é mais calculado
+novo Botões que só aparecem quando servem: lanterna no escuro, recarregar com o pente gasto, amigos quando você está online
+novo Novo Testar o FPS: mede em milésimos o que pesa no seu celular
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f b14589ac0687cd0078bc597571e224e7884ea95313448ae2f3a87b475a5ea67c 15986 bases.js
 f 51037444e5093523226d5b70d850d416d3a0c6cc6e2121ff82a3585e1481749d 54218 kit.js
@@ -17,8 +18,8 @@ f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f 0c1c9a8b1c6d226a9b8a1e4c89bd25851446cc3f210eb53162c45be818434955 9058 luxo2.js
 f 2cb20428c1eb43aa8320c6282cd6c11b20c541864943d11fd90d859648bafed3 18765 planta.js
-f 750203dc6b3cbc201b68d0b3c33e7ca36bdc16ec1deaba7550c2aa61c0f1120c 839632 jogo.js
-f aaa1cddd98721876cfc219f9068c12caf75fae88eda476b0b2b5ee0dd7f38e8d 57609 index.html
+f 4cdb62c7aad1778823c94c3e38bd787f2b9beb393e17f5bff44c83a6856574a5 854179 jogo.js
+f c1493963d6348e6f1dfdebe1fe1512575dc0da6361bdfc191a7eff111a6c3c08 60124 index.html
 f 881b840a3525b582f2ffb1c8ca146d6d9538a7c2d95d0199175998d3669d3485 5060 armas.js
 f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
 f 1e8cfbbb837bfe78db4def1f0255b3ee6d998ef491e49704aa692e71dc81ceae 9117 joalheria.js
