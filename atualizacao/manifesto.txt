@@ -1,13 +1,13 @@
 maoleve 1
-v 52
-nome 0.2.28
+v 53
+nome 0.2.29
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Servidores online: até 20 pessoas na mesma cidade, 15 bandidos e 5 policiais
-novo Entre sozinho, em dupla ou em equipe de 4 pelo código. Rival derruba, revista e leva a mochila
-novo Jogue de policial: farda, viatura, armas emprestadas e pagamento por prisão
-novo Menos peso fixo na tela, com o mesmo visual, e teste de FPS que mede a placa de vídeo
+novo Visual novo: 14 roupas, bonés, óculos e correntes. Todos do servidor veem
+novo Blitz da polícia nas ruas: pare, desvie ou fure
+novo Policial sem bandido por perto agora atende chamados e prende ladrões
+novo Desempenho: 17% menos dados por ponto da tela, e o teste de FPS já envia o resultado
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f b14589ac0687cd0078bc597571e224e7884ea95313448ae2f3a87b475a5ea67c 15986 bases.js
 f 51037444e5093523226d5b70d850d416d3a0c6cc6e2121ff82a3585e1481749d 54218 kit.js
@@ -18,7 +18,7 @@ f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f 0c1c9a8b1c6d226a9b8a1e4c89bd25851446cc3f210eb53162c45be818434955 9058 luxo2.js
 f 207f8c90026b72b191c3c55fd4fc5836f078cbe24ff13fc837c9b5c14e951d92 16976 planta.js
-f 5af20cbd3d13124dd26cea253692aaa2d90db0156206d579ca4c736f220539fc 787349 jogo.js
+f 0008c87cefe0f23fd752c3c4c50a4814227c559b43072166ba28e40623d8700f 812055 jogo.js
 f dbf77d1754c5d5943cf806b40bbf86b740566b4ccd0e1e82583c75199360684c 56366 index.html
 f 881b840a3525b582f2ffb1c8ca146d6d9538a7c2d95d0199175998d3669d3485 5060 armas.js
 f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
@@ -147,7 +147,7 @@ f 42e3f4395c5e4e8c1d0b45b675137dd20faae218df704bf23966970124ac0d8a 36405 tex/dec
 f 44969fdbf633b5977f45f11d4822645c272eaabe654668dc4a1724f0840ed0b1 21328 tex/light-pendant-modern-2_r.e2
 f e0b324c11f6d4afc7063b35d5c2f05540704630abd7c21b522fbab88852119ad 4569 tex/shelf-steel-frame-1_n.e2
 f 1e9d2b5b810b4714ddfc257cbac8acc82d929ae424965187cf55a7c9a57b22bc 513552 tex/luz-shopping-s.e2
-f 8a6c78b692b52b07188a29f2857a69bfe2db14bbc5c5967762441ed3050214d0 797800 tex/fotos.webp
+f cdc3d76bb4bfc264641823d75917bada939151d2d015b6076abe13c97b0b1062 942380 tex/fotos.webp
 f f718238ba551b0b39d6fa49fba982112b32517ef4a4eee25299e722dd628472f 38141 tex/luzc-barbearia-s.e2
 f 5e3bd2068d9d35e4998173b6fa67bab9a58b8fbbaae2c549eb29b5f717999b69 96949 tex/luz-loterica-n.e2
 f 83202c2b488335134ec6c8143ae86ce11c50774dc1d4ead4a76b3d78cee32b6b 96398 tex/decor-vase-tall_c.e2
