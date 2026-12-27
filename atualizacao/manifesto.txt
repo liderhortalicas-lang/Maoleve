@@ -1,25 +1,25 @@
 maoleve 1
-v 50
-nome 0.2.26
+v 51
+nome 0.2.27
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Tutorial: aula guiada do primeiro roubo e o Guia do Ladrão, no menu de pausa, com tudo do jogo explicado
-novo Cidade e assentamento agora são mapas separados: o jogo abre bem mais rápido e cada um só carrega o que é dele
-novo Concessionárias Lebre e Touro: compre com dinheiro limpo ou leve o carro da vitrine. E um Touro trancado na garagem da mansão
-novo Gráfico máximo: conta mais leve para a placa e 30 quadros firmes, com a resolução ajustada ao seu celular
+novo Cofre agora só abre com a furadeira: encaixe, espere ela furar e vigie a porta, porque o barulho chama gente
+novo O carro ganhou porta-malas com fotos: loot e carga têm cada um o seu limite
+novo Cachorro come a carne na hora e dorme 5 minutos. A chave do cômodo trancado está sempre em outra casa
+novo Todos os menus com foto, e o jogo segura melhor os quadros sem mudar o gráfico
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f b14589ac0687cd0078bc597571e224e7884ea95313448ae2f3a87b475a5ea67c 15986 bases.js
 f 51037444e5093523226d5b70d850d416d3a0c6cc6e2121ff82a3585e1481749d 54218 kit.js
-f d1fd7c468ed74c07d2b097b92c9c0fa9ae1782496e32777a24f90616a89a2b0e 47402 pecas.js
+f 73943addef24619db8d905030761e2252de789ab6ece6d6a7a9684f986486a10 48007 pecas.js
 f bd1e14427ee0ef660a841ec6939e18f756cd12a7fd77e660999a1430cd3f4c53 6982 casa2.js
 f e17bf6204a1f92022e3bd98128fa10b6f788da07e3b41a3ba93c5d3d0d1cb737 3877 galpao.js
 f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f 0c1c9a8b1c6d226a9b8a1e4c89bd25851446cc3f210eb53162c45be818434955 9058 luxo2.js
 f 207f8c90026b72b191c3c55fd4fc5836f078cbe24ff13fc837c9b5c14e951d92 16976 planta.js
-f e6d1a92012defffb29348133aaf9f282d91c9a088cac183ee50bf9bc0e927ec0 746004 jogo.js
-f 89eef574cbf02e372bb7a2cb4cd76f4689969991a2f4da3bdec82e6e39da2c11 52272 index.html
+f 0a1dc0a47ca0ada275f337bef727f61beb6fea648a92e9e266b0a2808e99b0c3 764209 jogo.js
+f 5d0adef4ebdcba80e41b4b6b1841f10f95b18f362b44d4e56cc54c5c05796c37 54970 index.html
 f 881b840a3525b582f2ffb1c8ca146d6d9538a7c2d95d0199175998d3669d3485 5060 armas.js
 f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
 f 1e8cfbbb837bfe78db4def1f0255b3ee6d998ef491e49704aa692e71dc81ceae 9117 joalheria.js
@@ -147,7 +147,7 @@ f 42e3f4395c5e4e8c1d0b45b675137dd20faae218df704bf23966970124ac0d8a 36405 tex/dec
 f 44969fdbf633b5977f45f11d4822645c272eaabe654668dc4a1724f0840ed0b1 21328 tex/light-pendant-modern-2_r.e2
 f e0b324c11f6d4afc7063b35d5c2f05540704630abd7c21b522fbab88852119ad 4569 tex/shelf-steel-frame-1_n.e2
 f 1e9d2b5b810b4714ddfc257cbac8acc82d929ae424965187cf55a7c9a57b22bc 513552 tex/luz-shopping-s.e2
-f 9c3d50e80826958e0c07227994decd44c84ff69afbc9c46ab8f38edaef117b29 708068 tex/fotos.webp
+f 8a6c78b692b52b07188a29f2857a69bfe2db14bbc5c5967762441ed3050214d0 797800 tex/fotos.webp
 f f718238ba551b0b39d6fa49fba982112b32517ef4a4eee25299e722dd628472f 38141 tex/luzc-barbearia-s.e2
 f 5e3bd2068d9d35e4998173b6fa67bab9a58b8fbbaae2c549eb29b5f717999b69 96949 tex/luz-loterica-n.e2
 f 83202c2b488335134ec6c8143ae86ce11c50774dc1d4ead4a76b3d78cee32b6b 96398 tex/decor-vase-tall_c.e2
