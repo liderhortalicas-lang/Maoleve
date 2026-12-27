@@ -1,13 +1,12 @@
 maoleve 1
-v 57
-nome 0.2.33
+v 58
+nome 0.2.34
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Dentro das casas e lojas: a mesma imagem com bem menos conta, porque o cômodo de trás da parede não é mais calculado
-novo Casas atrás de muro: os móveis que ninguém vê não são mais desenhados
-novo Céu, árvores e mochila com menos conta, sem mudar a imagem
-novo Em Ajustes, o dono do jogo pode ligar o envio do desempenho sozinho
+novo Menos travadas: as casas, as pessoas da rua e o teclado do banco eram preparados na primeira vez que apareciam. Agora tudo isso acontece na tela de carregar
+novo Carregamento com menos conta repetida
+novo Mapa pequeno já entra com os marcadores prontos
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f b14589ac0687cd0078bc597571e224e7884ea95313448ae2f3a87b475a5ea67c 15986 bases.js
 f 51037444e5093523226d5b70d850d416d3a0c6cc6e2121ff82a3585e1481749d 54218 kit.js
@@ -18,7 +17,7 @@ f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f 0c1c9a8b1c6d226a9b8a1e4c89bd25851446cc3f210eb53162c45be818434955 9058 luxo2.js
 f 2cb20428c1eb43aa8320c6282cd6c11b20c541864943d11fd90d859648bafed3 18765 planta.js
-f 18d374d334232024e8f0aa6f9e233a529cb40626f26415dbbc547ec81580a6e5 861534 jogo.js
+f 69af81bcd730d5860ddebe4f63d6cf1f2710df658fe1e4c1d9b36558d9293487 863092 jogo.js
 f 42c5c99c0eb15926e5d5395b3795f361d2874236614571469d41048e2e76a757 60252 index.html
 f 881b840a3525b582f2ffb1c8ca146d6d9538a7c2d95d0199175998d3669d3485 5060 armas.js
 f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
