@@ -1,13 +1,13 @@
 maoleve 1
-v 51
-nome 0.2.27
+v 52
+nome 0.2.28
 app 2
 servidor https://raw.githubusercontent.com/liderhortalicas-lang/Maoleve/main/atualizacao
 espelho https://cdn.jsdelivr.net/gh/liderhortalicas-lang/Maoleve@main/atualizacao
-novo Cofre agora só abre com a furadeira: encaixe, espere ela furar e vigie a porta, porque o barulho chama gente
-novo O carro ganhou porta-malas com fotos: loot e carga têm cada um o seu limite
-novo Cachorro come a carne na hora e dorme 5 minutos. A chave do cômodo trancado está sempre em outra casa
-novo Todos os menus com foto, e o jogo segura melhor os quadros sem mudar o gráfico
+novo Servidores online: até 20 pessoas na mesma cidade, 15 bandidos e 5 policiais
+novo Entre sozinho, em dupla ou em equipe de 4 pelo código. Rival derruba, revista e leva a mochila
+novo Jogue de policial: farda, viatura, armas emprestadas e pagamento por prisão
+novo Menos peso fixo na tela, com o mesmo visual, e teste de FPS que mede a placa de vídeo
 f 6dfb2f0e1449f78d67aaa9c378c859a515ff9d8ff662aea3c909318bd2c0a82c 11455 banco.js
 f b14589ac0687cd0078bc597571e224e7884ea95313448ae2f3a87b475a5ea67c 15986 bases.js
 f 51037444e5093523226d5b70d850d416d3a0c6cc6e2121ff82a3585e1481749d 54218 kit.js
@@ -18,8 +18,8 @@ f 5fbd82d325b9bb4a3af5cd9b720f6105bbc1bce89bf3a2b92151f64587d03a02 1011 pele.gz
 f 1d124338f714ec6d45dc4bd1ee9480546925dd5b89c1d07f34276131fce73223 6803 loterica.js
 f 0c1c9a8b1c6d226a9b8a1e4c89bd25851446cc3f210eb53162c45be818434955 9058 luxo2.js
 f 207f8c90026b72b191c3c55fd4fc5836f078cbe24ff13fc837c9b5c14e951d92 16976 planta.js
-f 0a1dc0a47ca0ada275f337bef727f61beb6fea648a92e9e266b0a2808e99b0c3 764209 jogo.js
-f 5d0adef4ebdcba80e41b4b6b1841f10f95b18f362b44d4e56cc54c5c05796c37 54970 index.html
+f 5af20cbd3d13124dd26cea253692aaa2d90db0156206d579ca4c736f220539fc 787349 jogo.js
+f dbf77d1754c5d5943cf806b40bbf86b740566b4ccd0e1e82583c75199360684c 56366 index.html
 f 881b840a3525b582f2ffb1c8ca146d6d9538a7c2d95d0199175998d3669d3485 5060 armas.js
 f 9490455af4c41fbbee28ed6d10676e0112cf9dbb1a6109b91a4754542e6250d3 1309 creditos.txt
 f 1e8cfbbb837bfe78db4def1f0255b3ee6d998ef491e49704aa692e71dc81ceae 9117 joalheria.js
